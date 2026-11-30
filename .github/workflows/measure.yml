@@ -1,0 +1,29 @@
+name: Measure
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ch3-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.14.1
+      - name: subject/ matches unjs/ufo at the pinned commit
+        run: |
+          git init -q /tmp/ufo
+          git -C /tmp/ufo fetch -q --depth 1 https://github.com/unjs/ufo f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6
+          git -C /tmp/ufo checkout -q FETCH_HEAD
+          diff -r /tmp/ufo/src subject/src
+          diff -r /tmp/ufo/test subject/test
+          diff /tmp/ufo/LICENSE subject/LICENSE
+      - run: npm ci
+      - run: npm run test:subject
+      - run: npm run measure:ch3
+      - run: npm test
+      - name: Results match the committed summary
+        run: git diff --exit-code results/ch3-report/summary.json

@@ -1,0 +1,69 @@
+# poc-mutation-testing-ufo
+
+StrykerJS on a real open-source library: [unjs/ufo](https://github.com/unjs/ufo) at a pinned commit, with its own test suite unchanged. Each chapter of [Mutation Testing for the AI Era](https://garyparker.dev/mutation-testing) that uses ufo keeps its results in `results/<chapter>/`.
+
+## Chapter 3: reading a mutation report
+
+Write-up: [Reading a mutation report](https://garyparker.dev/blog/reading-a-mutation-report).
+
+**The question:** a mutation report gives one score and a long list of mutants. What does each status mean, and which survivors should you read first?
+
+**The answer:** 82.59% on both runs. 176 of 1011 mutants are undetected: 112 survived and 64 have no coverage. Survivors in an OSS subject are suite gaps, not bugs. Each one is a change to the code that no test noticed.
+
+| Mutants | Killed | Timeout | Survived | No coverage | Errors | Mutation score | Score of covered code |
+|---|---|---|---|---|---|---|---|
+| 1011 | 823 | 12 | 112 | 64 | 0 | 82.59% | 88.17% |
+
+| File | Mutants | Killed | Timeout | Survived | No coverage | Score |
+|---|---|---|---|---|---|---|
+| src/encoding.ts | 43 | 41 | 0 | 1 | 1 | 95.35% |
+| src/parse.ts | 150 | 129 | 0 | 6 | 15 | 86% |
+| src/punycode.ts | 180 | 121 | 12 | 28 | 19 | 73.89% |
+| src/query.ts | 78 | 67 | 0 | 9 | 2 | 85.9% |
+| src/url.ts | 90 | 68 | 0 | 8 | 14 | 75.56% |
+| src/utils.ts | 470 | 397 | 0 | 60 | 13 | 84.47% |
+
+- Survived by mutator: ConditionalExpression 41, StringLiteral 19, Regex 14, EqualityOperator 11, LogicalOperator 10, and 17 more across 6 mutators.
+- No coverage by mutator: StringLiteral 34, then 30 across 7 mutators.
+- All 12 timeouts are in `src/punycode.ts`. Stryker counts a timeout as detected: the mutant made the code loop for ever.
+- Mutants worth reading:
+  - #595 `utils.ts:107`, Survived: `isScriptProtocol` mutated to always return `true`. Every test case expects `true`.
+  - #397 `query.ts:62`, Survived: the `__proto__` / `constructor` guard turned off. No test sends those keys.
+  - #405 `query.ts:62`, NoCoverage: the same guard's body. Same gap as #397, different status.
+  - #95 `parse.ts:78`, Survived: an equivalent mutant. No test can kill it.
+  - #258 `punycode.ts:51`, Survived: the surrogate-pair check. No test input has a character outside the Basic Multilingual Plane.
+  - #221 `punycode.ts:21`, Timeout: an empty loop body never ends.
+- Every timeout and the full examples: [`results/ch3-report/summary.md`](results/ch3-report/summary.md). The Stryker HTML report: `results/ch3-report/mutation.html`.
+
+Limits: one library, one commit, Stryker's default mutators. The score is for this suite at this commit, not for ufo in general.
+
+## Run it again
+
+```bash
+npm ci
+npm run test:subject   # ufo's own suite
+npm run measure:ch3    # rewrites results/ch3-report/
+npm test               # checks results/ against the numbers above
+```
+
+## Files
+
+- `subject/src`, `subject/test`, `subject/LICENSE`: ufo at [`f06c800`](https://github.com/unjs/ufo/tree/f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6) (v1.6.4), copied unchanged. ufo is MIT licensed.
+- [`vitest.subject.config.ts`](vitest.subject.config.ts): runs ufo's suite. [`stryker.config.mjs`](stryker.config.mjs) uses it, and mutates `subject/src` except `index.ts`, which only re-exports.
+- [`scripts/measure-ch3.mjs`](scripts/measure-ch3.mjs): runs ufo's suite once, runs Stryker twice, fails if any mutant's status differs between the runs, and writes `results/ch3-report/`.
+- `results/ch3-report/`: `summary.json` and `summary.md` (the numbers above), `mutation.json` and `mutation.html` (the raw report), `test.txt`, `stryker-1.txt`, `stryker-2.txt`, and `env.json` (tool versions, machine, run times).
+- [`tests/ch3-report.test.ts`](tests/ch3-report.test.ts): checks the headline numbers in `summary.json`, and recounts the statuses from `mutation.json`.
+- [`.github/workflows/measure.yml`](.github/workflows/measure.yml): checks `subject/` against ufo at the pinned commit, runs the measure and the tests, and fails if `results/ch3-report/summary.json` changes.
+
+## Pinning
+
+ufo's files are copied into `subject/` instead of fetched at run time. The run needs no network, and a later chapter can change a test as a plain diff. The workflow's first step fetches ufo at the pinned commit and diffs it against `subject/`, so the copy cannot drift.
+
+## Method
+
+- Tools: StrykerJS 10.1.1 with `@stryker-mutator/vitest-runner` 10.1.1, Vitest 4.1.5 (ufo asks for `^4.1.5` at this commit; this repo pins the exact version), Node v24.14.1, macOS (Darwin 24.6.0, arm64), as recorded in `results/ch3-report/env.json`.
+- Stryker uses its default mutators and `perTest` coverage analysis. Mutation score = (killed + timeout) / (killed + timeout + survived + no coverage). Score of covered code leaves out no-coverage mutants.
+- 2 Stryker runs, 82.59% on both, with the same status for every mutant. The runs took 32 s and 25 s.
+- Vitest runs 489 tests. The report lists 487: Stryker keys tests by full name, and two pairs of ufo's tests share a name.
+
+This is a proof of concept. It is not maintained as a library.

@@ -1,0 +1,341 @@
+{
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "runs": 2,
+  "runScores": [
+    82.59,
+    82.59
+  ],
+  "tests": 489,
+  "mutation": {
+    "total": 1011,
+    "killed": 823,
+    "timeout": 12,
+    "survived": 112,
+    "noCoverage": 64,
+    "runtimeErrors": 0,
+    "compileErrors": 0,
+    "ignored": 0,
+    "score": 82.59,
+    "coveredScore": 88.17
+  },
+  "static": {
+    "total": 44,
+    "killed": 30,
+    "survived": 14
+  },
+  "reportTests": 487,
+  "testsCoveringNoMutant": 0,
+  "byFile": {
+    "src/encoding.ts": {
+      "total": 43,
+      "killed": 41,
+      "timeout": 0,
+      "survived": 1,
+      "noCoverage": 1,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 95.35,
+      "coveredScore": 97.62
+    },
+    "src/parse.ts": {
+      "total": 150,
+      "killed": 129,
+      "timeout": 0,
+      "survived": 6,
+      "noCoverage": 15,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 86,
+      "coveredScore": 95.56
+    },
+    "src/punycode.ts": {
+      "total": 180,
+      "killed": 121,
+      "timeout": 12,
+      "survived": 28,
+      "noCoverage": 19,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 73.89,
+      "coveredScore": 82.61
+    },
+    "src/query.ts": {
+      "total": 78,
+      "killed": 67,
+      "timeout": 0,
+      "survived": 9,
+      "noCoverage": 2,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 85.9,
+      "coveredScore": 88.16
+    },
+    "src/url.ts": {
+      "total": 90,
+      "killed": 68,
+      "timeout": 0,
+      "survived": 8,
+      "noCoverage": 14,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 75.56,
+      "coveredScore": 89.47
+    },
+    "src/utils.ts": {
+      "total": 470,
+      "killed": 397,
+      "timeout": 0,
+      "survived": 60,
+      "noCoverage": 13,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 84.47,
+      "coveredScore": 86.87
+    }
+  },
+  "survivedByMutator": {
+    "ConditionalExpression": 41,
+    "StringLiteral": 19,
+    "Regex": 14,
+    "EqualityOperator": 11,
+    "LogicalOperator": 10,
+    "BlockStatement": 7,
+    "ArithmeticOperator": 4,
+    "ArrayDeclaration": 2,
+    "MethodExpression": 2,
+    "BooleanLiteral": 1,
+    "ObjectLiteral": 1
+  },
+  "noCoverageByMutator": {
+    "StringLiteral": 34,
+    "BlockStatement": 7,
+    "EqualityOperator": 7,
+    "ConditionalExpression": 6,
+    "ArrayDeclaration": 4,
+    "ArithmeticOperator": 3,
+    "UpdateOperator": 2,
+    "CallExpression": 1
+  },
+  "survivedByFile": {
+    "src/utils.ts": 60,
+    "src/punycode.ts": 28,
+    "src/query.ts": 9,
+    "src/url.ts": 8,
+    "src/parse.ts": 6,
+    "src/encoding.ts": 1
+  },
+  "noCoverageByFile": {
+    "src/punycode.ts": 19,
+    "src/parse.ts": 15,
+    "src/url.ts": 14,
+    "src/utils.ts": 13,
+    "src/query.ts": 2,
+    "src/encoding.ts": 1
+  },
+  "timeouts": [
+    {
+      "id": "219",
+      "file": "src/punycode.ts",
+      "line": 21,
+      "column": 52,
+      "mutator": "EqualityOperator",
+      "status": "Timeout",
+      "original": "n > 455",
+      "replacement": "n <= 455"
+    },
+    {
+      "id": "222",
+      "file": "src/punycode.ts",
+      "line": 22,
+      "column": 11,
+      "mutator": "ArithmeticOperator",
+      "status": "Timeout",
+      "original": "n / 35",
+      "replacement": "n * 35"
+    },
+    {
+      "id": "221",
+      "file": "src/punycode.ts",
+      "line": 21,
+      "column": 70,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "original": "{ n = e(n / 35); }",
+      "replacement": "{}"
+    },
+    {
+      "id": "241",
+      "file": "src/punycode.ts",
+      "line": 34,
+      "column": 14,
+      "mutator": "UpdateOperator",
+      "status": "Timeout",
+      "original": "e--",
+      "replacement": "e++"
+    },
+    {
+      "id": "257",
+      "file": "src/punycode.ts",
+      "line": 50,
+      "column": 40,
+      "mutator": "UpdateOperator",
+      "status": "Timeout",
+      "original": "o++",
+      "replacement": "o--"
+    },
+    {
+      "id": "256",
+      "file": "src/punycode.ts",
+      "line": 49,
+      "column": 31,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "original": "{ const r = n.charCodeAt(o++); if (r >= 55296 && r <= 56319 && o < e) { const...",
+      "replacement": "{}"
+    },
+    {
+      "id": "296",
+      "file": "src/punycode.ts",
+      "line": 70,
+      "column": 45,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "original": "{ let o = 2147483647; for (const t of n) { t >= f && t < o && (o = t); } cons...",
+      "replacement": "{}"
+    },
+    {
+      "id": "345",
+      "file": "src/punycode.ts",
+      "line": 82,
+      "column": 47,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "original": "{ const s = o <= l ? 1 : o >= l + 26 ? 26 : o - l; if (n < s) { break; } cons...",
+      "replacement": "{}"
+    },
+    {
+      "id": "357",
+      "file": "src/punycode.ts",
+      "line": 84,
+      "column": 25,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "original": "n < s",
+      "replacement": "false"
+    },
+    {
+      "id": "365",
+      "file": "src/punycode.ts",
+      "line": 89,
+      "column": 59,
+      "mutator": "ArithmeticOperator",
+      "status": "Timeout",
+      "original": "u / f",
+      "replacement": "u * f"
+    },
+    {
+      "id": "360",
+      "file": "src/punycode.ts",
+      "line": 84,
+      "column": 32,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "original": "{ break; }",
+      "replacement": "{}"
+    },
+    {
+      "id": "213",
+      "file": "src/punycode.ts",
+      "line": 19,
+      "column": 30,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "original": "{ let r = 0; for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n > 455; r += 3...",
+      "replacement": "{}"
+    }
+  ],
+  "examples": [
+    {
+      "id": "595",
+      "file": "src/utils.ts",
+      "line": 107,
+      "column": 10,
+      "mutator": "ConditionalExpression",
+      "status": "Survived",
+      "original": "!!protocol && PROTOCOL_SCRIPT_RE.test(protocol)",
+      "replacement": "true",
+      "coveredBy": 6,
+      "note": "isScriptProtocol returns true for any input. Every test case expects true, so no test checks a protocol that is not a script protocol."
+    },
+    {
+      "id": "397",
+      "file": "src/query.ts",
+      "line": 62,
+      "column": 9,
+      "mutator": "ConditionalExpression",
+      "status": "Survived",
+      "original": "key === \"__proto__\" || key === \"constructor\"",
+      "replacement": "false",
+      "coveredBy": 38,
+      "note": "The __proto__ / constructor guard in parseQuery is turned off. The doc comment promises the keys are ignored; no test sends them."
+    },
+    {
+      "id": "405",
+      "file": "src/query.ts",
+      "line": 62,
+      "column": 55,
+      "mutator": "BlockStatement",
+      "status": "NoCoverage",
+      "original": "{ continue; }",
+      "replacement": "{}",
+      "coveredBy": 0,
+      "note": "Same line as 397. The guard body never runs in any test, so Stryker reports NoCoverage, not Survived. Same gap, different status."
+    },
+    {
+      "id": "95",
+      "file": "src/parse.ts",
+      "line": 78,
+      "column": 52,
+      "mutator": "Regex",
+      "status": "Survived",
+      "original": "/([^#/?]*)(.*)?/",
+      "replacement": "/([^#/?]*)(.*)/",
+      "coveredBy": 104,
+      "note": "Equivalent mutant. Without the ?, the group matches \"\" instead of undefined, and the destructuring default path = \"\" gives the same result. No test can kill it."
+    },
+    {
+      "id": "258",
+      "file": "src/punycode.ts",
+      "line": 51,
+      "column": 21,
+      "mutator": "ConditionalExpression",
+      "status": "Survived",
+      "original": "r >= 55296 && r <= 56319 && o < e",
+      "replacement": "true",
+      "coveredBy": 20,
+      "note": "The surrogate-pair check in punycode.ts. No test input has a character outside the Basic Multilingual Plane, such as an emoji. The file is a minified copy of punycode 2.1.1."
+    },
+    {
+      "id": "221",
+      "file": "src/punycode.ts",
+      "line": 21,
+      "column": 70,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "original": "{ n = e(n / 35); }",
+      "replacement": "{}",
+      "coveredBy": 4,
+      "note": "Not a survivor: a timeout. Emptying the loop body leaves n unchanged, so the loop never ends. Stryker counts a timeout as detected."
+    }
+  ]
+}
