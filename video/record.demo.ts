@@ -957,7 +957,7 @@ const steps: Step[] = [
     say: 'This is chapter three of mutation testing for the AI era. Chapter one shows why coverage misses gaps like these. Chapter two runs the same check, on tests an AI agent wrote. Both are linked in the description.',
     act: async (S) => {
       await S('clear');
-      await S('card', '<h1>Mutation Testing for the AI Era</h1><ul><li><b>1</b>100% coverage, 18% mutation score<span>garyparker.dev/blog/coverage-vs-mutation-score</span></li><li><b>2</b>the same check, on tests an AI agent wrote<span>garyparker.dev/blog/mutation-testing-ai-generated-tests</span></li><li><b>3</b>reading a mutation report<span>this video</span></li></ul>');
+      await S('card', '<h1>Mutation Testing for the AI Era</h1><ul><li><b>1</b>why coverage misses these gaps<span>garyparker.dev/blog/coverage-vs-mutation-score</span></li><li><b>2</b>the same check, on tests an AI agent wrote<span>garyparker.dev/blog/mutation-testing-ai-generated-tests</span></li><li><b>3</b>reading a mutation report<span>this video</span></li></ul>');
     },
   },
 ];
