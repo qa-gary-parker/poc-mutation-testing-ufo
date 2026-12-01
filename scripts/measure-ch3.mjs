@@ -13,7 +13,7 @@ const EXAMPLES = [
   { id: '397', mutator: 'ConditionalExpression', note: 'The __proto__ / constructor guard in parseQuery is turned off. The doc comment promises the keys are ignored; no test sends them.' },
   { id: '405', mutator: 'BlockStatement', note: 'Same line as 397. The guard body never runs in any test, so Stryker reports NoCoverage, not Survived. Same gap, different status.' },
   { id: '95', mutator: 'Regex', note: 'Equivalent mutant. Without the ?, the group matches "" instead of undefined, and the destructuring default path = "" gives the same result. No test can kill it.' },
-  { id: '258', mutator: 'ConditionalExpression', note: 'The surrogate-pair check in punycode.ts. No test input has a character outside the Basic Multilingual Plane, such as an emoji. The file is a minified copy of punycode 2.1.1.' },
+  { id: '258', mutator: 'ConditionalExpression', note: 'The surrogate-pair check in punycode.ts, mutated to true. Valid input, emoji included, gives the same output; only a lone low surrogate after another character changes it. The file is a minified copy of punycode 2.1.1.' },
   { id: '221', mutator: 'BlockStatement', note: 'Not a survivor: a timeout. Emptying the loop body leaves n unchanged, so the loop never ends. Stryker counts a timeout as detected.' },
 ];
 
@@ -135,7 +135,11 @@ const summary = {
   noCoverageByMutator: tally(all.filter((m) => m.status === 'NoCoverage'), 'mutatorName'),
   survivedByFile: tally(all.filter((m) => m.status === 'Survived'), 'file'),
   noCoverageByFile: tally(all.filter((m) => m.status === 'NoCoverage'), 'file'),
-  timeouts: all.filter((m) => m.status === 'Timeout').map(pick),
+  // Stryker's report order changes between runs; sort so summary.json is stable
+  timeouts: all
+    .filter((m) => m.status === 'Timeout')
+    .sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.column - b.column)
+    .map(pick),
   examples,
 };
 writeFileSync(join(OUT, 'summary.json'), `${JSON.stringify(summary, null, 2)}\n`);

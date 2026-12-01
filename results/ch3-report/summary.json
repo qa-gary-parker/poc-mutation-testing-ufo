@@ -144,6 +144,16 @@
   },
   "timeouts": [
     {
+      "id": "213",
+      "file": "src/punycode.ts",
+      "line": 19,
+      "column": 30,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "original": "{ let r = 0; for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n > 455; r += 3...",
+      "replacement": "{}"
+    },
+    {
       "id": "219",
       "file": "src/punycode.ts",
       "line": 21,
@@ -152,16 +162,6 @@
       "status": "Timeout",
       "original": "n > 455",
       "replacement": "n <= 455"
-    },
-    {
-      "id": "222",
-      "file": "src/punycode.ts",
-      "line": 22,
-      "column": 11,
-      "mutator": "ArithmeticOperator",
-      "status": "Timeout",
-      "original": "n / 35",
-      "replacement": "n * 35"
     },
     {
       "id": "221",
@@ -174,6 +174,16 @@
       "replacement": "{}"
     },
     {
+      "id": "222",
+      "file": "src/punycode.ts",
+      "line": 22,
+      "column": 11,
+      "mutator": "ArithmeticOperator",
+      "status": "Timeout",
+      "original": "n / 35",
+      "replacement": "n * 35"
+    },
+    {
       "id": "241",
       "file": "src/punycode.ts",
       "line": 34,
@@ -184,16 +194,6 @@
       "replacement": "e++"
     },
     {
-      "id": "257",
-      "file": "src/punycode.ts",
-      "line": 50,
-      "column": 40,
-      "mutator": "UpdateOperator",
-      "status": "Timeout",
-      "original": "o++",
-      "replacement": "o--"
-    },
-    {
       "id": "256",
       "file": "src/punycode.ts",
       "line": 49,
@@ -202,6 +202,16 @@
       "status": "Timeout",
       "original": "{ const r = n.charCodeAt(o++); if (r >= 55296 && r <= 56319 && o < e) { const...",
       "replacement": "{}"
+    },
+    {
+      "id": "257",
+      "file": "src/punycode.ts",
+      "line": 50,
+      "column": 40,
+      "mutator": "UpdateOperator",
+      "status": "Timeout",
+      "original": "o++",
+      "replacement": "o--"
     },
     {
       "id": "296",
@@ -234,16 +244,6 @@
       "replacement": "false"
     },
     {
-      "id": "365",
-      "file": "src/punycode.ts",
-      "line": 89,
-      "column": 59,
-      "mutator": "ArithmeticOperator",
-      "status": "Timeout",
-      "original": "u / f",
-      "replacement": "u * f"
-    },
-    {
       "id": "360",
       "file": "src/punycode.ts",
       "line": 84,
@@ -254,14 +254,14 @@
       "replacement": "{}"
     },
     {
-      "id": "213",
+      "id": "365",
       "file": "src/punycode.ts",
-      "line": 19,
-      "column": 30,
-      "mutator": "BlockStatement",
+      "line": 89,
+      "column": 59,
+      "mutator": "ArithmeticOperator",
       "status": "Timeout",
-      "original": "{ let r = 0; for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n > 455; r += 3...",
-      "replacement": "{}"
+      "original": "u / f",
+      "replacement": "u * f"
     }
   ],
   "examples": [
@@ -323,7 +323,7 @@
       "original": "r >= 55296 && r <= 56319 && o < e",
       "replacement": "true",
       "coveredBy": 20,
-      "note": "The surrogate-pair check in punycode.ts. No test input has a character outside the Basic Multilingual Plane, such as an emoji. The file is a minified copy of punycode 2.1.1."
+      "note": "The surrogate-pair check in punycode.ts, mutated to true. Valid input, emoji included, gives the same output; only a lone low surrogate after another character changes it. The file is a minified copy of punycode 2.1.1."
     },
     {
       "id": "221",

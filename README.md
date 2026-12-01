@@ -29,9 +29,9 @@ Write-up: [Reading a mutation report](https://garyparker.dev/blog/reading-a-muta
 - Mutants worth reading:
   - #595 `utils.ts:107`, Survived: `isScriptProtocol` mutated to always return `true`. Every test case expects `true`.
   - #397 `query.ts:62`, Survived: the `__proto__` / `constructor` guard turned off. No test sends those keys.
-  - #405 `query.ts:62`, NoCoverage: the same guard's body. Same gap as #397, different status.
+  - #405 `query.ts:62`, NoCoverage: the same guard's body. Same gap as #397, different status. That line has 6 survivors and 1 no-coverage mutant.
   - #95 `parse.ts:78`, Survived: an equivalent mutant. No test can kill it.
-  - #258 `punycode.ts:51`, Survived: the surrogate-pair check. No test input has a character outside the Basic Multilingual Plane.
+  - #258 `punycode.ts:51`, Survived: the surrogate-pair check mutated to `true`. Only malformed input (a lone low surrogate after another character) gives a different result.
   - #221 `punycode.ts:21`, Timeout: an empty loop body never ends.
 - Every timeout and the full examples: [`results/ch3-report/summary.md`](results/ch3-report/summary.md). The Stryker HTML report: `results/ch3-report/mutation.html`.
 
@@ -52,6 +52,7 @@ npm test               # checks results/ against the numbers above
 - [`vitest.subject.config.ts`](vitest.subject.config.ts): runs ufo's suite. [`stryker.config.mjs`](stryker.config.mjs) uses it, and mutates `subject/src` except `index.ts`, which only re-exports.
 - [`scripts/measure-ch3.mjs`](scripts/measure-ch3.mjs): runs ufo's suite once, runs Stryker twice, fails if any mutant's status differs between the runs, and writes `results/ch3-report/`.
 - `results/ch3-report/`: `summary.json` and `summary.md` (the numbers above), `mutation.json` and `mutation.html` (the raw report), `test.txt`, `stryker-1.txt`, `stryker-2.txt`, and `env.json` (tool versions, machine, run times).
+- `results/ch3-report-under-load/`: a rerun on a busy machine (load average 32) that the measure script rejected. 9 static mutants timed out in the second run (8 had survived and 1 was killed in the first), and the second run scored 83.38%. `differ.json` lists them; `stryker-1.txt` and `stryker-2.txt` are the two logs.
 - [`tests/ch3-report.test.ts`](tests/ch3-report.test.ts): checks the headline numbers in `summary.json`, and recounts the statuses from `mutation.json`.
 - [`.github/workflows/measure.yml`](.github/workflows/measure.yml): checks `subject/` against ufo at the pinned commit, runs the measure and the tests, and fails if `results/ch3-report/summary.json` changes.
 
@@ -63,7 +64,7 @@ ufo's files are copied into `subject/` instead of fetched at run time. The run n
 
 - Tools: StrykerJS 10.1.1 with `@stryker-mutator/vitest-runner` 10.1.1, Vitest 4.1.5 (ufo asks for `^4.1.5` at this commit; this repo pins the exact version), Node v24.14.1, macOS (Darwin 24.6.0, arm64), as recorded in `results/ch3-report/env.json`.
 - Stryker uses its default mutators and `perTest` coverage analysis. Mutation score = (killed + timeout) / (killed + timeout + survived + no coverage). Score of covered code leaves out no-coverage mutants.
-- 2 Stryker runs, 82.59% on both, with the same status for every mutant. The runs took 32 s and 25 s.
+- 2 Stryker runs, 82.59% on both, with the same status for every mutant.
 - Vitest runs 489 tests. The report lists 487: Stryker keys tests by full name, and two pairs of ufo's tests share a name.
 
 This is a proof of concept. It is not maintained as a library.

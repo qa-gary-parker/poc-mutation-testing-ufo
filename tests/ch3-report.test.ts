@@ -72,11 +72,34 @@ describe('chapter 3: the numbers in the post', () => {
   });
 });
 
+describe('chapter 3: the rejected run under load', () => {
+  const loaded = JSON.parse(readFileSync('results/ch3-report-under-load/differ.json', 'utf8'));
+
+  it('turned 9 static mutants into timeouts', () => {
+    expect(loaded.mutants).toHaveLength(9);
+    expect(loaded.mutants.every((m: { static: boolean; run2: string }) => m.static && m.run2 === 'Timeout')).toBe(true);
+    expect(loaded.mutants.map((m: { run1: string }) => m.run1).sort()).toEqual([...Array(8).fill('Survived'), 'Killed'].sort());
+  });
+
+  it('scored 82.59% then 83.38%', () => {
+    const score = (n: number) => readFileSync(`results/ch3-report-under-load/stryker-${n}.txt`, 'utf8').match(/All files\s+\|\s+([\d.]+)/)?.[1];
+    expect([score(1), score(2)]).toEqual(['82.59', '83.38']);
+  });
+});
+
 describe('chapter 3: the summary matches the raw report', () => {
   it('counts the same statuses as mutation.json', () => {
     const statuses: Record<string, number> = {};
     for (const file of Object.values<{ mutants: { status: string }[] }>(report.files))
       for (const m of file.mutants) statuses[m.status] = (statuses[m.status] ?? 0) + 1;
     expect(statuses).toEqual({ Killed: 823, Timeout: 12, Survived: 112, NoCoverage: 64 });
+  });
+
+  it('has 6 survivors and 1 no-coverage mutant on the query.ts guard line', () => {
+    const line62 = report.files['subject/src/query.ts'].mutants.filter((m: { location: { start: { line: number } } }) => m.location.start.line === 62);
+    const statuses = line62.map((m: { status: string }) => m.status);
+    expect(statuses.filter((s: string) => s === 'Survived')).toHaveLength(6);
+    expect(statuses.filter((s: string) => s === 'NoCoverage')).toHaveLength(1);
+    expect(statuses.filter((s: string) => s === 'Killed')).toHaveLength(3);
   });
 });

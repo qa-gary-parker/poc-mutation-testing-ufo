@@ -1,15 +1,15 @@
-16:24:41 (89344) INFO ProjectReader Found 6 of 34 file(s) to be mutated.
-16:24:41 (89344) INFO Instrumenter Instrumented 6 source file(s) with 1011 mutant(s)
-16:24:41 (89344) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
-16:24:41 (89344) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
-16:24:42 (89344) INFO DryRunExecutor Initial test run succeeded. Ran 489 tests in 1 second (net 47.441031999998984 ms, overhead 1021.558968000001 ms).
+09:38:38 (52643) INFO ProjectReader Found 6 of 35 file(s) to be mutated.
+09:38:39 (52643) INFO Instrumenter Instrumented 6 source file(s) with 1011 mutant(s)
+09:38:39 (52643) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+09:38:39 (52643) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+09:38:40 (52643) INFO DryRunExecutor Initial test run succeeded. Ran 489 tests in 1 second (net 52.90863600000063 ms, overhead 1151.0913639999994 ms).
 
 All tests
   base.test.ts
     ✓ withBase "/" + "/" [line 35] (killed 1)
-    ✓ withBase "/foo" + "" [line 35] (killed 12)
-    ✓ withBase "/foo/" + "/" [line 35] (killed 3)
-    ✓ withBase "/foo" + "/bar" [line 35] (killed 8)
+    ✓ withBase "/foo" + "" [line 35] (killed 13)
+    ✓ withBase "/foo/" + "/" [line 35] (killed 4)
+    ✓ withBase "/foo" + "/bar" [line 35] (killed 6)
     ✓ withBase "/base/" + "/base" [line 35] (killed 8)
     ✓ withBase "/base" + "/base/" [line 35] (killed 4)
     ~ withBase "/base" + "/base/a" [line 35] (covered 52)
@@ -65,23 +65,23 @@ All tests
     ~ encodeHash !@#$%&*()-_=+[]{};:'",.<>/?`~ [line 78] (covered 7)
     ~ encodeHash +=& [line 78] (covered 7)
     ~ encodeHash abc{def}ghi^jkl [line 78] (covered 7)
-    ~ encodeQueryValue hello world [line 103] (covered 15)
+    ✓ encodeQueryValue hello world [line 103] (killed 1)
     ~ encodeQueryValue hello+world [line 103] (covered 15)
     ~ encodeQueryValue key=value [line 103] (covered 15)
     ~ encodeQueryValue true [line 103] (covered 15)
     ~ encodeQueryValue 42 [line 103] (covered 15)
-    ~ encodeQueryValue a=1&b=2 [line 103] (covered 15)
+    ✓ encodeQueryValue a=1&b=2 [line 103] (killed 1)
     ~ encodeQueryValue apple,banana,cherry [line 103] (covered 15)
-    ✓ encodeQueryValue !@#$%^&*()_+{}[]|\:;<>,./? [line 103] (killed 2)
-    ✓ encodeQueryKey key [line 118] (killed 1)
+    ✓ encodeQueryValue !@#$%^&*()_+{}[]|\:;<>,./? [line 103] (killed 3)
+    ~ encodeQueryKey key [line 118] (covered 17)
     ✓ encodeQueryKey key=value [line 118] (killed 1)
     ~ encodeQueryKey 123 [line 118] (covered 17)
     ~ encodeQueryKey =value [line 118] (covered 17)
     ~ encodePath path/to/resource [line 139] (covered 9)
     ~ encodePath /path/to/resource [line 139] (covered 9)
-    ~ encodePath path?query=value [line 139] (covered 9)
+    ✓ encodePath path?query=value [line 139] (killed 1)
     ✓ encodePath path#hash [line 139] (killed 1)
-    ✓ encodePath path&param=value [line 139] (killed 1)
+    ~ encodePath path&param=value [line 139] (covered 9)
     ✓ encodePath path+to+resource [line 139] (killed 1)
     ~ encodePath path/to/resource/ [line 139] (covered 9)
     ~ encodePath path/to/re source [line 139] (covered 9)
@@ -94,7 +94,7 @@ All tests
     ~ encodeParam !@#$%^&*()_-+=[]{}\|;:'",.<>/? [line 160] (covered 11)
     ~ encodeParam 123 [line 160] (covered 11)
     ~ encodeParam true [line 160] (covered 11)
-    ✓ decode %7B%7D%5E [line 188] (killed 1)
+    ✓ decode %7B%7D%5E [line 188] (killed 2)
     ~ decode %2B%3D%26 [line 188] (covered 3)
     ~ decode !%40%23%24%25%26%2A%28%29-_%3D%2B%5B%5D%7B%7D%3B%3A%27%22%2C.%3C%3E%2F%3F%60%7C%5C%22 [line 188] (covered 3)
     ~ decode hello%20world [line 188] (covered 3)
@@ -114,11 +114,11 @@ All tests
     ~ isSamePath /%D1%82%D0%B5%D1%81%D1%82 == /тест [line 15] (covered 22)
     ✓ isSamePath /foo != /bar [line 21] (killed 1)
   join.test.ts
-    ✓ joinURL joinURL() === "" [line 31] (killed 1)
+    ✓ joinURL joinURL() === "" [line 31] (killed 3)
     ~ joinURL joinURL("/") === "/" [line 31] (covered 6)
-    ✓ joinURL joinURL(, "./") === "./" [line 31] (killed 2)
-    ~ joinURL joinURL("./", "a") === "./a" [line 31] (covered 26)
-    ~ joinURL joinURL("./a", "./b") === "./a/b" [line 31] (covered 27)
+    ✓ joinURL joinURL(, "./") === "./" [line 31] (killed 3)
+    ✓ joinURL joinURL("./", "a") === "./a" [line 31] (killed 1)
+    ✓ joinURL joinURL("./a", "./b") === "./a/b" [line 31] (killed 1)
     ~ joinURL joinURL("/a") === "/a" [line 31] (covered 6)
     ~ joinURL joinURL("a", "b") === "a/b" [line 31] (covered 27)
     ✓ joinURL joinURL("/", "/b") === "/b" [line 31] (killed 1)
@@ -146,7 +146,7 @@ All tests
     ~ joinRelativeURL joinRelativeURL("/", "./foo", "bar") === "/foo/bar" [line 60] (covered 60)
     ✓ joinRelativeURL joinRelativeURL("https://google.com/", "./foo", "/bar") === "https://google.com/foo/bar" [line 60] (killed 3)
     ✓ joinRelativeURL joinRelativeURL("//google.com/", "./foo", "/bar") === "//google.com/foo/bar" [line 60] (killed 1)
-    ✓ joinRelativeURL joinRelativeURL("/a", "../b") === "/b" [line 60] (killed 6)
+    ✓ joinRelativeURL joinRelativeURL("/a", "../b") === "/b" [line 60] (killed 7)
     ~ joinRelativeURL joinRelativeURL("/a/b/c", "../../d") === "/a/d" [line 60] (covered 67)
     ~ joinRelativeURL joinRelativeURL("/a", "../../d") === "/d" [line 60] (covered 78)
     ~ joinRelativeURL joinRelativeURL("/a", ".././../d") === "/d" [line 60] (covered 78)
@@ -160,17 +160,17 @@ All tests
     ~ joinRelativeURL joinRelativeURL("../a/", "../b") === "b" [line 60] (covered 79)
     ✓ joinRelativeURL joinRelativeURL("https://google.com/", "../foo") === "https://google.com/foo" [line 60] (killed 8)
   normalize.test.ts
-    ✓ normalizeURL http://foo.com [line 87] (killed 49)
-    ✓ normalizeURL http://foo.com/bar [line 87] (killed 4)
+    ✓ normalizeURL http://foo.com [line 87] (killed 37)
+    ✓ normalizeURL http://foo.com/bar [line 87] (killed 3)
     ~ normalizeURL proto://path/to [line 87] (covered 159)
-    ✓ normalizeURL /bar [line 87] (killed 3)
+    ✓ normalizeURL /bar [line 87] (killed 4)
     ~ normalizeURL bar [line 87] (covered 128)
     ~ normalizeURL ./ [line 87] (covered 128)
     ~ normalizeURL . [line 87] (covered 128)
     ~ normalizeURL [line 87] (covered 129)
     ~ normalizeURL ./foo [line 87] (covered 128)
-    ✓ normalizeURL .#hash [line 87] (killed 1)
-    ✓ normalizeURL .?foo=123 [line 87] (killed 22)
+    ✓ normalizeURL .#hash [line 87] (killed 2)
+    ✓ normalizeURL .?foo=123 [line 87] (killed 21)
     ~ normalizeURL ./?foo=123#hash [line 87] (covered 181)
     ~ normalizeURL /test?query=123#hash [line 87] (covered 181)
     ~ normalizeURL test?query=123#hash [line 87] (covered 181)
@@ -179,13 +179,13 @@ All tests
     ~ normalizeURL /test%2Bfile.txt [line 87] (covered 128)
     ~ normalizeURL http://foo.com/test?query=123#hash [line 87] (covered 212)
     ~ normalizeURL http://localhost:3000 [line 87] (covered 161)
-    ✓ normalizeURL http://my_email%40gmail.com:password@www.my_site.com [line 87] (killed 5)
+    ✓ normalizeURL http://my_email%40gmail.com:password@www.my_site.com [line 87] (killed 6)
     ~ normalizeURL /test?query=123,123#hash, test [line 87] (covered 181)
     ~ normalizeURL http://test.com/%C3%B6?foo=تست [line 87] (covered 214)
     ✓ normalizeURL /http:/ [line 87] (killed 1)
     ~ normalizeURL http://[2001:db8:85a3:8d3:1319:8a2e:370:7348]/ [line 87] (covered 159)
-    ✓ normalizeURL http://localhost/?redirect=http:%2F%2Fgoogle.com?q=test [line 87] (killed 1)
-    ✓ normalizeURL http://localhost/?email=some+v1@email.com [line 87] (killed 2)
+    ~ normalizeURL http://localhost/?redirect=http:%2F%2Fgoogle.com?q=test [line 87] (covered 214)
+    ✓ normalizeURL http://localhost/?email=some+v1@email.com [line 87] (killed 1)
     ✓ normalizeURL http://localhost/?email=some%2Bv1%40email.com [line 87] (killed 1)
     ✓ normalizeURL http://localhost/abc/deg%2F%2Ftest?email=some+v1@email.com [line 87] (killed 2)
     ✓ normalizeURL http://localhost/abc/deg%2f%3f%26?email=some+v1@email.com&foo=bar [line 87] (killed 1)
@@ -197,8 +197,8 @@ All tests
     ~ normalizeURL http://foo.com/blah_blah_(wikipedia)_(again) [line 93] (covered 174)
     ~ normalizeURL http://www.example.com/wpstyle/?p=364 [line 93] (covered 229)
     ✓ normalizeURL https://www.example.com/foo/?bar=baz&inga=42&quux [line 93] (killed 2)
-    ✓ normalizeURL http://✪df.ws/123 [line 93] (killed 64)
-    ✓ normalizeURL http://userid:password@example.com:8080 [line 93] (killed 3)
+    ✓ normalizeURL http://✪df.ws/123 [line 93] (killed 60)
+    ✓ normalizeURL http://userid:password@example.com:8080 [line 93] (killed 2)
     ~ normalizeURL http://userid:password@example.com:8080/ [line 93] (covered 178)
     ~ normalizeURL http://userid@example.com [line 93] (covered 180)
     ~ normalizeURL http://userid@example.com/ [line 93] (covered 178)
@@ -220,14 +220,14 @@ All tests
     ~ normalizeURL http://j.mp [line 93] (covered 178)
     ~ normalizeURL ftp://foo.bar/baz [line 93] (covered 174)
     ✓ normalizeURL http://مثال.إختبار [line 93] (killed 15)
-    ✓ normalizeURL http://例子.测试 [line 93] (killed 7)
+    ✓ normalizeURL http://例子.测试 [line 93] (killed 6)
     ✓ normalizeURL http://उदाहरण.परीक्षा [line 93] (killed 1)
     ~ normalizeURL http://1337.net [line 93] (covered 178)
     ~ normalizeURL http://a.b-c.de [line 93] (covered 178)
     ~ normalizeURL http://223.255.255.254 [line 93] (covered 178)
   parse.test.ts
-    ✓ parseURL //test [line 180] (killed 21)
-    ✓ parseURL https://test.com [line 180] (killed 5)
+    ✓ parseURL //test [line 180] (killed 20)
+    ✓ parseURL https://test.com [line 180] (killed 8)
     ✓ parseURL http://test.com?foo=bar [line 180] (killed 4)
     ✓ parseURL /test [line 180] (killed 3)
     ✓ parseURL file:///home/user [line 180] (killed 1)
@@ -242,7 +242,7 @@ All tests
     ~ parseURL blob:https://video_url [line 180] (covered 16)
     ~ parseURL  https://invalid.com [line 180] (covered 69)
     ~ parseURL  javascript:alert('hello') [line 180] (covered 16)
-    ✓ parseHost localhost:3000 [line 193] (killed 6)
+    ✓ parseHost localhost:3000 [line 193] (killed 9)
     ✓ parseHost google.com [line 193] (killed 2)
     ✓ parseFilename works [line 285] (killed 5)
     ~ parseFilename /path/to/filename.ext,false [line 290] (covered 40)
@@ -283,11 +283,11 @@ All tests
     ~ parseFilename /path/to/dir/../filename.ext,true [line 290] (covered 40)
     ~ parseFilename /path/to/dir/../filename.ext/,true [line 290] (covered 40)
   punycode.test.ts
-    ~ punycode (toASCII) aa--: Label with hyphens in 3rd and 4th position [line 13] (covered 20)
-    ✓ punycode (toASCII) a†-- [line 13] (killed 9)
+    ✓ punycode (toASCII) aa--: Label with hyphens in 3rd and 4th position [line 13] (killed 3)
+    ✓ punycode (toASCII) a†-- [line 13] (killed 15)
     ~ punycode (toASCII) ab--c [line 13] (covered 20)
     ~ punycode (toASCII) -x: Label with leading hyphen [line 13] (covered 20)
-    ✓ punycode (toASCII) -† [line 13] (killed 2)
+    ~ punycode (toASCII) -† [line 13] (covered 151)
     ✓ punycode (toASCII) -x.xn--nxa [line 13] (killed 1)
     ~ punycode (toASCII) -x.β [line 13] (covered 146)
     ~ punycode (toASCII) x-.xn--nxa: Label with trailing hyphen [line 13] (covered 20)
@@ -298,7 +298,7 @@ All tests
     ~ punycode (toASCII) xn--nxa.β: Mixed [line 13] (covered 146)
     ~ punycode (toASCII) ab--c.xn--nxa [line 13] (covered 20)
     ~ punycode (toASCII) ab--c.β [line 13] (covered 146)
-    ✓ punycode (toASCII) ශ්‍රී: processing_option is Nontransitional_Processing [line 13] (killed 1)
+    ✓ punycode (toASCII) ශ්‍රී: processing_option is Nontransitional_Processing [line 13] (killed 2)
     ✓ punycode (toASCII) نامه‌ای [line 13] (killed 2)
     ~ punycode (toASCII) x01234567890123456789012345678901234567890123456789012345678901x: Label longer than 63 code points [line 13] (covered 20)
     ~ punycode (toASCII) x01234567890123456789012345678901234567890123456789012345678901† [line 13] (covered 154)
@@ -308,21 +308,21 @@ All tests
     ~ punycode (toASCII) 01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.xn--nxa [line 13] (covered 20)
     ~ punycode (toASCII) 01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.01234567890123456789012345678901234567890123456789.0123456789012345678901234567890123456789012345678.β [line 13] (covered 146)
   query.test.ts
-    ✓ withQuery  with {} [line 69] (killed 3)
+    ✓ withQuery  with {} [line 69] (killed 1)
     ~ withQuery / with {} [line 69] (covered 89)
-    ✓ withQuery ?test with {} [line 69] (killed 6)
-    ✓ withQuery /?test with {} [line 69] (killed 4)
-    ✓ withQuery /?test with {"foo":"0"} [line 69] (killed 3)
+    ✓ withQuery ?test with {} [line 69] (killed 13)
+    ✓ withQuery /?test with {} [line 69] (killed 6)
+    ✓ withQuery /?test with {"foo":"0"} [line 69] (killed 4)
     ✓ withQuery /?test with {"foo":0} [line 69] (killed 6)
     ~ withQuery /?test with {"foo":1} [line 69] (covered 153)
     ~ withQuery /?foo=1 with {"foo":2} [line 69] (covered 148)
-    ✓ withQuery /?foo=1 with {"foo":true,"bar":false} [line 69] (killed 3)
+    ✓ withQuery /?foo=1 with {"foo":true,"bar":false} [line 69] (killed 2)
     ~ withQuery /?foo=1 with {} [line 69] (covered 114)
-    ~ withQuery /?foo=1 with {"foo":null} [line 69] (covered 148)
+    ✓ withQuery /?foo=1 with {"foo":null} [line 69] (killed 1)
     ~ withQuery / with {"email":"some email.com"} [line 69] (covered 128)
     ~ withQuery / with {"key with space":"spaced value"} [line 69] (covered 128)
-    ✓ withQuery / with {"str":"&","str2":"%26"} [line 69] (killed 1)
-    ~ withQuery /?x=1,2,3 with {"y":"1,2,3"} [line 69] (covered 150)
+    ~ withQuery / with {"str":"&","str2":"%26"} [line 69] (covered 128)
+    ✓ withQuery /?x=1,2,3 with {"y":"1,2,3"} [line 69] (killed 1)
     ~ withQuery http://a.com?v=1 with {"x":2} [line 69] (covered 184)
     ~ withQuery / with {"json":"{\"test\":[\"content\"]}"} [line 69] (covered 128)
     ✓ withQuery / with {"param":["3",""]} [line 69] (killed 4)
@@ -349,16 +349,16 @@ All tests
     ~ resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c' [line 15] (covered 104)
     ~ resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c' [line 15] (covered 105)
     ✓ resolveURL [ '/a?foo=bar#123', 'b/', 'c/' ] -> '/a/b/c/?foo=bar#123' [line 15] (killed 2)
-    ✓ resolveURL [ 'http://foo.com', 'a' ] -> 'http://foo.com/a' [line 15] (killed 2)
-    ✓ resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4' [line 15] (killed 11)
+    ~ resolveURL [ 'http://foo.com', 'a' ] -> 'http://foo.com/a' [line 15] (covered 138)
+    ✓ resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4' [line 15] (killed 10)
     ✓ resolveURL invalid URL (null) [line 19] (killed 3)
     ~ resolveURL invalid URL (array) [line 25] (covered 7)
     ~ resolveURL no arguments [line 31] (covered 12)
   trailing-slash.test.ts
-    ~ withTrailingSlash, queryParams: false [line 16] (covered 8)
+    ✓ withTrailingSlash, queryParams: false [line 16] (killed 2)
     ~ withTrailingSlash, queryParams: false bar [line 16] (covered 8)
     ✓ withTrailingSlash, queryParams: false bar#abc [line 16] (killed 3)
-    ✓ withTrailingSlash, queryParams: false bar/ [line 16] (killed 1)
+    ~ withTrailingSlash, queryParams: false bar/ [line 16] (covered 7)
     ~ withTrailingSlash, queryParams: false foo?123 [line 16] (covered 8)
     ~ withTrailingSlash, queryParams: false foo/?123 [line 16] (covered 8)
     ~ withTrailingSlash, queryParams: false foo/?123#abc [line 16] (covered 8)
@@ -373,7 +373,7 @@ All tests
     ✓ withTrailingSlash, queryParams: true #abc [line 40] (killed 4)
     ~ withTrailingSlash, queryParams: true # [line 40] (covered 24)
     ~ withTrailingSlash, queryParams: true falsy value [line 45] (covered 9)
-    ✓ withoutTrailingSlash, queryParams: false [line 65] (killed 5)
+    ✓ withoutTrailingSlash, queryParams: false [line 65] (killed 2)
     ~ withoutTrailingSlash, queryParams: false / [line 65] (covered 18)
     ~ withoutTrailingSlash, queryParams: false bar [line 65] (covered 15)
     ~ withoutTrailingSlash, queryParams: false bar#abc [line 65] (covered 15)
@@ -382,7 +382,7 @@ All tests
     ~ withoutTrailingSlash, queryParams: false foo/?123 [line 65] (covered 15)
     ~ withoutTrailingSlash, queryParams: false foo/?123#abc [line 65] (covered 15)
     ~ withoutTrailingSlash, queryParams: false foo/?k=v [line 65] (covered 15)
-    ✓ withoutTrailingSlash, queryParams: false foo/?k=/ [line 65] (killed 2)
+    ✓ withoutTrailingSlash, queryParams: false foo/?k=/ [line 65] (killed 1)
     ✓ withoutTrailingSlash, queryParams: false falsy value [line 70] (killed 1)
     ✓ withoutTrailingSlash, queryParams: true [line 95] (killed 4)
     ✓ withoutTrailingSlash, queryParams: true / [line 95] (killed 15)
@@ -401,9 +401,9 @@ All tests
     ~ withoutTrailingSlash, queryParams: true /#abc [line 95] (covered 37)
     ~ withoutTrailingSlash, queryParams: true falsy value [line 100] (covered 17)
   url.test.ts
-    ✓ $URL getters [line 5] (killed 79)
-    ✓ $URL append [line 36] (killed 13)
-    ✓ $URL throws error if appending with another url with protocol [line 49] (killed 3)
+    ✓ $URL getters [line 5] (killed 66)
+    ✓ $URL append [line 36] (killed 14)
+    ✓ $URL throws error if appending with another url with protocol [line 49] (killed 4)
     ✓ $URL constructor errors null throw [line 71] (killed 3)
     ~ $URL constructor errors 123 throw [line 71] (covered 7)
     ~ $URL constructor errors [object Object] throw [line 71] (covered 7)
@@ -411,13 +411,13 @@ All tests
     ✓ hasProtocol // [line 51] (killed 1)
     ✓ hasProtocol /// [line 51] (killed 1)
     ✓ hasProtocol C:/test [line 51] (killed 2)
-    ✓ hasProtocol /test [line 51] (killed 1)
+    ~ hasProtocol /test [line 51] (covered 14)
     ✓ hasProtocol custom:/ [line 51] (killed 6)
     ~ hasProtocol https:// [line 51] (covered 13)
     ~ hasProtocol https://test.com [line 51] (covered 13)
     ~ hasProtocol file:///home/user [line 51] (covered 13)
     ~ hasProtocol https:\/foo.com [line 51] (covered 13)
-    ✓ hasProtocol tel: [line 51] (killed 4)
+    ✓ hasProtocol tel: [line 51] (killed 5)
     ~ hasProtocol javascript:alert(true) [line 51] (covered 13)
     ✓ hasProtocol  javascript:alert(true) [line 51] (killed 1)
     ~ hasProtocol  javascript:alert(true) [line 51] (covered 13)
@@ -439,8 +439,8 @@ All tests
     ✓ isRelative .// [line 88] (killed 4)
     ~ isRelative ../test [line 88] (covered 7)
     ~ isRelative https:// [line 88] (covered 7)
-    ✓ stringifyParsedURL .#hash [line 128] (killed 3)
-    ✓ stringifyParsedURL .?foo=123 [line 128] (killed 2)
+    ✓ stringifyParsedURL .#hash [line 128] (killed 7)
+    ✓ stringifyParsedURL .?foo=123 [line 128] (killed 3)
     ~ stringifyParsedURL ./?foo=123#hash [line 128] (covered 37)
     ~ stringifyParsedURL /test?query=123#hash [line 128] (covered 37)
     ~ stringifyParsedURL test?query=123#hash [line 128] (covered 37)
@@ -451,7 +451,7 @@ All tests
     ~ stringifyParsedURL http://localhost:3000 [line 128] (covered 37)
     ~ stringifyParsedURL http://my_email%40gmail.com:password@www.my_site.com [line 128] (covered 37)
     ~ stringifyParsedURL /test?query=123,123#hash, test [line 128] (covered 37)
-    ✓ stringifyParsedURL [object Object] [line 128] (killed 1)
+    ✓ stringifyParsedURL [object Object] [line 128] (killed 4)
     ✓ withHttp https://example.com [line 151] (killed 11)
     ~ withHttp ftp://example.com/test?foo [line 151] (covered 11)
     ~ withHttp https://foo.com/test?query=123#hash [line 151] (covered 11)
@@ -482,13 +482,13 @@ All tests
     ~ withoutProtocol skype:1234567890 [line 253] (covered 11)
     ~ withoutProtocol callto://+1234567890 [line 253] (covered 11)
     ✓ isEqual /foo == /foo/ [line 271] (killed 7)
-    ✓ isEqual foo == /foo [line 271] (killed 7)
+    ✓ isEqual foo == /foo [line 271] (killed 6)
     ~ isEqual foo == /foo/ [line 271] (covered 32)
     ✓ isEqual /foo%20bar/ == /foo bar [line 271] (killed 3)
-    ✓ isEqual foo == /foo {"leadingSlash":true} [line 271] (killed 3)
+    ✓ isEqual foo == /foo {"leadingSlash":true} [line 271] (killed 2)
     ✓ isEqual foo == foo/ {"trailingSlash":true} [line 271] (killed 2)
     ✓ isEqual /foo%20bar/ == /foo bar {"encoding":true} [line 271] (killed 1)
-    ✓ withFragment "https://example.com" + "foo" [line 315] (killed 11)
+    ✓ withFragment "https://example.com" + "foo" [line 315] (killed 9)
     ~ withFragment "https://example.com#bar" + "foo" [line 315] (covered 112)
     ~ withFragment "https://example.com" + "" [line 315] (covered 6)
     ~ withFragment "https://example.com#bar" + "0" [line 315] (covered 112)
@@ -500,7 +500,7 @@ All tests
     ~ withoutFragment /foo#bar [line 346] (covered 63)
     ~ withoutFragment /foo/#bar [line 346] (covered 63)
     ~ withoutFragment /foo?bar#baz [line 346] (covered 65)
-    ✓ withoutHost https://example.com [line 377] (killed 7)
+    ✓ withoutHost https://example.com [line 377] (killed 9)
     ~ withoutHost ?foo=123#hash [line 377] (covered 43)
     ~ withoutHost ? [line 377] (covered 44)
     ~ withoutHost https://example.com/test?foo=123#hash [line 377] (covered 72)
@@ -600,22 +600,22 @@ subject/src/parse.ts:221:11
 [Survived] Regex
 subject/src/parse.ts:53:5
 -       /^[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
-+       /[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
++       /^[\S\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
 Tests ran:
-    withFragment "https://example.com" + "foo"
-    withFragment "https://example.com#bar" + "foo"
-    withFragment "https://example.com#bar" + "0"
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
   and 173 more tests!
 
 
 [Survived] Regex
 subject/src/parse.ts:53:5
 -       /^[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
-+       /^[\S\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
++       /[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
 Tests ran:
-    withFragment "https://example.com" + "foo"
-    withFragment "https://example.com#bar" + "foo"
-    withFragment "https://example.com#bar" + "0"
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
   and 173 more tests!
 
 
@@ -624,9 +624,9 @@ subject/src/parse.ts:75:14
 -         .match(/^[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
 +         .match(/[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
 Tests ran:
-    withFragment "https://example.com" + "foo"
-    withFragment "https://example.com#bar" + "foo"
-    withFragment "https://example.com#bar" + "0"
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
   and 101 more tests!
 
 
@@ -635,9 +635,9 @@ subject/src/parse.ts:78:52
 -     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
 +     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)/) || [];
 Tests ran:
-    withFragment "https://example.com" + "foo"
-    withFragment "https://example.com#bar" + "foo"
-    withFragment "https://example.com#bar" + "0"
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
   and 101 more tests!
 
 
@@ -646,9 +646,9 @@ subject/src/parse.ts:93:25
 -       [protocolRelative]: !protocol,
 +       [protocolRelative]: protocol,
 Tests ran:
-    withFragment "https://example.com" + "foo"
-    withFragment "https://example.com#bar" + "foo"
-    withFragment "https://example.com#bar" + "0"
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
   and 101 more tests!
 
 
@@ -771,17 +771,6 @@ Tests ran:
   and 17 more tests!
 
 
-[Survived] ConditionalExpression
-subject/src/punycode.ts:17:37
--     return n + 22 + 75 * (n < 26) - ((t != 0) << 5);
-+     return n + 22 + 75 * (n < 26) - ((false) << 5);
-Tests ran:
-    normalizeURL http://✪df.ws/123
-    normalizeURL http://➡.ws/䨹
-    normalizeURL http://⌘.ws
-  and 17 more tests!
-
-
 [Survived] EqualityOperator
 subject/src/punycode.ts:21:52
 -     for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n > 455; r += 36) {
@@ -794,9 +783,20 @@ Tests ran:
 
 
 [Survived] ConditionalExpression
+subject/src/punycode.ts:17:37
+-     return n + 22 + 75 * (n < 26) - ((t != 0) << 5);
++     return n + 22 + 75 * (n < 26) - ((false) << 5);
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
 subject/src/punycode.ts:30:5
 -       e.length > 1 && ((r = e[0] + "@"), (n = e[1]));
-+       true;
++       false;
 Tests ran:
     normalizeURL http://foo.com
     normalizeURL http://foo.com/bar
@@ -807,7 +807,7 @@ Tests ran:
 [Survived] ConditionalExpression
 subject/src/punycode.ts:30:5
 -       e.length > 1 && ((r = e[0] + "@"), (n = e[1]));
-+       false;
++       true;
 Tests ran:
     normalizeURL http://foo.com
     normalizeURL http://foo.com/bar
@@ -826,10 +826,10 @@ Tests ran:
   and 88 more tests!
 
 
-[Survived] LogicalOperator
+[Survived] ConditionalExpression
 subject/src/punycode.ts:51:21
 -                   if (r >= 55296 && r <= 56319 && o < e) {
-+                   if (r >= 55296 || r <= 56319 && o < e) {
++                   if (true) {
 Tests ran:
     normalizeURL http://✪df.ws/123
     normalizeURL http://➡.ws/䨹
@@ -870,10 +870,21 @@ Tests ran:
   and 17 more tests!
 
 
-[Survived] ConditionalExpression
+[Survived] LogicalOperator
 subject/src/punycode.ts:51:21
 -                   if (r >= 55296 && r <= 56319 && o < e) {
-+                   if (true) {
++                   if (r >= 55296 || r <= 56319 && o < e) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/punycode.ts:51:21
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r > 55296 && r <= 56319 && o < e) {
 Tests ran:
     normalizeURL http://✪df.ws/123
     normalizeURL http://➡.ws/䨹
@@ -904,31 +915,9 @@ Tests ran:
 
 
 [Survived] EqualityOperator
-subject/src/punycode.ts:51:21
--                   if (r >= 55296 && r <= 56319 && o < e) {
-+                   if (r > 55296 && r <= 56319 && o < e) {
-Tests ran:
-    normalizeURL http://✪df.ws/123
-    normalizeURL http://➡.ws/䨹
-    normalizeURL http://⌘.ws
-  and 17 more tests!
-
-
-[Survived] EqualityOperator
 subject/src/punycode.ts:66:15
 -                 o < 128 && t.push(r(o));
 +                 o <= 128 && t.push(r(o));
-Tests ran:
-    normalizeURL http://✪df.ws/123
-    normalizeURL http://➡.ws/䨹
-    normalizeURL http://⌘.ws
-  and 17 more tests!
-
-
-[Survived] ConditionalExpression
-subject/src/punycode.ts:76:16
--                 (o - f > e((2147483647 - i) / a) && s("overflow"),
-+                 (true,
 Tests ran:
     normalizeURL http://✪df.ws/123
     normalizeURL http://➡.ws/䨹
@@ -958,10 +947,21 @@ Tests ran:
   and 17 more tests!
 
 
-[Survived] ArithmeticOperator
-subject/src/punycode.ts:76:26
+[Survived] EqualityOperator
+subject/src/punycode.ts:76:16
 -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
-+                 (o - f > e((2147483647 - i) * a) && s("overflow"),
++                 (o - f >= e((2147483647 - i) / a) && s("overflow"),
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:76:16
+-                 (o - f > e((2147483647 - i) / a) && s("overflow"),
++                 (true,
 Tests ran:
     normalizeURL http://✪df.ws/123
     normalizeURL http://➡.ws/䨹
@@ -980,10 +980,10 @@ Tests ran:
   and 17 more tests!
 
 
-[Survived] EqualityOperator
-subject/src/punycode.ts:76:16
+[Survived] ArithmeticOperator
+subject/src/punycode.ts:76:27
 -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
-+                 (o - f >= e((2147483647 - i) / a) && s("overflow"),
++                 (o - f > e((2147483647 + i) / a) && s("overflow"),
 Tests ran:
     normalizeURL http://✪df.ws/123
     normalizeURL http://➡.ws/䨹
@@ -992,9 +992,9 @@ Tests ran:
 
 
 [Survived] ArithmeticOperator
-subject/src/punycode.ts:76:27
+subject/src/punycode.ts:76:26
 -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
-+                 (o - f > e((2147483647 + i) / a) && s("overflow"),
++                 (o - f > e((2147483647 - i) * a) && s("overflow"),
 Tests ran:
     normalizeURL http://✪df.ws/123
     normalizeURL http://➡.ws/䨹
@@ -1024,6 +1024,12 @@ Tests ran:
   and 17 more tests!
 
 
+[Survived] StringLiteral
+subject/src/punycode.ts:8:16
+-     "not-basic": "Illegal Input",
++     "not-basic": "",
+Ran all tests for this mutant.
+
 [Survived] ObjectLiteral
 subject/src/punycode.ts:6:11
 -   const o = {
@@ -1035,21 +1041,15 @@ subject/src/punycode.ts:6:11
 Ran all tests for this mutant.
 
 [Survived] StringLiteral
-subject/src/punycode.ts:7:13
--     overflow: "Overflow Error",
-+     overflow: "",
-Ran all tests for this mutant.
-
-[Survived] StringLiteral
-subject/src/punycode.ts:8:16
--     "not-basic": "Illegal Input",
-+     "not-basic": "",
-Ran all tests for this mutant.
-
-[Survived] StringLiteral
 subject/src/punycode.ts:9:20
 -     "invalid-input": "Invalid Input",
 +     "invalid-input": "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+subject/src/punycode.ts:7:13
+-     overflow: "Overflow Error",
++     overflow: "",
 Ran all tests for this mutant.
 
 [NoCoverage] StringLiteral
@@ -1086,15 +1086,15 @@ Tests ran:
   and 60 more tests!
 
 
-[Survived] ConditionalExpression
-subject/src/query.ts:62:9
--       if (key === "__proto__" || key === "constructor") {
-+       if (false) {
+[Survived] EqualityOperator
+subject/src/query.ts:58:9
+-       if (s.length < 2) {
++       if (s.length <= 2) {
 Tests ran:
-    normalizeURL .?foo=123
-    normalizeURL ./?foo=123#hash
-    normalizeURL /test?query=123#hash
-  and 35 more tests!
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
+  and 98 more tests!
 
 
 [Survived] LogicalOperator
@@ -1108,21 +1108,10 @@ Tests ran:
   and 35 more tests!
 
 
-[Survived] EqualityOperator
-subject/src/query.ts:58:9
--       if (s.length < 2) {
-+       if (s.length <= 2) {
-Tests ran:
-    normalizeURL http://foo.com
-    normalizeURL http://foo.com/bar
-    normalizeURL proto://path/to
-  and 98 more tests!
-
-
 [Survived] ConditionalExpression
-subject/src/query.ts:62:32
+subject/src/query.ts:62:9
 -       if (key === "__proto__" || key === "constructor") {
-+       if (key === "__proto__" || false) {
++       if (false || key === "constructor") {
 Tests ran:
     normalizeURL .?foo=123
     normalizeURL ./?foo=123#hash
@@ -1141,10 +1130,10 @@ Tests ran:
   and 35 more tests!
 
 
-[Survived] StringLiteral
-subject/src/query.ts:62:40
+[Survived] ConditionalExpression
+subject/src/query.ts:62:9
 -       if (key === "__proto__" || key === "constructor") {
-+       if (key === "__proto__" || key === "") {
++       if (false) {
 Tests ran:
     normalizeURL .?foo=123
     normalizeURL ./?foo=123#hash
@@ -1153,9 +1142,20 @@ Tests ran:
 
 
 [Survived] ConditionalExpression
-subject/src/query.ts:62:9
+subject/src/query.ts:62:32
 -       if (key === "__proto__" || key === "constructor") {
-+       if (false || key === "constructor") {
++       if (key === "__proto__" || false) {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] StringLiteral
+subject/src/query.ts:62:40
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "__proto__" || key === "") {
 Tests ran:
     normalizeURL .?foo=123
     normalizeURL ./?foo=123#hash
@@ -1459,17 +1459,6 @@ Tests ran:
     withBase "/admin" + "/admin-dashboard"
 
 
-[Survived] ConditionalExpression
-subject/src/utils.ts:319:7
--     if (isEmptyURL(base)) {
-+     if (false) {
-Tests ran:
-    withoutBase "/"-"/"
-    withoutBase "/"-"/foo"
-    withoutBase "/"-"/foo/"
-  and 19 more tests!
-
-
 [Survived] BlockStatement
 subject/src/utils.ts:319:25
 -     if (isEmptyURL(base)) {
@@ -1483,6 +1472,17 @@ Tests ran:
   and 1 more test!
 
 
+[Survived] ConditionalExpression
+subject/src/utils.ts:319:7
+-     if (isEmptyURL(base)) {
++     if (false) {
+Tests ran:
+    withoutBase "/"-"/"
+    withoutBase "/"-"/foo"
+    withoutBase "/"-"/foo/"
+  and 19 more tests!
+
+
 [Survived] Regex
 subject/src/utils.ts:333:53
 -     const trimmed = input.slice(_base.length).replace(/^\/+/, "");
@@ -1492,29 +1492,6 @@ Tests ran:
     withoutBase "/base/"-"/base"
     withoutBase "/base/a"-"/base"
   and 9 more tests!
-
-
-[Survived] StringLiteral
-subject/src/utils.ts:370:23
--     if (!input.includes("?")) {
-+     if (!input.includes("")) {
-Tests ran:
-    filterQuery /foo filter "bar"
-    filterQuery /foo?bar=1 filter "bar"
-    filterQuery /foo?bar=1&baz=2 filter "bar"
-
-
-[Survived] BlockStatement
-subject/src/utils.ts:405:41
--   export function isEmptyURL(url: string) {
--     return !url || url === "/";
--   }
-+   export function isEmptyURL(url: string) {}
-Tests ran:
-    withBase "/" + "/"
-    withBase "/foo" + ""
-    withBase "/foo/" + "/"
-  and 33 more tests!
 
 
 [Survived] BlockStatement
@@ -1535,6 +1512,38 @@ Tests ran:
     filterQuery /foo filter "bar"
     filterQuery /foo?bar=1 filter "bar"
     filterQuery /foo?bar=1&baz=2 filter "bar"
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:370:23
+-     if (!input.includes("?")) {
++     if (!input.includes("")) {
+Tests ran:
+    filterQuery /foo filter "bar"
+    filterQuery /foo?bar=1 filter "bar"
+    filterQuery /foo?bar=1&baz=2 filter "bar"
+
+
+[Survived] LogicalOperator
+subject/src/utils.ts:406:10
+-     return !url || url === "/";
++     return !url && url === "/";
+Tests ran:
+    withBase "/" + "/"
+    withBase "/foo" + ""
+    withBase "/foo/" + "/"
+  and 33 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:406:18
+-     return !url || url === "/";
++     return !url || false;
+Tests ran:
+    withBase "/" + "/"
+    withBase "/foo" + ""
+    withBase "/foo/" + "/"
+  and 33 more tests!
 
 
 [Survived] StringLiteral
@@ -1559,21 +1568,12 @@ Tests ran:
   and 33 more tests!
 
 
-[Survived] ConditionalExpression
-subject/src/utils.ts:406:18
+[Survived] BlockStatement
+subject/src/utils.ts:405:41
+-   export function isEmptyURL(url: string) {
 -     return !url || url === "/";
-+     return !url || false;
-Tests ran:
-    withBase "/" + "/"
-    withBase "/foo" + ""
-    withBase "/foo/" + "/"
-  and 33 more tests!
-
-
-[Survived] LogicalOperator
-subject/src/utils.ts:406:10
--     return !url || url === "/";
-+     return !url && url === "/";
+-   }
++   export function isEmptyURL(url: string) {}
 Tests ran:
     withBase "/" + "/"
     withBase "/foo" + ""
@@ -1605,10 +1605,10 @@ Tests ran:
   and 3 more tests!
 
 
-[Survived] StringLiteral
-subject/src/utils.ts:467:21
+[Survived] LogicalOperator
+subject/src/utils.ts:467:9
 -       if (!i || i === "/") {
-+       if (!i || i === "") {
++       if (!i && i === "/") {
 Tests ran:
     joinRelativeURL joinRelativeURL("/") === "/"
     joinRelativeURL joinRelativeURL(, "./") === "./"
@@ -1616,10 +1616,10 @@ Tests ran:
   and 25 more tests!
 
 
-[Survived] LogicalOperator
-subject/src/utils.ts:467:9
+[Survived] StringLiteral
+subject/src/utils.ts:467:21
 -       if (!i || i === "/") {
-+       if (!i && i === "/") {
++       if (!i || i === "") {
 Tests ran:
     joinRelativeURL joinRelativeURL("/") === "/"
     joinRelativeURL joinRelativeURL(, "./") === "./"
@@ -1681,28 +1681,6 @@ Tests ran:
     joinRelativeURL joinRelativeURL("./a", "./b") === "./a/b"
 
 
-[Survived] MethodExpression
-subject/src/utils.ts:625:26
--     const filteredInputs = inputs.filter((input) => isNonEmptyURL(input));
-+     const filteredInputs = inputs;
-Tests ran:
-    resolveURL [] -> ''
-    resolveURL [ '/' ] -> '/'
-    resolveURL [ '/a' ] -> '/a'
-  and 7 more tests!
-
-
-[Survived] ConditionalExpression
-subject/src/utils.ts:627:7
--     if (filteredInputs.length === 0) {
-+     if (false) {
-Tests ran:
-    resolveURL [] -> ''
-    resolveURL [ '/' ] -> '/'
-    resolveURL [ '/a' ] -> '/a'
-  and 7 more tests!
-
-
 [Survived] BlockStatement
 subject/src/utils.ts:627:36
 -     if (filteredInputs.length === 0) {
@@ -1727,26 +1705,26 @@ Tests ran:
   and 3 more tests!
 
 
-[Survived] ConditionalExpression
-subject/src/utils.ts:644:9
--       if (urlSegment.hash && urlSegment.hash !== "#") {
-+       if (false) {
+[Survived] MethodExpression
+subject/src/utils.ts:625:26
+-     const filteredInputs = inputs.filter((input) => isNonEmptyURL(input));
++     const filteredInputs = inputs;
 Tests ran:
-    resolveURL [ 'a', 'b' ] -> 'a/b'
-    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
-    resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
-  and 3 more tests!
+    resolveURL [] -> ''
+    resolveURL [ '/' ] -> '/'
+    resolveURL [ '/a' ] -> '/a'
+  and 7 more tests!
 
 
 [Survived] ConditionalExpression
-subject/src/utils.ts:649:9
--       if (urlSegment.search && urlSegment.search !== "?") {
-+       if (true) {
+subject/src/utils.ts:627:7
+-     if (filteredInputs.length === 0) {
++     if (false) {
 Tests ran:
-    resolveURL [ 'a', 'b' ] -> 'a/b'
-    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
-    resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
-  and 3 more tests!
+    resolveURL [] -> ''
+    resolveURL [ '/' ] -> '/'
+    resolveURL [ '/a' ] -> '/a'
+  and 7 more tests!
 
 
 [Survived] LogicalOperator
@@ -1761,11 +1739,14 @@ Tests ran:
 
 
 [Survived] ConditionalExpression
-subject/src/utils.ts:650:11
--         if (url.search && url.search !== "?") {
-+         if (true) {
+subject/src/utils.ts:644:9
+-       if (urlSegment.hash && urlSegment.hash !== "#") {
++       if (false) {
 Tests ran:
-    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+    resolveURL [ 'a', 'b' ] -> 'a/b'
+    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+    resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
+  and 3 more tests!
 
 
 [Survived] ConditionalExpression
@@ -1776,10 +1757,37 @@ Tests ran:
     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
 
 
+[Survived] ConditionalExpression
+subject/src/utils.ts:649:9
+-       if (urlSegment.search && urlSegment.search !== "?") {
++       if (true) {
+Tests ran:
+    resolveURL [ 'a', 'b' ] -> 'a/b'
+    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+    resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
+  and 3 more tests!
+
+
 [Survived] StringLiteral
 subject/src/utils.ts:649:52
 -       if (urlSegment.search && urlSegment.search !== "?") {
 +       if (urlSegment.search && urlSegment.search !== "") {
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:650:11
+-         if (url.search && url.search !== "?") {
++         if (true) {
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:650:25
+-         if (url.search && url.search !== "?") {
++         if (url.search && true) {
 Tests ran:
     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
 
@@ -1804,14 +1812,6 @@ Tests ran:
 subject/src/utils.ts:655:47
 -           url.search = queryString.length > 0 ? "?" + queryString : "";
 +           url.search = queryString.length > 0 ? "" + queryString : "";
-Tests ran:
-    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
-
-
-[Survived] ConditionalExpression
-subject/src/utils.ts:650:25
--         if (url.search && url.search !== "?") {
-+         if (url.search && true) {
 Tests ran:
     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
 
@@ -1865,17 +1865,6 @@ Tests ran:
   and 3 more tests!
 
 
-[Survived] StringLiteral
-subject/src/utils.ts:737:25
--     if (!hash || hash === "#") {
-+     if (!hash || hash === "") {
-Tests ran:
-    withFragment "https://example.com" + "foo"
-    withFragment "https://example.com#bar" + "foo"
-    withFragment "https://example.com#bar" + "0"
-  and 3 more tests!
-
-
 [Survived] ConditionalExpression
 subject/src/utils.ts:741:17
 -     parsed.hash = hash === "" ? "" : "#" + encodeHash(hash);
@@ -1898,6 +1887,17 @@ Tests ran:
   and 3 more tests!
 
 
+[Survived] StringLiteral
+subject/src/utils.ts:737:25
+-     if (!hash || hash === "#") {
++     if (!hash || hash === "") {
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com#bar" + "0"
+  and 3 more tests!
+
+
 [Survived] BlockStatement
 subject/src/utils.ts:737:30
 -     if (!hash || hash === "#") {
@@ -1911,13 +1911,13 @@ Tests ran:
 [Survived] Regex
 subject/src/utils.ts:11:31
 -   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
-+   const PROTOCOL_STRICT_REGEX = /[\s\w\0+.-]{2,}:([/\\]{1,2})/;
++   const PROTOCOL_STRICT_REGEX = /^[\S\w\0+.-]{2,}:([/\\]{1,2})/;
 Ran all tests for this mutant.
 
 [Survived] Regex
 subject/src/utils.ts:11:31
 -   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
-+   const PROTOCOL_STRICT_REGEX = /^[\S\w\0+.-]{2,}:([/\\]{1,2})/;
++   const PROTOCOL_STRICT_REGEX = /[\s\w\0+.-]{2,}:([/\\]{1,2})/;
 Ran all tests for this mutant.
 
 [Survived] Regex
@@ -1927,15 +1927,15 @@ subject/src/utils.ts:11:31
 Ran all tests for this mutant.
 
 [Survived] Regex
-subject/src/utils.ts:14:28
--   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
-+   const PROTOCOL_SCRIPT_RE = /[\s\0]*(blob|data|javascript|vbscript):$/i;
-Ran all tests for this mutant.
-
-[Survived] Regex
 subject/src/utils.ts:13:33
 -   const PROTOCOL_RELATIVE_REGEX = /^([/\\]\s*){2,}[^/\\]/;
 +   const PROTOCOL_RELATIVE_REGEX = /([/\\]\s*){2,}[^/\\]/;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:15:27
+-   const TRAILING_SLASH_RE = /\/$|\/\?|\/#/;
++   const TRAILING_SLASH_RE = /\/|\/\?|\/#/;
 Ran all tests for this mutant.
 
 [Survived] Regex
@@ -1951,18 +1951,18 @@ subject/src/utils.ts:14:28
 Ran all tests for this mutant.
 
 [Survived] Regex
+subject/src/utils.ts:14:28
+-   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
++   const PROTOCOL_SCRIPT_RE = /[\s\0]*(blob|data|javascript|vbscript):$/i;
+Ran all tests for this mutant.
+
+[Survived] Regex
 subject/src/utils.ts:16:31
 -   const JOIN_LEADING_SLASH_RE = /^\.?\//;
 +   const JOIN_LEADING_SLASH_RE = /\.?\//;
 Ran all tests for this mutant.
 
-[Survived] Regex
-subject/src/utils.ts:15:27
--   const TRAILING_SLASH_RE = /\/$|\/\?|\/#/;
-+   const TRAILING_SLASH_RE = /\/|\/\?|\/#/;
-Ran all tests for this mutant.
-
-Ran 16.80 tests per mutant on average.
+Ran 16.63 tests per mutant on average.
 -------------|------------------|----------|-----------|------------|----------|----------|
              | % Mutation score |          |           |            |          |          |
 File         |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
@@ -1975,6 +1975,6 @@ All files    |  82.59 |   88.17 |      823 |        12 |        112 |       64 |
  url.ts      |  75.56 |   89.47 |       68 |         0 |          8 |       14 |        0 |
  utils.ts    |  84.47 |   86.87 |      397 |         0 |         60 |       13 |        0 |
 -------------|--------|---------|----------|-----------|------------|----------|----------|
-16:25:12 (89344) INFO JsonReporter Your report can be found at: file://./reports/mutation/mutation.json
-16:25:12 (89344) INFO HtmlReporter Your report can be found at: file://./reports/mutation/mutation.html
-16:25:12 (89344) INFO MutationTestExecutor Done in 31 seconds.
+09:39:03 (52643) INFO JsonReporter Your report can be found at: file://./reports/mutation/mutation.json
+09:39:03 (52643) INFO HtmlReporter Your report can be found at: file://./reports/mutation/mutation.html
+09:39:03 (52643) INFO MutationTestExecutor Done in 24 seconds.

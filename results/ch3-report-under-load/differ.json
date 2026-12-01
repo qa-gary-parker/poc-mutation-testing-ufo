@@ -1,0 +1,87 @@
+{
+  "loadAverage1m": 32.27,
+  "note": "Same commit and config as results/ch3-report. Run 2 ran while the machine was under load. The measure script refused to write results because the runs differ.",
+  "mutants": [
+    {
+      "id": "43",
+      "file": "src/parse.ts",
+      "line": 4,
+      "mutator": "StringLiteral",
+      "static": true,
+      "run1": "Survived",
+      "run2": "Timeout"
+    },
+    {
+      "id": "194",
+      "file": "src/punycode.ts",
+      "line": 5,
+      "mutator": "Regex",
+      "static": true,
+      "run1": "Killed",
+      "run2": "Timeout"
+    },
+    {
+      "id": "195",
+      "file": "src/punycode.ts",
+      "line": 6,
+      "mutator": "ObjectLiteral",
+      "static": true,
+      "run1": "Survived",
+      "run2": "Timeout"
+    },
+    {
+      "id": "196",
+      "file": "src/punycode.ts",
+      "line": 7,
+      "mutator": "StringLiteral",
+      "static": true,
+      "run1": "Survived",
+      "run2": "Timeout"
+    },
+    {
+      "id": "197",
+      "file": "src/punycode.ts",
+      "line": 8,
+      "mutator": "StringLiteral",
+      "static": true,
+      "run1": "Survived",
+      "run2": "Timeout"
+    },
+    {
+      "id": "198",
+      "file": "src/punycode.ts",
+      "line": 9,
+      "mutator": "StringLiteral",
+      "static": true,
+      "run1": "Survived",
+      "run2": "Timeout"
+    },
+    {
+      "id": "544",
+      "file": "src/utils.ts",
+      "line": 11,
+      "mutator": "Regex",
+      "static": true,
+      "run1": "Survived",
+      "run2": "Timeout"
+    },
+    {
+      "id": "547",
+      "file": "src/utils.ts",
+      "line": 11,
+      "mutator": "Regex",
+      "static": true,
+      "run1": "Survived",
+      "run2": "Timeout"
+    },
+    {
+      "id": "549",
+      "file": "src/utils.ts",
+      "line": 11,
+      "mutator": "Regex",
+      "static": true,
+      "run1": "Survived",
+      "run2": "Timeout"
+    }
+  ]
+}
