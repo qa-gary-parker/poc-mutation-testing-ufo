@@ -45,7 +45,8 @@ const LOAD = JSON.parse(read('results', 'ch3-report-under-load', 'differ.json'))
 const LOAD_LOG = (i: number) => read('results', 'ch3-report-under-load', `stryker-${i}.txt`);
 const CONFIG = read('stryker.config.mjs');
 const MEASURE = read('scripts', 'measure-ch3.mjs');
-const WORKFLOW = read('.github', 'workflows', 'measure.yml');
+// From origin/main, so uncommitted work in the clone never reaches the video
+const WORKFLOW = execFileSync('git', ['show', 'origin/main:.github/workflows/measure.yml'], { cwd: root, encoding: 'utf8' });
 const GAPS_TEST = read('snippets', 'gaps.test.ts');
 const UTIL_TEST = read('subject', 'test', 'utilities.test.ts');
 
