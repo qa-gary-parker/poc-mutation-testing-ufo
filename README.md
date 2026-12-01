@@ -70,3 +70,12 @@ ufo's files are copied into `subject/` instead of fetched at run time. The run n
 - Vitest runs 489 tests. The report lists 487: Stryker keys tests by full name, and two pairs of ufo's tests share a name.
 
 This is a proof of concept. It is not maintained as a library.
+
+<!-- links:start -->
+## Links
+
+- Write-up: [Reading a Mutation Report: 176 Mutants ufo's Tests Missed](https://garyparker.dev/blog/reading-a-mutation-report)
+- Video: [youtu.be/942aDMUMiHg](https://youtu.be/942aDMUMiHg)
+- More experiments: [garyparker.dev/measured](https://garyparker.dev/measured)
+- Newsletter: [garyparker.dev/newsletter](https://garyparker.dev/newsletter)
+<!-- links:end -->
