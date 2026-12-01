@@ -1,0 +1,75 @@
+{
+  "snippets": [
+    {
+      "test": "drops __proto__ and constructor keys",
+      "mutant": "397",
+      "original": {
+        "status": "passed"
+      },
+      "mutated": {
+        "status": "failed",
+        "error": "AssertionError: expected { __proto__: 'x', …(2) } to deeply equal { a: '1' }"
+      }
+    },
+    {
+      "test": "https: is not a script protocol",
+      "mutant": "595",
+      "original": {
+        "status": "passed"
+      },
+      "mutated": {
+        "status": "failed",
+        "error": "AssertionError: expected true to be false // Object.is equality"
+      }
+    }
+  ],
+  "mutant258": {
+    "inputs": [
+      {
+        "input": "münchen.de",
+        "original": "xn--mnchen-3ya.de",
+        "mutated": "xn--mnchen-3ya.de",
+        "same": true
+      },
+      {
+        "input": "i❤.ws",
+        "original": "xn--i-7iq.ws",
+        "mutated": "xn--i-7iq.ws",
+        "same": true
+      },
+      {
+        "input": "😀.example",
+        "original": "xn--e28h.example",
+        "mutated": "xn--e28h.example",
+        "same": true
+      },
+      {
+        "input": "a😀b.com",
+        "original": "xn--ab-no82a.com",
+        "mutated": "xn--ab-no82a.com",
+        "same": true
+      },
+      {
+        "input": "a\udc00.com",
+        "original": "xn--a-9z5g.com",
+        "mutated": "xn--0q8k.com",
+        "same": false
+      },
+      {
+        "input": "\ud800.com",
+        "original": "xn--ib9b.com",
+        "mutated": "xn--ib9b.com",
+        "same": true
+      },
+      {
+        "input": "x\ud800",
+        "original": "xn--x-rc4g",
+        "mutated": "xn--x-rc4g",
+        "same": true
+      }
+    ],
+    "differ": [
+      "a\udc00.com"
+    ]
+  }
+}

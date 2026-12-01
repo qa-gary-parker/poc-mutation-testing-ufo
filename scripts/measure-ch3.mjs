@@ -78,7 +78,6 @@ function testStates(report) {
   };
 }
 
-rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
 const test = run('npx', ['vitest', 'run', '--config', 'vitest.subject.config.ts']);

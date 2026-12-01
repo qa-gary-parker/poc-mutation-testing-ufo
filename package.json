@@ -8,7 +8,8 @@
   "scripts": {
     "test": "vitest run",
     "test:subject": "vitest run --config vitest.subject.config.ts",
-    "measure:ch3": "node scripts/measure-ch3.mjs"
+    "measure:ch3": "node scripts/measure-ch3.mjs",
+    "verify:snippets": "node scripts/verify-snippets.mjs"
   },
   "devDependencies": {
     "@stryker-mutator/core": "10.1.1",

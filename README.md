@@ -43,6 +43,7 @@ Limits: one library, one commit, Stryker's default mutators. The score is for th
 npm ci
 npm run test:subject   # ufo's own suite
 npm run measure:ch3    # rewrites results/ch3-report/
+npm run verify:snippets  # rewrites results/ch3-report/snippets.json
 npm test               # checks results/ against the numbers above
 ```
 
@@ -51,9 +52,10 @@ npm test               # checks results/ against the numbers above
 - `subject/src`, `subject/test`, `subject/LICENSE`: ufo at [`f06c800`](https://github.com/unjs/ufo/tree/f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6) (v1.6.4), copied unchanged. ufo is MIT licensed.
 - [`vitest.subject.config.ts`](vitest.subject.config.ts): runs ufo's suite. [`stryker.config.mjs`](stryker.config.mjs) uses it, and mutates `subject/src` except `index.ts`, which only re-exports.
 - [`scripts/measure-ch3.mjs`](scripts/measure-ch3.mjs): runs ufo's suite once, runs Stryker twice, fails if any mutant's status differs between the runs, and writes `results/ch3-report/`.
-- `results/ch3-report/`: `summary.json` and `summary.md` (the numbers above), `mutation.json` and `mutation.html` (the raw report), `test.txt`, `stryker-1.txt`, `stryker-2.txt`, and `env.json` (tool versions, machine, run times).
+- [`scripts/verify-snippets.mjs`](scripts/verify-snippets.mjs): applies mutants #397, #595 and #258 to copies of `subject/src`, runs the two tests in [`snippets/gaps.test.ts`](snippets/gaps.test.ts) against ufo and each mutant, compares `toASCII` output for #258, and writes `results/ch3-report/snippets.json`.
+- `results/ch3-report/`: `snippets.json` (the snippet outcomes, error text, and the #258 inputs), `summary.json` and `summary.md` (the numbers above), `mutation.json` and `mutation.html` (the raw report), `test.txt`, `stryker-1.txt`, `stryker-2.txt`, and `env.json` (tool versions, machine, run times).
 - `results/ch3-report-under-load/`: a rerun on a busy machine (load average 32) that the measure script rejected. 9 static mutants timed out in the second run (8 had survived and 1 was killed in the first), and the second run scored 83.38%. `differ.json` lists them; `stryker-1.txt` and `stryker-2.txt` are the two logs.
-- [`tests/ch3-report.test.ts`](tests/ch3-report.test.ts): checks the headline numbers in `summary.json`, and recounts the statuses from `mutation.json`.
+- [`tests/ch3-report.test.ts`](tests/ch3-report.test.ts): checks the headline numbers in `summary.json`, recounts the statuses from `mutation.json`, and checks that `snippets.json` matches a fresh run of `verify-snippets`.
 - [`.github/workflows/measure.yml`](.github/workflows/measure.yml): checks `subject/` against ufo at the pinned commit, runs the measure and the tests, and fails if `results/ch3-report/summary.json` changes.
 
 ## Pinning

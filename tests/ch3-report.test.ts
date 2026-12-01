@@ -1,4 +1,7 @@
-import { readFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const dir = 'results/ch3-report';
@@ -101,5 +104,27 @@ describe('chapter 3: the summary matches the raw report', () => {
     expect(statuses.filter((s: string) => s === 'Survived')).toHaveLength(6);
     expect(statuses.filter((s: string) => s === 'NoCoverage')).toHaveLength(1);
     expect(statuses.filter((s: string) => s === 'Killed')).toHaveLength(3);
+  });
+});
+
+describe('chapter 3: the test snippets and the #258 check', () => {
+  const committed = JSON.parse(readFileSync(`${dir}/snippets.json`, 'utf8'));
+
+  it('matches a fresh run of verify-snippets', () => {
+    const out = join(mkdtempSync(join(tmpdir(), 'snippets-')), 'snippets.json');
+    const run = spawnSync('node', ['scripts/verify-snippets.mjs', out], { encoding: 'utf8' });
+    expect(run.status, run.stderr).toBe(0);
+    expect(JSON.parse(readFileSync(out, 'utf8'))).toEqual(committed);
+  }, 120_000);
+
+  it('each snippet passes on ufo and fails on its mutant', () => {
+    expect(committed.snippets.map((s: { mutant: string; original: { status: string }; mutated: { status: string } }) => [s.mutant, s.original.status, s.mutated.status])).toEqual([
+      ['397', 'passed', 'failed'],
+      ['595', 'passed', 'failed'],
+    ]);
+  });
+
+  it('#258 changes only a lone low surrogate after another character', () => {
+    expect(committed.mutant258.differ).toEqual(['a\uDC00.com']);
   });
 });
