@@ -262,6 +262,13 @@ async function reportShots(browser: Browser): Promise<Record<string, Shot>> {
     await page.waitForTimeout(600);
     await dot.evaluate((e) => e.scrollIntoView({ block: 'center' }));
     await page.mouse.wheel(0, 90);
+    // The half-open drawer is a fixed 120 px; grow it so a third line (a Timeout's reason) is not cut off
+    await page.locator('mte-drawer-mutant mte-drawer').first().evaluate((e) => {
+      const top = e.getBoundingClientRect().top;
+      const end = e.shadowRoot!.querySelector('aside')!.getBoundingClientRect().bottom + 12;
+      e.style.height = `${Math.max(e.getBoundingClientRect().height, end - top)}px`;
+    });
+    await page.waitForTimeout(400);
     const drawer = page.locator('mte-drawer-mutant').first();
     await snap(name, `reports/mutation/mutation.html · ${m.file} · #${m.id}`, { drawer: await pct(drawer.locator('header, h2, span', { hasText: m.status === 'NoCoverage' ? /NoCoverage|Not covered/ : m.status }).first()) });
   };
