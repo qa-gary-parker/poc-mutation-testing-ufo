@@ -76,7 +76,7 @@
     },
     {
       "class": "low value",
-      "reason": "Fast path. The slow path only differs on input it would normalise, such as \"HTTP:\", so a test would pin that the fast path skips normalising.",
+      "reason": "Fast path for input with nothing to do. The slow path parses and rebuilds the input: \"HTTP://a.com/x\" comes back as \"http://a.com/x\", and \"mailto:a@b.com\" comes back as \"//\". A test would pin what the function returns for input it was not called to change.",
       "ids": ["770", "771", "772", "933", "935"]
     },
     {

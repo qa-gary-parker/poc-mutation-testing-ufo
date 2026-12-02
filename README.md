@@ -39,6 +39,8 @@ Limits: one library, one commit, Stryker's default mutators. The score is for th
 
 ## Chapter 4: killing survivors without chasing the score
 
+Write-up: [Killing survivors without chasing the score](https://garyparker.dev/blog/killing-survivors-without-chasing-the-score).
+
 **The question:** which of the 176 undetected mutants deserve a test, and how many mutants does each new test kill?
 
 **The answer:** 31 tests in ufo's own style detect 62 more mutants: 2 per test on average, 1 to 8 each. The score goes from 82.59% to 88.72%. The other 114 stay undetected on purpose: 67 are accepted with a reason, and 47 are in the vendored `src/punycode.ts`, out of scope.
@@ -51,7 +53,7 @@ Limits: one library, one commit, Stryker's default mutators. The score is for th
 - The tests are in `kills/`. They import `"../src"` like ufo's own tests, so each file drops into ufo's `test/` unchanged. `subject/` stays identical to upstream.
 - Accepted: 22 equivalent (no test can tell them apart from the original), 23 low value, and 22 in `src/url.ts`, whose `$URL` and `createURL` are deprecated upstream.
 - Low value means the only test that kills the mutant would pin odd behaviour, not a contract. Examples:
-  - #933: the `resolveURL` fast path only differs on input that the slow path normalises, such as `HTTP:`.
+  - #933: `resolveURL` returns the base unchanged when there is nothing to resolve. Without that fast path, the slow path rebuilds the base: `HTTP://a.com/x` comes back as `http://a.com/x`, and `mailto:a@b.com` as `//`. A test would pin what `resolveURL` does with no segments.
   - #70: `parseURL` turns a URL without `//`, such as `mailto:a@b.com`, into all-empty fields.
 - Timeouts went from 12 to 16. Four `punycode.ts` mutants (#323, #325, #359, #369) went from Killed to Timeout. This chapter runs Stryker with `disableBail`, so it runs every covering test instead of stopping at the first failure. Both statuses count as detected.
 - Each mutant with its reason, and each test with the mutants it kills: [`results/ch4-kills/summary.md`](results/ch4-kills/summary.md).

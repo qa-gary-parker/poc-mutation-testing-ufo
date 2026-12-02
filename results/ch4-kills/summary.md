@@ -130,7 +130,7 @@ Only mutants that ufo's suite missed. "Only this test" counts mutants no other t
 
 - #843 src/utils.ts:483:11, ConditionalExpression, Survived: `sindex === 1` -> `true`
 
-### low value: Fast path. The slow path only differs on input it would normalise, such as "HTTP:", so a test would pin that the fast path skips normalising.
+### low value: Fast path for input with nothing to do. The slow path parses and rebuilds the input: "HTTP://a.com/x" comes back as "http://a.com/x", and "mailto:a@b.com" comes back as "//". A test would pin what the function returns for input it was not called to change.
 
 - #770 src/utils.ts:370:7, ConditionalExpression, Survived: `!input.includes("?")` -> `false`
 - #771 src/utils.ts:370:23, StringLiteral, Survived: `"?"` -> `""`
