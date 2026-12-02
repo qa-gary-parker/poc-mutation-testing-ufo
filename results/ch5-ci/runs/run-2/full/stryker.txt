@@ -1,0 +1,1480 @@
+20:34:29 (2274) INFO ProjectReader No incremental result file found at reports/ch5/stryker-incremental.json, a full mutation testing run will be performed.
+20:34:29 (2274) INFO ProjectReader Found 6 of 52 file(s) to be mutated.
+20:34:30 (2274) INFO Instrumenter Instrumented 6 source file(s) with 1011 mutant(s)
+20:34:30 (2274) INFO ConcurrencyTokenProvider Creating 4 test runner process(es).
+20:34:31 (2274) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+20:34:33 (2274) INFO DryRunExecutor Initial test run succeeded. Ran 489 tests in 2 seconds (net 112.29974100000197 ms, overhead 1982.700258999998 ms).
+
+
+[NoCoverage] StringLiteral
+subject/src/encoding.ts:174:35
+-   export function encodeHost(name = "") {
++   export function encodeHost(name = "Stryker was here!") {
+
+[Survived] StringLiteral
+subject/src/encoding.ts:67:33
+-         .replace(ENC_BACKTICK_RE, "`")
++         .replace(ENC_BACKTICK_RE, "")
+Tests ran:
+    encodeQueryValue hello world
+    encodeQueryValue hello+world
+    encodeQueryValue key=value
+  and 48 more tests!
+
+
+[NoCoverage] StringLiteral
+subject/src/parse.ts:51:34
+-   export function parseURL(input = "", defaultProto?: string): ParsedURL {
++   export function parseURL(input = "Stryker was here!", defaultProto?: string): ParsedURL {
+
+[NoCoverage] StringLiteral
+subject/src/parse.ts:56:34
+-       const [, _proto, _pathname = ""] = _specialProtoMatch;
++       const [, _proto, _pathname = "Stryker was here!"] = _specialProtoMatch;
+
+[NoCoverage] ArithmeticOperator
+subject/src/parse.ts:69:36
+-       return defaultProto ? parseURL(defaultProto + input) : parsePath(input);
++       return defaultProto ? parseURL(defaultProto - input) : parsePath(input);
+
+[NoCoverage] StringLiteral
+subject/src/parse.ts:72:47
+-     const [, protocol = "", auth, hostAndPath = ""] =
++     const [, protocol = "", auth, hostAndPath = "Stryker was here!"] =
+
+[NoCoverage] ArrayDeclaration
+subject/src/parse.ts:75:62
+-         .match(/^[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
++         .match(/^[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || ["Stryker was here"];
+
+[NoCoverage] StringLiteral
+subject/src/parse.ts:78:17
+-     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
++     let [, host = "Stryker was here!", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
+
+[NoCoverage] ArrayDeclaration
+subject/src/parse.ts:78:73
+-     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
++     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || ["Stryker was here"];
+
+[NoCoverage] StringLiteral
+subject/src/parse.ts:112:35
+-   export function parsePath(input = ""): ParsedPath {
++   export function parsePath(input = "Stryker was here!"): ParsedPath {
+
+[NoCoverage] StringLiteral
+subject/src/parse.ts:113:21
+-     const [pathname = "", search = "", hash = ""] = (
++     const [pathname = "Stryker was here!", search = "", hash = ""] = (
+
+[NoCoverage] ArrayDeclaration
+subject/src/parse.ts:114:48
+-       input.match(/([^#?]*)(\?[^#]*)?(#.*)?/) || []
++       input.match(/([^#?]*)(\?[^#]*)?(#.*)?/) || ["Stryker was here"]
+
+[NoCoverage] StringLiteral
+subject/src/parse.ts:133:35
+-   export function parseAuth(input = ""): ParsedAuth {
++   export function parseAuth(input = "Stryker was here!"): ParsedAuth {
+
+[NoCoverage] StringLiteral
+subject/src/parse.ts:157:35
+-   export function parseHost(input = ""): ParsedHost {
++   export function parseHost(input = "Stryker was here!"): ParsedHost {
+
+[NoCoverage] ArrayDeclaration
+subject/src/parse.ts:158:64
+-     const [hostname, port] = (input.match(/([^/:]*):?(\d+)?/) || []).splice(1);
++     const [hostname, port] = (input.match(/([^/:]*):?(\d+)?/) || ["Stryker was here"]).splice(1);
+
+[NoCoverage] StringLiteral
+subject/src/parse.ts:192:29
+-         ? (parsed.protocol || "") + "//"
++         ? (parsed.protocol || "Stryker was here!") + "//"
+
+[NoCoverage] StringLiteral
+subject/src/parse.ts:221:11
+-     input = "",
++     input = "Stryker was here!",
+
+[Survived] Regex
+subject/src/parse.ts:53:5
+-       /^[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
++       /[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com#bar" + "0"
+  and 173 more tests!
+
+
+[Survived] Regex
+subject/src/parse.ts:53:5
+-       /^[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
++       /^[\S\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com#bar" + "0"
+  and 173 more tests!
+
+
+[Survived] Regex
+subject/src/parse.ts:75:14
+-         .match(/^[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
++         .match(/[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com#bar" + "0"
+  and 101 more tests!
+
+
+[Survived] Regex
+subject/src/parse.ts:78:52
+-     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
++     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)/) || [];
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com#bar" + "0"
+  and 101 more tests!
+
+
+[Survived] BooleanLiteral
+subject/src/parse.ts:93:25
+-       [protocolRelative]: !protocol,
++       [protocolRelative]: protocol,
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com#bar" + "0"
+  and 101 more tests!
+
+
+[Survived] StringLiteral
+subject/src/parse.ts:4:37
+-   const protocolRelative = Symbol.for("ufo:protocolRelative");
++   const protocolRelative = Symbol.for("");
+Ran all tests for this mutant.
+
+[NoCoverage] BlockStatement
+subject/src/punycode.ts:13:15
+-   function s(n) {
+-     throw new RangeError(o[n]);
+-   }
++   function s(n) {}
+
+[NoCoverage] CallExpression
+subject/src/punycode.ts:14:3
+-     throw new RangeError(o[n]);
++     ;
+
+[NoCoverage] StringLiteral
+subject/src/punycode.ts:30:34
+-       e.length > 1 && ((r = e[0] + "@"), (n = e[1]));
++       e.length > 1 && ((r = e[0] + ""), (n = e[1]));
+
+[NoCoverage] ConditionalExpression
+subject/src/punycode.ts:51:35
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r >= 55296 && true && o < e) {
+
+[NoCoverage] EqualityOperator
+subject/src/punycode.ts:51:35
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r >= 55296 && r < 56319 && o < e) {
+
+[NoCoverage] EqualityOperator
+subject/src/punycode.ts:51:35
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r >= 55296 && r > 56319 && o < e) {
+
+[NoCoverage] ConditionalExpression
+subject/src/punycode.ts:51:49
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r >= 55296 && r <= 56319 && true) {
+
+[NoCoverage] EqualityOperator
+subject/src/punycode.ts:51:49
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r >= 55296 && r <= 56319 && o <= e) {
+
+[NoCoverage] EqualityOperator
+subject/src/punycode.ts:51:49
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r >= 55296 && r <= 56319 && o >= e) {
+
+[NoCoverage] BlockStatement
+subject/src/punycode.ts:51:56
+-                   if (r >= 55296 && r <= 56319 && o < e) {
+-                     const e = n.charCodeAt(o++);
+-                     (64512 & e) == 56320
+-                       ? t.push(((1023 & r) << 10) + (1023 & e) + 65536)
+-                       : (t.push(r), o--);
+-                   } else {
++                   if (r >= 55296 && r <= 56319 && o < e) {} else {
+
+[NoCoverage] UpdateOperator
+subject/src/punycode.ts:52:42
+-                     const e = n.charCodeAt(o++);
++                     const e = n.charCodeAt(o--);
+
+[NoCoverage] ConditionalExpression
+subject/src/punycode.ts:53:19
+-                     (64512 & e) == 56320
++                     true
+
+[NoCoverage] ConditionalExpression
+subject/src/punycode.ts:53:19
+-                     (64512 & e) == 56320
++                     false
+
+[NoCoverage] EqualityOperator
+subject/src/punycode.ts:53:19
+-                     (64512 & e) == 56320
++                     (64512 & e) != 56320
+
+[NoCoverage] ArithmeticOperator
+subject/src/punycode.ts:54:30
+-                       ? t.push(((1023 & r) << 10) + (1023 & e) + 65536)
++                       ? t.push(((1023 & r) << 10) + (1023 & e) - 65536)
+
+[NoCoverage] ArithmeticOperator
+subject/src/punycode.ts:54:30
+-                       ? t.push(((1023 & r) << 10) + (1023 & e) + 65536)
++                       ? t.push(((1023 & r) << 10) - (1023 & e) + 65536)
+
+[NoCoverage] UpdateOperator
+subject/src/punycode.ts:55:35
+-                       : (t.push(r), o--);
++                       : (t.push(r), o++);
+
+[NoCoverage] StringLiteral
+subject/src/punycode.ts:76:53
+-                 (o - f > e((2147483647 - i) / a) && s("overflow"),
++                 (o - f > e((2147483647 - i) / a) && s(""),
+
+[NoCoverage] StringLiteral
+subject/src/punycode.ts:80:53
+-                   if ((o < f && ++i > 2147483647 && s("overflow"), o == f)) {
++                   if ((o < f && ++i > 2147483647 && s(""), o == f)) {
+
+[Survived] ArithmeticOperator
+subject/src/punycode.ts:17:10
+-     return n + 22 + 75 * (n < 26) - ((t != 0) << 5);
++     return n + 22 + 75 * (n < 26) + ((t != 0) << 5);
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:17:37
+-     return n + 22 + 75 * (n < 26) - ((t != 0) << 5);
++     return n + 22 + 75 * (n < 26) - ((false) << 5);
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/punycode.ts:21:52
+-     for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n > 455; r += 36) {
++     for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n >= 455; r += 36) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:30:5
+-       e.length > 1 && ((r = e[0] + "@"), (n = e[1]));
++       true;
+Tests ran:
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
+  and 88 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:30:5
+-       e.length > 1 && ((r = e[0] + "@"), (n = e[1]));
++       false;
+Tests ran:
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
+  and 88 more tests!
+
+
+[Survived] ArrayDeclaration
+subject/src/punycode.ts:32:17
+-         const o = [];
++         const o = ["Stryker was here"];
+Tests ran:
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
+  and 88 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:51:21
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (true) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/punycode.ts:51:21
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r >= 55296 && r <= 56319 || o < e) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:51:21
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (false) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:51:21
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (true && o < e) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/punycode.ts:51:21
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r >= 55296 || r <= 56319 && o < e) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:51:21
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (true && r <= 56319 && o < e) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/punycode.ts:51:21
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r > 55296 && r <= 56319 && o < e) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/punycode.ts:51:21
+-                   if (r >= 55296 && r <= 56319 && o < e) {
++                   if (r < 55296 && r <= 56319 && o < e) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/punycode.ts:66:15
+-                 o < 128 && t.push(r(o));
++                 o <= 128 && t.push(r(o));
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/punycode.ts:73:27
+-                   t >= f && t < o && (o = t);
++                   t >= f && t <= o && (o = t);
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:76:16
+-                 (o - f > e((2147483647 - i) / a) && s("overflow"),
++                 (true,
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:76:16
+-                 (o - f > e((2147483647 - i) / a) && s("overflow"),
++                 (false,
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/punycode.ts:76:16
+-                 (o - f > e((2147483647 - i) / a) && s("overflow"),
++                 (o - f >= e((2147483647 - i) / a) && s("overflow"),
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ArithmeticOperator
+subject/src/punycode.ts:76:26
+-                 (o - f > e((2147483647 - i) / a) && s("overflow"),
++                 (o - f > e((2147483647 - i) * a) && s("overflow"),
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ArithmeticOperator
+subject/src/punycode.ts:76:16
+-                 (o - f > e((2147483647 - i) / a) && s("overflow"),
++                 (o + f > e((2147483647 - i) / a) && s("overflow"),
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ArithmeticOperator
+subject/src/punycode.ts:76:27
+-                 (o - f > e((2147483647 - i) / a) && s("overflow"),
++                 (o - f > e((2147483647 + i) / a) && s("overflow"),
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/punycode.ts:80:31
+-                   if ((o < f && ++i > 2147483647 && s("overflow"), o == f)) {
++                   if ((o < f && ++i >= 2147483647 && s("overflow"), o == f)) {
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://مثال.إختبار
+    normalizeURL http://例子.测试
+  and 6 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/punycode.ts:83:44
+-                       const s = o <= l ? 1 : o >= l + 26 ? 26 : o - l;
++                       const s = o <= l ? 1 : o > l + 26 ? 26 : o - l;
+Tests ran:
+    normalizeURL http://✪df.ws/123
+    normalizeURL http://➡.ws/䨹
+    normalizeURL http://⌘.ws
+  and 17 more tests!
+
+
+[Survived] ObjectLiteral
+subject/src/punycode.ts:6:11
+-   const o = {
+-     overflow: "Overflow Error",
+-     "not-basic": "Illegal Input",
+-     "invalid-input": "Invalid Input",
+-   };
++   const o = {};
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+subject/src/punycode.ts:7:13
+-     overflow: "Overflow Error",
++     overflow: "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+subject/src/punycode.ts:8:16
+-     "not-basic": "Illegal Input",
++     "not-basic": "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+subject/src/punycode.ts:9:20
+-     "invalid-input": "Invalid Input",
++     "invalid-input": "",
+Ran all tests for this mutant.
+
+[NoCoverage] StringLiteral
+subject/src/query.ts:48:22
+-     parametersString = "",
++     parametersString = "Stryker was here!",
+
+[NoCoverage] BlockStatement
+subject/src/query.ts:62:55
+-       if (key === "__proto__" || key === "constructor") {
+-         continue;
+-       }
++       if (key === "__proto__" || key === "constructor") {}
+
+[Survived] ConditionalExpression
+subject/src/query.ts:53:7
+-     if (parametersString[0] === "?") {
++     if (true) {
+Tests ran:
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
+  and 98 more tests!
+
+
+[Survived] ArrayDeclaration
+subject/src/query.ts:57:51
+-       const s = parameter.match(/([^=]+)=?(.*)/) || [];
++       const s = parameter.match(/([^=]+)=?(.*)/) || ["Stryker was here"];
+Tests ran:
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
+  and 60 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/query.ts:58:9
+-       if (s.length < 2) {
++       if (s.length <= 2) {
+Tests ran:
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
+  and 98 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/query.ts:62:9
+-       if (key === "__proto__" || key === "constructor") {
++       if (false) {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/query.ts:62:9
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "__proto__" && key === "constructor") {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/query.ts:62:9
+-       if (key === "__proto__" || key === "constructor") {
++       if (false || key === "constructor") {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] StringLiteral
+subject/src/query.ts:62:17
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "" || key === "constructor") {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/query.ts:62:32
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "__proto__" || false) {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] StringLiteral
+subject/src/query.ts:62:40
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "__proto__" || key === "") {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:23:23
+-     constructor(input = "") {
++     constructor(input = "Stryker was here!") {
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:45:41
+-       return parseHost(this.host).port || "";
++       return parseHost(this.host).port || "Stryker was here!";
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:53:45
+-       return parseAuth(this.auth).password || "";
++       return parseAuth(this.auth).password || "Stryker was here!";
+
+[NoCoverage] ConditionalExpression
+subject/src/url.ts:61:32
+-       return this.hasProtocol || this.pathname[0] === "/";
++       return this.hasProtocol || false;
+
+[NoCoverage] EqualityOperator
+subject/src/url.ts:61:32
+-       return this.hasProtocol || this.pathname[0] === "/";
++       return this.hasProtocol || this.pathname[0] !== "/";
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:61:53
+-       return this.hasProtocol || this.pathname[0] === "/";
++       return this.hasProtocol || this.pathname[0] === "";
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:66:37
+-       return q.length > 0 ? "?" + q : "";
++       return q.length > 0 ? "?" + q : "Stryker was here!";
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:88:52
+-       return (this.protocol ? this.protocol + "//" : "") + encodeHost(this.host);
++       return (this.protocol ? this.protocol + "//" : "Stryker was here!") + encodeHost(this.host);
+
+[NoCoverage] BlockStatement
+subject/src/url.ts:96:21
+-       if (!this.auth) {
+-         return "";
+-       }
++       if (!this.auth) {}
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:97:14
+-         return "";
++         return "Stryker was here!";
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:102:56
+-         (password ? ":" + encodeURIComponent(password) : "")
++         (password ? ":" + encodeURIComponent(password) : "Stryker was here!")
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:109:47
+-         (this.protocol ? this.protocol + "//" : "") +
++         (this.protocol ? this.protocol + "//" : "Stryker was here!") +
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:110:28
+-         (auth ? auth + "@" : "") +
++         (auth ? auth + "@" : "Stryker was here!") +
+
+[NoCoverage] BlockStatement
+subject/src/url.ts:146:48
+-   export function createURL(input: string): $URL {
+-     return new $URL(input);
+-   }
++   export function createURL(input: string): $URL {}
+
+[Survived] ConditionalExpression
+subject/src/url.ts:66:12
+-       return q.length > 0 ? "?" + q : "";
++       return true ? "?" + q : "";
+Tests ran:
+    $URL getters
+    $URL append
+
+
+[Survived] EqualityOperator
+subject/src/url.ts:66:12
+-       return q.length > 0 ? "?" + q : "";
++       return q.length >= 0 ? "?" + q : "";
+Tests ran:
+    $URL getters
+    $URL append
+
+
+[Survived] ConditionalExpression
+subject/src/url.ts:80:11
+-             typeof value === "string" ? value : JSON.stringify(value),
++             true ? value : JSON.stringify(value),
+Tests ran:
+    $URL getters
+
+
+[Survived] ConditionalExpression
+subject/src/url.ts:96:9
+-       if (!this.auth) {
++       if (false) {
+Tests ran:
+    $URL getters
+    $URL append
+
+
+[Survived] ConditionalExpression
+subject/src/url.ts:112:12
+-       return this.hasProtocol && this.isAbsolute
++       return true
+Tests ran:
+    $URL getters
+    $URL append
+
+
+[Survived] LogicalOperator
+subject/src/url.ts:112:12
+-       return this.hasProtocol && this.isAbsolute
++       return this.hasProtocol || this.isAbsolute
+Tests ran:
+    $URL getters
+    $URL append
+
+
+[Survived] ConditionalExpression
+subject/src/url.ts:124:9
+-       if (url.pathname) {
++       if (true) {
+Tests ran:
+    $URL append
+
+
+[Survived] ConditionalExpression
+subject/src/url.ts:129:9
+-       if (url.hash) {
++       if (true) {
+Tests ran:
+    $URL append
+
+
+[NoCoverage] StringLiteral
+subject/src/utils.ts:128:11
+-     input = "",
++     input = "Stryker was here!",
+
+[NoCoverage] StringLiteral
+subject/src/utils.ts:199:21
+-       return input || "/";
++       return input || "";
+
+[NoCoverage] StringLiteral
+subject/src/utils.ts:220:41
+-   export function hasLeadingSlash(input = ""): boolean {
++   export function hasLeadingSlash(input = "Stryker was here!"): boolean {
+
+[NoCoverage] StringLiteral
+subject/src/utils.ts:235:45
+-   export function withoutLeadingSlash(input = ""): string {
++   export function withoutLeadingSlash(input = "Stryker was here!"): string {
+
+[NoCoverage] StringLiteral
+subject/src/utils.ts:236:63
+-     return (hasLeadingSlash(input) ? input.slice(1) : input) || "/";
++     return (hasLeadingSlash(input) ? input.slice(1) : input) || "";
+
+[NoCoverage] StringLiteral
+subject/src/utils.ts:250:42
+-   export function withLeadingSlash(input = ""): string {
++   export function withLeadingSlash(input = "Stryker was here!"): string {
+
+[NoCoverage] ConditionalExpression
+subject/src/utils.ts:644:28
+-       if (urlSegment.hash && urlSegment.hash !== "#") {
++       if (urlSegment.hash && true) {
+
+[NoCoverage] EqualityOperator
+subject/src/utils.ts:644:28
+-       if (urlSegment.hash && urlSegment.hash !== "#") {
++       if (urlSegment.hash && urlSegment.hash === "#") {
+
+[NoCoverage] StringLiteral
+subject/src/utils.ts:644:48
+-       if (urlSegment.hash && urlSegment.hash !== "#") {
++       if (urlSegment.hash && urlSegment.hash !== "") {
+
+[NoCoverage] BlockStatement
+subject/src/utils.ts:644:53
+-       if (urlSegment.hash && urlSegment.hash !== "#") {
+-         url.hash = urlSegment.hash;
+-       }
++       if (urlSegment.hash && urlSegment.hash !== "#") {}
+
+[NoCoverage] StringLiteral
+subject/src/utils.ts:655:67
+-           url.search = queryString.length > 0 ? "?" + queryString : "";
++           url.search = queryString.length > 0 ? "?" + queryString : "Stryker was here!";
+
+[NoCoverage] BlockStatement
+subject/src/utils.ts:656:14
+-         } else {
+-           url.search = urlSegment.search;
+-         }
++         } else {}
+
+[NoCoverage] StringLiteral
+subject/src/utils.ts:741:31
+-     parsed.hash = hash === "" ? "" : "#" + encodeHash(hash);
++     parsed.hash = hash === "" ? "Stryker was here!" : "#" + encodeHash(hash);
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:107:10
+-     return !!protocol && PROTOCOL_SCRIPT_RE.test(protocol);
++     return true;
+Tests ran:
+    isScriptProtocol blob:
+    isScriptProtocol data:
+    isScriptProtocol javascript:
+  and 3 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/utils.ts:107:10
+-     return !!protocol && PROTOCOL_SCRIPT_RE.test(protocol);
++     return !!protocol || PROTOCOL_SCRIPT_RE.test(protocol);
+Tests ran:
+    isScriptProtocol blob:
+    isScriptProtocol data:
+    isScriptProtocol javascript:
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:159:7
+-     if (!hasTrailingSlash(input, true)) {
++     if (false) {
+Tests ran:
+    withoutTrailingSlash, queryParams: true
+    withoutTrailingSlash, queryParams: true /
+    withoutTrailingSlash, queryParams: true bar
+  and 12 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:159:39
+-     if (!hasTrailingSlash(input, true)) {
+-       return input || "/";
+-     }
++     if (!hasTrailingSlash(input, true)) {}
+Tests ran:
+    withoutTrailingSlash, queryParams: true
+    withoutTrailingSlash, queryParams: true bar
+    withoutTrailingSlash, queryParams: true bar#abc
+  and 1 more test!
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:172:53
+-       (cleanPath || "/") + (s.length > 0 ? `?${s.join("?")}` : "") + fragment
++       (cleanPath || "/") + (s.length > 0 ? `?${s.join("")}` : "") + fragment
+Tests ran:
+    withoutTrailingSlash, queryParams: true foo/?123
+    withoutTrailingSlash, queryParams: true foo/?123#abc
+    withoutTrailingSlash, queryParams: true foo/?k=123
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:212:48
+-     return s0 + "/" + (s.length > 0 ? `?${s.join("?")}` : "") + fragment;
++     return s0 + "/" + (s.length > 0 ? `?${s.join("")}` : "") + fragment;
+Tests ran:
+    withTrailingSlash, queryParams: true foo?123
+    withTrailingSlash, queryParams: true foo?123#abc
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:298:42
+-       if (!nextChar || nextChar === "/" || nextChar === "?") {
++       if (!nextChar || nextChar === "/" || false) {
+Tests ran:
+    withBase "/admin/" + "/admin-dashboard"
+    withBase "/admin" + "/admin-dashboard"
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:298:55
+-       if (!nextChar || nextChar === "/" || nextChar === "?") {
++       if (!nextChar || nextChar === "/" || nextChar === "") {
+Tests ran:
+    withBase "/admin/" + "/admin-dashboard"
+    withBase "/admin" + "/admin-dashboard"
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:319:7
+-     if (isEmptyURL(base)) {
++     if (false) {
+Tests ran:
+    withoutBase "/"-"/"
+    withoutBase "/"-"/foo"
+    withoutBase "/"-"/foo/"
+  and 19 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:319:25
+-     if (isEmptyURL(base)) {
+-       return input;
+-     }
++     if (isEmptyURL(base)) {}
+Tests ran:
+    withoutBase "/"-"/"
+    withoutBase "/test/"-"/"
+    withoutBase "/?test"-"/"
+  and 1 more test!
+
+
+[Survived] Regex
+subject/src/utils.ts:333:53
+-     const trimmed = input.slice(_base.length).replace(/^\/+/, "");
++     const trimmed = input.slice(_base.length).replace(/\/+/, "");
+Tests ran:
+    withoutBase "/base"-"/base/"
+    withoutBase "/base/"-"/base"
+    withoutBase "/base/a"-"/base"
+  and 9 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:370:7
+-     if (!input.includes("?")) {
++     if (false) {
+Tests ran:
+    filterQuery /foo filter "bar"
+    filterQuery /foo?bar=1 filter "bar"
+    filterQuery /foo?bar=1&baz=2 filter "bar"
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:370:23
+-     if (!input.includes("?")) {
++     if (!input.includes("")) {
+Tests ran:
+    filterQuery /foo filter "bar"
+    filterQuery /foo?bar=1 filter "bar"
+    filterQuery /foo?bar=1&baz=2 filter "bar"
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:370:29
+-     if (!input.includes("?")) {
+-       return input;
+-     }
++     if (!input.includes("?")) {}
+Tests ran:
+    filterQuery /foo filter "bar"
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:405:41
+-   export function isEmptyURL(url: string) {
+-     return !url || url === "/";
+-   }
++   export function isEmptyURL(url: string) {}
+Tests ran:
+    withBase "/" + "/"
+    withBase "/foo" + ""
+    withBase "/foo/" + "/"
+  and 33 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:406:10
+-     return !url || url === "/";
++     return false;
+Tests ran:
+    withBase "/" + "/"
+    withBase "/foo" + ""
+    withBase "/foo/" + "/"
+  and 33 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/utils.ts:406:10
+-     return !url || url === "/";
++     return !url && url === "/";
+Tests ran:
+    withBase "/" + "/"
+    withBase "/foo" + ""
+    withBase "/foo/" + "/"
+  and 33 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:406:18
+-     return !url || url === "/";
++     return !url || false;
+Tests ran:
+    withBase "/" + "/"
+    withBase "/foo" + ""
+    withBase "/foo/" + "/"
+  and 33 more tests!
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:406:26
+-     return !url || url === "/";
++     return !url || url === "";
+Tests ran:
+    withBase "/" + "/"
+    withBase "/foo" + ""
+    withBase "/foo/" + "/"
+  and 33 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:467:9
+-       if (!i || i === "/") {
++       if (false) {
+Tests ran:
+    joinRelativeURL joinRelativeURL("/") === "/"
+    joinRelativeURL joinRelativeURL(, "./") === "./"
+    joinRelativeURL joinRelativeURL("./", "a") === "./a"
+  and 25 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/utils.ts:467:9
+-       if (!i || i === "/") {
++       if (!i && i === "/") {
+Tests ran:
+    joinRelativeURL joinRelativeURL("/") === "/"
+    joinRelativeURL joinRelativeURL(, "./") === "./"
+    joinRelativeURL joinRelativeURL("./", "a") === "./a"
+  and 25 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:467:15
+-       if (!i || i === "/") {
++       if (!i || false) {
+Tests ran:
+    joinRelativeURL joinRelativeURL("/") === "/"
+    joinRelativeURL joinRelativeURL(, "./") === "./"
+    joinRelativeURL joinRelativeURL("./", "a") === "./a"
+  and 25 more tests!
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:467:21
+-       if (!i || i === "/") {
++       if (!i || i === "") {
+Tests ran:
+    joinRelativeURL joinRelativeURL("/") === "/"
+    joinRelativeURL joinRelativeURL(, "./") === "./"
+    joinRelativeURL joinRelativeURL("./", "a") === "./a"
+  and 25 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:467:26
+-       if (!i || i === "/") {
+-         continue;
+-       }
++       if (!i || i === "/") {}
+Tests ran:
+    joinRelativeURL joinRelativeURL("/") === "/"
+    joinRelativeURL joinRelativeURL("/", "/b") === "/b"
+    joinRelativeURL joinRelativeURL("/", "./") === "/"
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:475:13
+-           if (segments.length === 1 && hasProtocol(segments[0])) {
++           if (true && hasProtocol(segments[0])) {
+Tests ran:
+    joinRelativeURL joinRelativeURL("/a", "../b") === "/b"
+    joinRelativeURL joinRelativeURL("/a/b/c", "../../d") === "/a/d"
+    joinRelativeURL joinRelativeURL("/a", "../../d") === "/d"
+  and 10 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:483:11
+-         if (sindex === 1 && segments[segments.length - 1]?.endsWith(":/")) {
++         if (true && segments[segments.length - 1]?.endsWith(":/")) {
+Tests ran:
+    joinRelativeURL joinRelativeURL("./", "a") === "./a"
+    joinRelativeURL joinRelativeURL("./a", "./b") === "./a/b"
+    joinRelativeURL joinRelativeURL("/a") === "/a"
+  and 22 more tests!
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:483:67
+-         if (sindex === 1 && segments[segments.length - 1]?.endsWith(":/")) {
++         if (sindex === 1 && segments[segments.length - 1]?.endsWith("")) {
+Tests ran:
+    joinRelativeURL joinRelativeURL("./a", "./b") === "./a/b"
+    joinRelativeURL joinRelativeURL("a", "b/", "/c") === "a/b/c"
+    joinRelativeURL joinRelativeURL("https://google.com/", "./foo", "/bar") === "https://google.com/foo/bar"
+  and 2 more tests!
+
+
+[Survived] MethodExpression
+subject/src/utils.ts:498:47
+-       } else if (input[0]?.startsWith("./") && !url.startsWith("./")) {
++       } else if (input[0]?.startsWith("./") && !url.endsWith("./")) {
+Tests ran:
+    joinRelativeURL joinRelativeURL(, "./") === "./"
+    joinRelativeURL joinRelativeURL("./", "a") === "./a"
+    joinRelativeURL joinRelativeURL("./a", "./b") === "./a/b"
+
+
+[Survived] MethodExpression
+subject/src/utils.ts:625:26
+-     const filteredInputs = inputs.filter((input) => isNonEmptyURL(input));
++     const filteredInputs = inputs;
+Tests ran:
+    resolveURL [] -> ''
+    resolveURL [ '/' ] -> '/'
+    resolveURL [ '/a' ] -> '/a'
+  and 7 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:627:7
+-     if (filteredInputs.length === 0) {
++     if (false) {
+Tests ran:
+    resolveURL [] -> ''
+    resolveURL [ '/' ] -> '/'
+    resolveURL [ '/a' ] -> '/a'
+  and 7 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:627:36
+-     if (filteredInputs.length === 0) {
+-       return base;
+-     }
++     if (filteredInputs.length === 0) {}
+Tests ran:
+    resolveURL [] -> ''
+    resolveURL [ '/' ] -> '/'
+    resolveURL [ '/a' ] -> '/a'
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:637:9
+-       if (urlSegment.pathname) {
++       if (true) {
+Tests ran:
+    resolveURL [ 'a', 'b' ] -> 'a/b'
+    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+    resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:644:9
+-       if (urlSegment.hash && urlSegment.hash !== "#") {
++       if (false) {
+Tests ran:
+    resolveURL [ 'a', 'b' ] -> 'a/b'
+    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+    resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:649:9
+-       if (urlSegment.search && urlSegment.search !== "?") {
++       if (true) {
+Tests ran:
+    resolveURL [ 'a', 'b' ] -> 'a/b'
+    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+    resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
+  and 3 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/utils.ts:649:9
+-       if (urlSegment.search && urlSegment.search !== "?") {
++       if (urlSegment.search || urlSegment.search !== "?") {
+Tests ran:
+    resolveURL [ 'a', 'b' ] -> 'a/b'
+    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+    resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:649:30
+-       if (urlSegment.search && urlSegment.search !== "?") {
++       if (urlSegment.search && true) {
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:649:52
+-       if (urlSegment.search && urlSegment.search !== "?") {
++       if (urlSegment.search && urlSegment.search !== "") {
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:650:11
+-         if (url.search && url.search !== "?") {
++         if (true) {
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:650:25
+-         if (url.search && url.search !== "?") {
++         if (url.search && true) {
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] LogicalOperator
+subject/src/utils.ts:650:11
+-         if (url.search && url.search !== "?") {
++         if (url.search || url.search !== "?") {
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:650:40
+-         if (url.search && url.search !== "?") {
++         if (url.search && url.search !== "") {
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:655:22
+-           url.search = queryString.length > 0 ? "?" + queryString : "";
++           url.search = true ? "?" + queryString : "";
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] EqualityOperator
+subject/src/utils.ts:655:22
+-           url.search = queryString.length > 0 ? "?" + queryString : "";
++           url.search = queryString.length >= 0 ? "?" + queryString : "";
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:655:47
+-           url.search = queryString.length > 0 ? "?" + queryString : "";
++           url.search = queryString.length > 0 ? "" + queryString : "";
+Tests ran:
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:737:7
+-     if (!hash || hash === "#") {
++     if (false) {
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com" + ""
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/utils.ts:737:7
+-     if (!hash || hash === "#") {
++     if (!hash && hash === "#") {
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com" + ""
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:737:16
+-     if (!hash || hash === "#") {
++     if (!hash || false) {
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com#bar" + "0"
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:737:25
+-     if (!hash || hash === "#") {
++     if (!hash || hash === "") {
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com#bar" + "0"
+  and 3 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:737:30
+-     if (!hash || hash === "#") {
+-       return input;
+-     }
++     if (!hash || hash === "#") {}
+Tests ran:
+    withFragment "https://example.com" + ""
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:741:17
+-     parsed.hash = hash === "" ? "" : "#" + encodeHash(hash);
++     parsed.hash = false ? "" : "#" + encodeHash(hash);
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com#bar" + "0"
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:741:26
+-     parsed.hash = hash === "" ? "" : "#" + encodeHash(hash);
++     parsed.hash = hash === "Stryker was here!" ? "" : "#" + encodeHash(hash);
+Tests ran:
+    withFragment "https://example.com" + "foo"
+    withFragment "https://example.com#bar" + "foo"
+    withFragment "https://example.com#bar" + "0"
+  and 3 more tests!
+
+
+[Survived] Regex
+subject/src/utils.ts:11:31
+-   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
++   const PROTOCOL_STRICT_REGEX = /[\s\w\0+.-]{2,}:([/\\]{1,2})/;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:11:31
+-   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
++   const PROTOCOL_STRICT_REGEX = /^[\S\w\0+.-]{2,}:([/\\]{1,2})/;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:11:31
+-   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
++   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\])/;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:13:33
+-   const PROTOCOL_RELATIVE_REGEX = /^([/\\]\s*){2,}[^/\\]/;
++   const PROTOCOL_RELATIVE_REGEX = /([/\\]\s*){2,}[^/\\]/;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:14:28
+-   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
++   const PROTOCOL_SCRIPT_RE = /[\s\0]*(blob|data|javascript|vbscript):$/i;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:14:28
+-   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
++   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):/i;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:14:28
+-   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
++   const PROTOCOL_SCRIPT_RE = /^[\S\0]*(blob|data|javascript|vbscript):$/i;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:15:27
+-   const TRAILING_SLASH_RE = /\/$|\/\?|\/#/;
++   const TRAILING_SLASH_RE = /\/|\/\?|\/#/;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:16:31
+-   const JOIN_LEADING_SLASH_RE = /^\.?\//;
++   const JOIN_LEADING_SLASH_RE = /\.?\//;
+Ran all tests for this mutant.
+
+Ran 14.87 tests per mutant on average.
+-------------|------------------|----------|-----------|------------|----------|----------|
+             | % Mutation score |          |           |            |          |          |
+File         |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-------------|--------|---------|----------|-----------|------------|----------|----------|
+All files    |  82.59 |   88.17 |      823 |        12 |        112 |       64 |        0 |
+ encoding.ts |  95.35 |   97.62 |       41 |         0 |          1 |        1 |        0 |
+ parse.ts    |  86.00 |   95.56 |      129 |         0 |          6 |       15 |        0 |
+ punycode.ts |  73.89 |   82.61 |      121 |        12 |         28 |       19 |        0 |
+ query.ts    |  85.90 |   88.16 |       67 |         0 |          9 |        2 |        0 |
+ url.ts      |  75.56 |   89.47 |       68 |         0 |          8 |       14 |        0 |
+ utils.ts    |  84.47 |   86.87 |      397 |         0 |         60 |       13 |        0 |
+-------------|--------|---------|----------|-----------|------------|----------|----------|
+20:35:52 (2274) INFO JsonReporter Your report can be found at: file://./reports/ch5/mutation.json
+20:35:52 (2274) INFO MutationTestReportHelper Final mutation score of 82.59 is greater than or equal to break threshold 80
+20:35:52 (2274) INFO MutationTestExecutor Done in 1 minute and 23 seconds.

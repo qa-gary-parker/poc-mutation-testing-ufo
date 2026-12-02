@@ -1,0 +1,197 @@
+{
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "change": {
+    "file": "subject/src/query.ts",
+    "from": "s.length < 2",
+    "to": "s.length <= 1"
+  },
+  "runner": [
+    {
+      "run": "run-1",
+      "os": "Linux 7.0.0-1020-azure x64",
+      "cpu": "AMD EPYC 9V45 96-Core Processor x 4"
+    },
+    {
+      "run": "run-2",
+      "os": "Linux 7.0.0-1020-azure x64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor x 4"
+    },
+    {
+      "run": "run-3",
+      "os": "Linux 7.0.0-1020-azure x64",
+      "cpu": "AMD EPYC 7763 64-Core Processor x 4"
+    }
+  ],
+  "tools": {
+    "node": "v24.14.1",
+    "vitest": "4.1.5",
+    "stryker": "10.1.1"
+  },
+  "runsPerMode": 3,
+  "modes": {
+    "full": {
+      "runs": [
+        {
+          "run": "run-1",
+          "seconds": 70.5,
+          "total": 1011,
+          "tested": 1011,
+          "reused": 0,
+          "score": 82.59
+        },
+        {
+          "run": "run-2",
+          "seconds": 84.1,
+          "total": 1011,
+          "tested": 1011,
+          "reused": 0,
+          "score": 82.59
+        },
+        {
+          "run": "run-3",
+          "seconds": 107.4,
+          "total": 1011,
+          "tested": 1011,
+          "reused": 0,
+          "score": 82.59
+        }
+      ],
+      "secondsMin": 70.5,
+      "secondsMedian": 84.1,
+      "secondsMax": 107.4
+    },
+    "incremental": {
+      "runs": [
+        {
+          "run": "run-1",
+          "seconds": 4.5,
+          "total": 1011,
+          "tested": 7,
+          "reused": 1004,
+          "score": 82.59
+        },
+        {
+          "run": "run-2",
+          "seconds": 5.2,
+          "total": 1011,
+          "tested": 7,
+          "reused": 1004,
+          "score": 82.59
+        },
+        {
+          "run": "run-3",
+          "seconds": 6.8,
+          "total": 1011,
+          "tested": 7,
+          "reused": 1004,
+          "score": 82.59
+        }
+      ],
+      "secondsMin": 4.5,
+      "secondsMedian": 5.2,
+      "secondsMax": 6.8
+    },
+    "changed-files": {
+      "runs": [
+        {
+          "run": "run-1",
+          "seconds": 8.7,
+          "total": 78,
+          "tested": 78,
+          "reused": 0,
+          "score": 85.9
+        },
+        {
+          "run": "run-2",
+          "seconds": 10.3,
+          "total": 78,
+          "tested": 78,
+          "reused": 0,
+          "score": 85.9
+        },
+        {
+          "run": "run-3",
+          "seconds": 13,
+          "total": 78,
+          "tested": 78,
+          "reused": 0,
+          "score": 85.9
+        }
+      ],
+      "secondsMin": 8.7,
+      "secondsMedian": 10.3,
+      "secondsMax": 13
+    },
+    "full-changed": {
+      "runs": [
+        {
+          "run": "run-1",
+          "seconds": 69.2,
+          "total": 1011,
+          "tested": 1011,
+          "reused": 0,
+          "score": 82.59
+        },
+        {
+          "run": "run-2",
+          "seconds": 83.1,
+          "total": 1011,
+          "tested": 1011,
+          "reused": 0,
+          "score": 82.59
+        },
+        {
+          "run": "run-3",
+          "seconds": 109,
+          "total": 1011,
+          "tested": 1011,
+          "reused": 0,
+          "score": 82.59
+        }
+      ],
+      "secondsMin": 69.2,
+      "secondsMedian": 83.1,
+      "secondsMax": 109
+    }
+  },
+  "incrementalVsFull": {
+    "differingMutants": [
+      {
+        "run": "run-1",
+        "mutants": 0
+      },
+      {
+        "run": "run-2",
+        "mutants": 0
+      },
+      {
+        "run": "run-3",
+        "mutants": 0
+      }
+    ]
+  },
+  "speedup": {
+    "incrementalVsFull": {
+      "perRun": [
+        15.67,
+        16.17,
+        15.79
+      ],
+      "min": 15.67,
+      "max": 16.17
+    },
+    "changedFilesVsFull": {
+      "perRun": [
+        8.1,
+        8.17,
+        8.26
+      ],
+      "min": 8.1,
+      "max": 8.26
+    }
+  }
+}

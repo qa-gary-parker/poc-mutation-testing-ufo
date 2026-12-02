@@ -3,7 +3,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import os from 'node:os';
-import { counts, mutants, pct, pkg, readJson, run } from './report-lib.mjs';
+import { counts, mutants, pkg, readJson, run } from './report-lib.mjs';
 
 const OUT = join('results', 'ch5-ci');
 const RUNS = join(OUT, 'runs');
@@ -95,6 +95,12 @@ const disagree = labels.map((label) => {
   return { run: label, mutants: Object.keys(full).filter((id) => detected({ status: inc[id] }) !== detected({ status: full[id] })).length };
 });
 
+// Same-machine ratio per run: the runners have different CPUs, so cross-runner medians are not comparable
+const speedup = (name) => {
+  const perRun = labels.map((_, i) => Math.round((100 * modes.full.runs[i].seconds) / modes[name].runs[i].seconds) / 100);
+  return { perRun, min: Math.min(...perRun), max: Math.max(...perRun) };
+};
+
 const summary = {
   subject: SUBJECT,
   change: CHANGE,
@@ -103,10 +109,7 @@ const summary = {
   runsPerMode: labels.length,
   modes,
   incrementalVsFull: { differingMutants: disagree },
-  speedup: {
-    incrementalVsFull: pct(modes.full.secondsMedian, modes.incremental.secondsMedian) / 100,
-    changedFilesVsFull: pct(modes.full.secondsMedian, modes['changed-files'].secondsMedian) / 100,
-  },
+  speedup: { incrementalVsFull: speedup('incremental'), changedFilesVsFull: speedup('changed-files') },
 };
 writeFileSync(join(OUT, 'summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
 
@@ -122,6 +125,8 @@ writeFileSync(join(OUT, 'summary.md'), [
   '| Mode | Wall time | Mutants tested | Mutants reused | Score |',
   '|---|---|---|---|---|',
   ...MODES.map((name) => `| ${name} | ${range(modes[name])} | ${last(name).tested} | ${last(name).reused} | ${last(name).score}% |`),
+  '',
+  `Full time divided by incremental time on the same runner: ${summary.speedup.incrementalVsFull.min}-${summary.speedup.incrementalVsFull.max}x. Full divided by changed-files: ${summary.speedup.changedFilesVsFull.min}-${summary.speedup.changedFilesVsFull.max}x.`,
   '',
   `Incremental and full-changed disagree on ${disagree.map((d) => d.mutants).join(', ')} mutants (one entry per run).`,
   '',
