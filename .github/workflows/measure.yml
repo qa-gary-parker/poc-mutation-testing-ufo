@@ -27,3 +27,15 @@ jobs:
       - run: npm test
       - name: Results match the committed summary
         run: git diff --exit-code results/ch3-report/summary.json
+  ch4-kills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.14.1
+      - run: npm ci
+      - run: npm run measure:ch4
+      - run: npm test
+      - name: Results match the committed summary
+        run: git diff --exit-code results/ch4-kills/summary.json
