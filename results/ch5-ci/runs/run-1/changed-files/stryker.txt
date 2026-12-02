@@ -1,0 +1,129 @@
+20:35:45 (3895) INFO ProjectReader Found 1 of 52 file(s) to be mutated.
+20:35:45 (3895) INFO Instrumenter Instrumented 1 source file(s) with 78 mutant(s)
+20:35:45 (3895) INFO ConcurrencyTokenProvider Creating 4 test runner process(es).
+20:35:45 (3895) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+20:35:47 (3895) INFO DryRunExecutor Initial test run succeeded. Ran 465 tests in 1 second (net 69.14092299999959 ms, overhead 1572.8590770000005 ms).
+
+
+[NoCoverage] StringLiteral
+subject/src/query.ts:48:22
+-     parametersString = "",
++     parametersString = "Stryker was here!",
+
+[NoCoverage] BlockStatement
+subject/src/query.ts:62:55
+-       if (key === "__proto__" || key === "constructor") {
+-         continue;
+-       }
++       if (key === "__proto__" || key === "constructor") {}
+
+[Survived] ConditionalExpression
+subject/src/query.ts:53:7
+-     if (parametersString[0] === "?") {
++     if (true) {
+Tests ran:
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
+  and 98 more tests!
+
+
+[Survived] ArrayDeclaration
+subject/src/query.ts:57:51
+-       const s = parameter.match(/([^=]+)=?(.*)/) || [];
++       const s = parameter.match(/([^=]+)=?(.*)/) || ["Stryker was here"];
+Tests ran:
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
+  and 60 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/query.ts:58:9
+-       if (s.length <= 1) {
++       if (s.length < 1) {
+Tests ran:
+    normalizeURL http://foo.com
+    normalizeURL http://foo.com/bar
+    normalizeURL proto://path/to
+  and 98 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/query.ts:62:9
+-       if (key === "__proto__" || key === "constructor") {
++       if (false) {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/query.ts:62:9
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "__proto__" && key === "constructor") {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/query.ts:62:9
+-       if (key === "__proto__" || key === "constructor") {
++       if (false || key === "constructor") {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] StringLiteral
+subject/src/query.ts:62:17
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "" || key === "constructor") {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/query.ts:62:32
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "__proto__" || false) {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+[Survived] StringLiteral
+subject/src/query.ts:62:40
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "__proto__" || key === "") {
+Tests ran:
+    normalizeURL .?foo=123
+    normalizeURL ./?foo=123#hash
+    normalizeURL /test?query=123#hash
+  and 35 more tests!
+
+
+Ran 11.18 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |  85.90 |   88.16 |       67 |         0 |          9 |        2 |        0 |
+ query.ts |  85.90 |   88.16 |       67 |         0 |          9 |        2 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+20:35:52 (3895) INFO MutationTestReportHelper Final mutation score of 85.90 is greater than or equal to break threshold 80
+20:35:52 (3895) INFO JsonReporter Your report can be found at: file://./reports/ch5/mutation.json
+20:35:52 (3895) INFO MutationTestExecutor Done in 8 seconds.

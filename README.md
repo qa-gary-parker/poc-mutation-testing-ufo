@@ -64,7 +64,18 @@ Limits: same subject, mutators and commit as chapter 3. Each run takes the CI ru
 
 **The question:** a full run takes minutes. How much of that can a pull request skip, and what stops a weak PR from merging?
 
-**The answer:** CI timings pending. They come from `results/ch5-ci/` after the `Measure ch5` workflow runs on GitHub. Local timings are not published.
+**The answer:** an incremental run takes 4.5-6.8 s. A full run takes 70.5-107.4 s on the same runners. On each runner, incremental is 15.67-16.17 times faster than full, and changed files is 8.1-8.26 times faster. Incremental gave the same detected or undetected verdict as a full run for every mutant, in all 3 runs.
+
+| Mode | Wall time | Mutants tested | Mutants reused | Score |
+|---|---|---|---|---|
+| full | 70.5-107.4 s | 1011 | 0 | 82.59% |
+| incremental | 4.5-6.8 s | 7 | 1004 | 82.59% |
+| changed files | 8.7-13 s | 78 | 0 | 85.9% |
+
+- StrykerJS 10.1.1, Vitest 4.1.5, Node v24.14.1, ufo at `f06c800`. 3 runs per mode, one per GitHub-hosted runner (Linux x64, 4 CPUs). The 3 runners had 3 CPU models (AMD EPYC 9V45, 9V74, 7763), which is why full spans 70.5 to 107.4 s. Compare modes within a run, not across runs.
+- The changed files score, 85.9%, is for `query.ts` only (78 mutants).
+- A cold PR run with no baseline cache takes the full-run time.
+- Per run and per mode: [`results/ch5-ci/summary.md`](results/ch5-ci/summary.md).
 
 Three modes, all on ufo's own suite at `f06c800` with Stryker 10.1.1 ([`stryker.ch5.config.mjs`](stryker.ch5.config.mjs)):
 
@@ -80,7 +91,7 @@ The gate is `thresholds.break: 80`. Stryker exits 1 when the score is below it. 
 - The four modes per run: `full` (clean tree, builds the baseline), `incremental` (changed tree, warm baseline), `changed-files` (changed tree, `query.ts` only), `full-changed` (changed tree, full). `full-changed` checks that incremental gives the same detected/undetected verdict for every mutant as a full run.
 - The baseline is a cache, not an artifact. A PR can restore a cache that `main` saved, and PRs never write it.
 
-Limits: one library, one commit, one small change. Incremental time depends on how much changes: a change to a widely used helper re-tests more mutants.
+Limits: one library, one commit, one small change, 3 runners. With `--mutate`, the `break` threshold applies to the changed files' own score, not the project's. Incremental time depends on how much changes: a change to a widely used helper re-tests more mutants.
 
 ## Run it again
 
@@ -115,6 +126,8 @@ npm test               # checks results/ against the numbers above
 - [`tests/ch4-kills.test.ts`](tests/ch4-kills.test.ts): checks the chapter 4 numbers, and recounts the statuses and the accepted list from `mutation.json`.
 - [`.github/workflows/measure.yml`](.github/workflows/measure.yml): checks `subject/` against ufo at the pinned commit, runs the measures and the tests, and fails if a committed `summary.json` changes or is missing. The chapter 4 job uploads `results/ch4-kills/` as an artifact.
 - [`stryker.ch5.config.mjs`](stryker.ch5.config.mjs), [`.github/workflows/mutation.yml`](.github/workflows/mutation.yml), [`.github/workflows/measure-ch5.yml`](.github/workflows/measure-ch5.yml), [`scripts/measure-ch5.mjs`](scripts/measure-ch5.mjs): chapter 5, described above. Without arguments the script reads the downloaded `results/ch5-ci/runs/<run>/` folders and writes `summary.json` and `summary.md`.
+- `results/ch5-ci/`: `runs/run-1` to `run-3` (the CI artifacts: `env.json`, and `run.json` plus `stryker.txt` per mode), `summary.json` and `summary.md`.
+- [`tests/ch5-ci.test.ts`](tests/ch5-ci.test.ts): checks the chapter 5 numbers in this README against `summary.json`, and recomputes `summary.json` from the `run.json` files.
 
 ## Pinning
 
