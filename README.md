@@ -60,6 +60,28 @@ Write-up: [Killing survivors without chasing the score](https://garyparker.dev/b
 
 Limits: same subject, mutators and commit as chapter 3. Each run takes the CI runner 395 to 407 seconds, because `disableBail` runs every covering test.
 
+## Chapter 5: mutation testing in CI without the bill
+
+**The question:** a full run takes minutes. How much of that can a pull request skip, and what stops a weak PR from merging?
+
+**The answer:** CI timings pending. They come from `results/ch5-ci/` after the `Measure ch5` workflow runs on GitHub. Local timings are not published.
+
+Three modes, all on ufo's own suite at `f06c800` with Stryker 10.1.1 ([`stryker.ch5.config.mjs`](stryker.ch5.config.mjs)):
+
+- Full: `--incremental --force` runs every mutant and rebuilds the baseline file.
+- Incremental: `--incremental` reuses the baseline's result for every mutant whose code and covering tests did not change.
+- Changed files: `--mutate <files>` mutates only the files a PR changed, and reuses nothing.
+
+The gate is `thresholds.break: 80`. Stryker exits 1 when the score is below it. The baseline score is 82.59%, so 80 leaves 2.59 points of room. With `--mutate`, the score is for the changed files only.
+
+- [`mutation.yml`](.github/workflows/mutation.yml): on a pull request, restores the baseline from the cache that the nightly run saved on `main`, runs incremental, then runs changed files. Nightly (03:17 UTC) and on dispatch, runs full, saves the baseline when the ref is `main`, and uploads `mutation.json`.
+- [`measure-ch5.yml`](.github/workflows/measure-ch5.yml): dispatch only. Three jobs, one per runner. Each job runs `scripts/measure-ch5.mjs run`, which times four modes in order on the same machine and uploads `results/ch5-ci/runs/<run>/`.
+- The change between baseline and incremental: `subject/src/query.ts`, `s.length < 2` becomes `s.length <= 1`. The behaviour is the same, so the suite stays green. 7 mutants change, so incremental tests 7 and reuses the rest. The script applies the edit and reverts it.
+- The four modes per run: `full` (clean tree, builds the baseline), `incremental` (changed tree, warm baseline), `changed-files` (changed tree, `query.ts` only), `full-changed` (changed tree, full). `full-changed` checks that incremental gives the same detected/undetected verdict for every mutant as a full run.
+- The baseline is a cache, not an artifact. A PR can restore a cache that `main` saved, and PRs never write it.
+
+Limits: one library, one commit, one small change. Incremental time depends on how much changes: a change to a widely used helper re-tests more mutants.
+
 ## Run it again
 
 ```bash
@@ -68,6 +90,7 @@ npm run test:subject   # ufo's own suite
 npm run measure:ch3    # rewrites results/ch3-report/
 npm run verify:snippets  # rewrites results/ch3-report/snippets.json
 npm run measure:ch4    # rewrites results/ch4-kills/, except accepted.json
+npm run measure:ch5 -- run <label>  # times the 3 modes on this machine; no label rebuilds results/ch5-ci/summary.*
 npm test               # checks results/ against the numbers above
 ```
 
@@ -91,6 +114,7 @@ npm test               # checks results/ against the numbers above
 - `results/ch4-kills/`: `accepted.json` (written by hand: each accepted mutant's class and reason), and the same output files as chapter 3.
 - [`tests/ch4-kills.test.ts`](tests/ch4-kills.test.ts): checks the chapter 4 numbers, and recounts the statuses and the accepted list from `mutation.json`.
 - [`.github/workflows/measure.yml`](.github/workflows/measure.yml): checks `subject/` against ufo at the pinned commit, runs the measures and the tests, and fails if a committed `summary.json` changes or is missing. The chapter 4 job uploads `results/ch4-kills/` as an artifact.
+- [`stryker.ch5.config.mjs`](stryker.ch5.config.mjs), [`.github/workflows/mutation.yml`](.github/workflows/mutation.yml), [`.github/workflows/measure-ch5.yml`](.github/workflows/measure-ch5.yml), [`scripts/measure-ch5.mjs`](scripts/measure-ch5.mjs): chapter 5, described above. Without arguments the script reads the downloaded `results/ch5-ci/runs/<run>/` folders and writes `summary.json` and `summary.md`.
 
 ## Pinning
 

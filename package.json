@@ -10,7 +10,8 @@
     "test:subject": "vitest run --config vitest.subject.config.ts",
     "measure:ch3": "node scripts/measure-ch3.mjs",
     "measure:ch4": "node scripts/measure-ch4.mjs",
-    "verify:snippets": "node scripts/verify-snippets.mjs"
+    "verify:snippets": "node scripts/verify-snippets.mjs",
+    "measure:ch5": "node scripts/measure-ch5.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
