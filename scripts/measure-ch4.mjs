@@ -15,31 +15,49 @@ const ACCEPTED = readJson(join(OUT, 'accepted.json'));
 const detected = (m) => m.status === 'Killed' || m.status === 'Timeout';
 const byId = (list) => new Map(list.map((m) => [m.id, m]));
 
-mkdirSync(OUT, { recursive: true });
+// --render rebuilds summary.json/md from the committed run outputs without running anything.
+if (!process.argv.includes('--render')) {
+  mkdirSync(OUT, { recursive: true });
 
-const test = run('npx', ['vitest', 'run', '--config', 'vitest.ch4.config.ts']);
-writeFileSync(join(OUT, 'test.txt'), test.out);
-if (test.exitCode !== 0) throw new Error(`the chapter 4 suite failed, see ${OUT}/test.txt`);
-const tests = Number(test.out.match(/Tests\s+(\d+) passed/)?.[1]);
+  const test = run('npx', ['vitest', 'run', '--config', 'vitest.ch4.config.ts']);
+  writeFileSync(join(OUT, 'test.txt'), test.out);
+  if (test.exitCode !== 0) throw new Error(`the chapter 4 suite failed, see ${OUT}/test.txt`);
 
-const statuses = [];
-const perRun = [];
-for (let i = 1; i <= RUNS; i++) {
-  rmSync(REPORT, { recursive: true, force: true });
-  const stryker = run('npx', ['stryker', 'run', 'stryker.ch4.config.mjs']);
-  writeFileSync(join(OUT, `stryker-${i}.txt`), stryker.out);
-  if (stryker.exitCode !== 0) throw new Error(`Stryker failed, see ${OUT}/stryker-${i}.txt`);
-  const list = mutants(readJson(join(REPORT, 'mutation.json')));
-  statuses.push(Object.fromEntries(list.map((m) => [m.id, m.status])));
-  perRun.push({ seconds: stryker.seconds, score: counts(list).score });
+  const statuses = [];
+  const perRun = [];
+  for (let i = 1; i <= RUNS; i++) {
+    rmSync(REPORT, { recursive: true, force: true });
+    const stryker = run('npx', ['stryker', 'run', 'stryker.ch4.config.mjs']);
+    writeFileSync(join(OUT, `stryker-${i}.txt`), stryker.out);
+    if (stryker.exitCode !== 0) throw new Error(`Stryker failed, see ${OUT}/stryker-${i}.txt`);
+    const list = mutants(readJson(join(REPORT, 'mutation.json')));
+    statuses.push(Object.fromEntries(list.map((m) => [m.id, m.status])));
+    perRun.push({ seconds: stryker.seconds, score: counts(list).score });
+  }
+  const differ = Object.keys(statuses[0]).filter((id) => statuses.some((s) => s[id] !== statuses[0][id]));
+  if (differ.length) throw new Error(`the ${RUNS} Stryker runs differ on mutants ${differ.join(', ')}`);
+
+  const raw = readJson(join(REPORT, 'mutation.json'));
+  raw.projectRoot = '.';
+  writeFileSync(join(OUT, 'mutation.json'), `${JSON.stringify(raw, null, 2)}\n`);
+  writeFileSync(join(OUT, 'mutation.html'), clean(readFileSync(join(REPORT, 'mutation.html'), 'utf8')));
+
+  writeFileSync(join(OUT, 'env.json'), `${JSON.stringify({
+    date: new Date().toISOString().slice(0, 10),
+    node: process.version,
+    os: `${os.type()} ${os.release()} ${os.arch()}`,
+    cpu: `${os.cpus()[0]?.model} x ${os.cpus().length}`,
+    vitest: pkg('vitest'),
+    '@stryker-mutator/core': pkg('@stryker-mutator/core'),
+    '@stryker-mutator/vitest-runner': pkg('@stryker-mutator/vitest-runner'),
+    subject: SUBJECT,
+    runs: perRun,
+  }, null, 2)}\n`);
 }
-const differ = Object.keys(statuses[0]).filter((id) => statuses.some((s) => s[id] !== statuses[0][id]));
-if (differ.length) throw new Error(`the ${RUNS} Stryker runs differ on mutants ${differ.join(', ')}`);
 
-const report = readJson(join(REPORT, 'mutation.json'));
-report.projectRoot = '.';
-writeFileSync(join(OUT, 'mutation.json'), `${JSON.stringify(report, null, 2)}\n`);
-writeFileSync(join(OUT, 'mutation.html'), clean(readFileSync(join(REPORT, 'mutation.html'), 'utf8')));
+const tests = Number(readFileSync(join(OUT, 'test.txt'), 'utf8').match(/Tests\s+(\d+) passed/)?.[1]);
+const perRun = readJson(join(OUT, 'env.json')).runs;
+const report = readJson(join(OUT, 'mutation.json'));
 
 const all = mutants(report);
 const before = mutants(readJson(BEFORE));
@@ -50,16 +68,22 @@ if (moved.length || all.length !== before.length) throw new Error(`mutant ids no
 
 const lost = all.filter((m) => !detected(m) && detected(beforeById.get(m.id)));
 if (lost.length) throw new Error(`mutants detected in chapter 3 but not now: ${lost.map((m) => m.id).join(', ')}`);
-const newly = all.filter((m) => detected(m) && !detected(beforeById.get(m.id)));
+// Stryker's report order changes between runs; sort so summary.json is stable
+const numeric = (a, b) => Number(a.id) - Number(b.id);
+const newly = all.filter((m) => detected(m) && !detected(beforeById.get(m.id))).sort(numeric);
+// disableBail runs every covering test instead of stopping at the first failure, so a run can now hit the timeout
+const killedToTimeout = all.filter((m) => m.status === 'Timeout' && beforeById.get(m.id).status === 'Killed').sort(numeric);
 
 // Every added test must kill at least one mutant that ufo's suite missed.
 const added = Object.entries(report.testFiles)
   .filter(([file]) => file.startsWith('kills/'))
   .flatMap(([file, { tests: list }]) => list.map((t) => ({ ...t, file })));
-const perTest = added.map((t) => {
-  const kills = newly.filter((m) => m.killedBy?.includes(t.id));
-  return { test: t.name, file: t.file, kills: kills.map((m) => m.id), only: kills.filter((m) => m.killedBy.length === 1).map((m) => m.id) };
-});
+const perTest = added
+  .map((t) => {
+    const kills = newly.filter((m) => m.killedBy?.includes(t.id));
+    return { test: t.name, file: t.file, kills: kills.map((m) => m.id), only: kills.filter((m) => m.killedBy.length === 1).map((m) => m.id) };
+  })
+  .sort((a, b) => a.file.localeCompare(b.file) || a.test.localeCompare(b.test));
 const idle = perTest.filter((t) => t.kills.length === 0);
 if (idle.length) throw new Error(`added tests that kill nothing new: ${idle.map((t) => t.test).join('; ')}`);
 const unattributed = newly.filter((m) => !perTest.some((t) => t.kills.includes(m.id)));
@@ -86,6 +110,7 @@ const summary = {
   killsPerAddedTest: Math.round((100 * newly.length) / added.length) / 100,
   newlyDetectedByStatus: tally(newly, 'status'),
   unattributed: unattributed.map(pick),
+  killedToTimeout: killedToTimeout.map(pick),
   perTest,
   accepted: tally(ACCEPTED.groups.flatMap((g) => g.ids.map(() => ({ class: g.class }))), 'class'),
   outOfScope: { file: ACCEPTED.outOfScope.file, undetected: outOfScope.length, reason: ACCEPTED.outOfScope.reason },
@@ -104,7 +129,9 @@ writeFileSync(join(OUT, 'summary.md'), [
   row('Before', summary.before),
   row('After', summary.after),
   '',
-  `${newly.length} mutants that ufo's suite missed are now detected: ${summary.killsPerAddedTest} per added test. ${ACCEPTED.groups.reduce((n, g) => n + g.ids.length, 0)} undetected mutants are accepted with a reason; ${outOfScope.length} more are in ${ACCEPTED.outOfScope.file}, out of scope.`,
+  `${newly.length} mutants that ufo's suite missed are now detected: ${summary.killsPerAddedTest} per added test on average. ${acceptedIds.length} undetected mutants are accepted with a reason; ${outOfScope.length} more are in ${ACCEPTED.outOfScope.file}, out of scope.`,
+  '',
+  `${killedToTimeout.length} mutants went from Killed to Timeout (${killedToTimeout.map((m) => `#${m.id}`).join(', ')}): with disableBail, Stryker runs every covering test instead of stopping at the first failure, and the run hit the timeout. Both statuses count as detected.`,
   '',
   '## Mutants killed per added test',
   '',
@@ -127,17 +154,5 @@ writeFileSync(join(OUT, 'summary.md'), [
   `${outOfScope.length} undetected. ${ACCEPTED.outOfScope.reason}`,
   '',
 ].join('\n'));
-
-writeFileSync(join(OUT, 'env.json'), `${JSON.stringify({
-  date: new Date().toISOString().slice(0, 10),
-  node: process.version,
-  os: `${os.type()} ${os.release()} ${os.arch()}`,
-  cpu: `${os.cpus()[0]?.model} x ${os.cpus().length}`,
-  vitest: pkg('vitest'),
-  '@stryker-mutator/core': pkg('@stryker-mutator/core'),
-  '@stryker-mutator/vitest-runner': pkg('@stryker-mutator/vitest-runner'),
-  subject: SUBJECT,
-  runs: perRun,
-}, null, 2)}\n`);
 
 console.log(`ufo ${SUBJECT.sha.slice(0, 7)} + kills/: ${newly.length} newly detected by ${added.length} tests, score ${summary.before.score}% -> ${summary.runScores.join(' / ')}%, Stryker ${perRun.map((r) => r.seconds).join(' s / ')} s`);
