@@ -41,16 +41,6 @@
     },
     {
       "class": "equivalent",
-      "reason": "The joined path never contains a \".\" segment, so it neither starts nor ends with \"./\".",
-      "ids": ["879"]
-    },
-    {
-      "class": "equivalent",
-      "reason": "stringifyParsedURL adds the \"?\" back when the search string has none.",
-      "ids": ["967"]
-    },
-    {
-      "class": "equivalent",
       "reason": "The guard above already returns for an empty hash, so hash === \"\" is never true.",
       "ids": ["1000", "1002", "1003"]
     },
@@ -76,6 +66,11 @@
     },
     {
       "class": "low value",
+      "reason": "Only differs when a doubled slash leaves \"./\" at the start or end of the joined path: \".//b\" comes back as \"././/b\". A test would pin what joinRelativeURL does with a doubled slash.",
+      "ids": ["879"]
+    },
+    {
+      "class": "low value",
       "reason": "Fast path for input with nothing to do. The slow path parses and rebuilds the input: \"HTTP://a.com/x\" comes back as \"http://a.com/x\", and \"mailto:a@b.com\" comes back as \"//\". A test would pin what the function returns for input it was not called to change.",
       "ids": ["770", "771", "772", "933", "935"]
     },
@@ -83,6 +78,11 @@
       "class": "low value",
       "reason": "Only reached when both queries are non-empty but hold no parameters, such as \"?&\".",
       "ids": ["963", "965", "968"]
+    },
+    {
+      "class": "low value",
+      "reason": "Only differs when the first key of the merged query starts with \"?\", such as a base query of \"??a=1\": the mutant drops one \"?\". A test would pin a doubled question mark.",
+      "ids": ["967"]
     },
     {
       "class": "deprecated",

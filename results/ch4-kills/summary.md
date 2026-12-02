@@ -89,14 +89,6 @@ Only mutants that ufo's suite missed. "Only this test" counts mutants no other t
 - #816 src/utils.ts:467:21, StringLiteral, Survived: `"/"` -> `""`
 - #817 src/utils.ts:467:26, BlockStatement, Survived: `{ continue; }` -> `{}`
 
-### equivalent: The joined path never contains a "." segment, so it neither starts nor ends with "./".
-
-- #879 src/utils.ts:498:47, MethodExpression, Survived: `url.startsWith("./")` -> `url.endsWith("./")`
-
-### equivalent: stringifyParsedURL adds the "?" back when the search string has none.
-
-- #967 src/utils.ts:655:47, StringLiteral, Survived: `"?"` -> `""`
-
 ### equivalent: The guard above already returns for an empty hash, so hash === "" is never true.
 
 - #1000 src/utils.ts:741:17, ConditionalExpression, Survived: `hash === ""` -> `false`
@@ -130,6 +122,10 @@ Only mutants that ufo's suite missed. "Only this test" counts mutants no other t
 
 - #843 src/utils.ts:483:11, ConditionalExpression, Survived: `sindex === 1` -> `true`
 
+### low value: Only differs when a doubled slash leaves "./" at the start or end of the joined path: ".//b" comes back as "././/b". A test would pin what joinRelativeURL does with a doubled slash.
+
+- #879 src/utils.ts:498:47, MethodExpression, Survived: `url.startsWith("./")` -> `url.endsWith("./")`
+
 ### low value: Fast path for input with nothing to do. The slow path parses and rebuilds the input: "HTTP://a.com/x" comes back as "http://a.com/x", and "mailto:a@b.com" comes back as "//". A test would pin what the function returns for input it was not called to change.
 
 - #770 src/utils.ts:370:7, ConditionalExpression, Survived: `!input.includes("?")` -> `false`
@@ -143,6 +139,10 @@ Only mutants that ufo's suite missed. "Only this test" counts mutants no other t
 - #963 src/utils.ts:655:22, ConditionalExpression, Survived: `queryString.length > 0` -> `true`
 - #965 src/utils.ts:655:22, EqualityOperator, Survived: `queryString.length > 0` -> `queryString.length >= 0`
 - #968 src/utils.ts:655:67, StringLiteral, NoCoverage: `""` -> `"Stryker was here!"`
+
+### low value: Only differs when the first key of the merged query starts with "?", such as a base query of "??a=1": the mutant drops one "?". A test would pin a doubled question mark.
+
+- #967 src/utils.ts:655:47, StringLiteral, Survived: `"?"` -> `""`
 
 ### deprecated: $URL and createURL in url.ts are marked @deprecated upstream in favour of the native URL or parseURL.
 

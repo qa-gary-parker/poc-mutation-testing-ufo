@@ -43,7 +43,7 @@ describe('chapter 4: the numbers in the post', () => {
   });
 
   it('accepts 67 undetected mutants and leaves 47 in punycode out of scope', () => {
-    expect(summary.accepted).toEqual({ deprecated: 22, equivalent: 22, 'low value': 23 });
+    expect(summary.accepted).toEqual({ deprecated: 22, equivalent: 20, 'low value': 25 });
     expect(summary.outOfScope).toMatchObject({ file: 'src/punycode.ts', undetected: 47 });
   });
 
