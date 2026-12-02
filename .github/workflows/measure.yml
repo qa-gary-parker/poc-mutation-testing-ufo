@@ -36,6 +36,11 @@ jobs:
           node-version: 24.14.1
       - run: npm ci
       - run: npm run measure:ch4
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ch4-kills
+          path: results/ch4-kills
       - run: npm test
       # add -N makes an uncommitted summary.json show up in git diff
       - name: Results match the committed summary
