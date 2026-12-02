@@ -55,7 +55,7 @@ export function parseQuery<T extends ParsedQuery = ParsedQuery>(
   }
   for (const parameter of parametersString.split("&")) {
     const s = parameter.match(/([^=]+)=?(.*)/) || [];
-    if (s.length < 2) {
+    if (s.length <= 1) {
       continue;
     }
     const key = decodeQueryKey(s[1]);
