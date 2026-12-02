@@ -43,7 +43,7 @@ Write-up: [Killing survivors without chasing the score](https://garyparker.dev/b
 
 **The question:** which of the 176 undetected mutants deserve a test, and how many mutants does each new test kill?
 
-**The answer:** 31 tests in ufo's own style detect 62 more mutants: 2 per test on average, 1 to 8 each. The score goes from 82.59% to 88.72%. The other 114 stay undetected on purpose: 67 are accepted with a reason, and 47 are in the vendored `src/punycode.ts`, out of scope.
+**The answer:** 31 tests in ufo's own style detect 62 more mutants: 2 per test added. One test kills 1 to 8, and some mutants die to more than one test. The score goes from 82.59% to 88.72%. The other 114 stay undetected on purpose: 67 are accepted with a reason, and 47 are in the vendored `src/punycode.ts`, out of scope.
 
 | | Mutants | Killed | Timeout | Survived | No coverage | Mutation score | Score of covered code |
 |---|---|---|---|---|---|---|---|
