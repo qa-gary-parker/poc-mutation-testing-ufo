@@ -1,0 +1,93 @@
+{
+  "outOfScope": {
+    "file": "src/punycode.ts",
+    "reason": "A minified copy of punycode 2.1.1, vendored into ufo. Its gaps belong to punycode's tests, not ufo's."
+  },
+  "groups": [
+    {
+      "class": "equivalent",
+      "reason": "The capture group always matches, so the default value is never used.",
+      "ids": ["54", "88", "115"]
+    },
+    {
+      "class": "equivalent",
+      "reason": "The fallback array is only read from index 1, and the mutant only changes index 0.",
+      "ids": ["87", "97", "128", "145", "390"]
+    },
+    {
+      "class": "equivalent",
+      "reason": "A match of this regex always has 3 entries, so < 2 and <= 2 give the same answer.",
+      "ids": ["393"]
+    },
+    {
+      "class": "equivalent",
+      "reason": "Without the ?, the group matches \"\" instead of undefined, and the default path = \"\" gives the same result.",
+      "ids": ["95"]
+    },
+    {
+      "class": "equivalent",
+      "reason": "test() matches a prefix, so one slash after the colon matches the same inputs as one or two.",
+      "ids": ["549"]
+    },
+    {
+      "class": "equivalent",
+      "reason": "This branch only runs when the input ends in a slash, so the input is never empty and the \"/\" fallback is never used.",
+      "ids": ["672"]
+    },
+    {
+      "class": "equivalent",
+      "reason": "Empty inputs are already filtered out, and a \"/\" input splits into empty segments that the inner loop skips.",
+      "ids": ["811", "812", "814", "816", "817"]
+    },
+    {
+      "class": "equivalent",
+      "reason": "The joined path never contains a \".\" segment, so it neither starts nor ends with \"./\".",
+      "ids": ["879"]
+    },
+    {
+      "class": "equivalent",
+      "reason": "stringifyParsedURL adds the \"?\" back when the search string has none.",
+      "ids": ["967"]
+    },
+    {
+      "class": "equivalent",
+      "reason": "The guard above already returns for an empty hash, so hash === \"\" is never true.",
+      "ids": ["1000", "1002", "1003"]
+    },
+    {
+      "class": "low value",
+      "reason": "Default for an omitted argument. A test would call the function with no input.",
+      "ids": ["41", "44", "113", "130", "134", "190", "373", "600", "696", "700", "707"]
+    },
+    {
+      "class": "low value",
+      "reason": "The Symbol.for key is only visible to a second copy of ufo reading the same parsed object.",
+      "ids": ["43"]
+    },
+    {
+      "class": "low value",
+      "reason": "Only reached by a URL with no // after the scheme, such as mailto:a@b.com, which parseURL turns into all-empty fields. A test would pin that output.",
+      "ids": ["70", "75"]
+    },
+    {
+      "class": "low value",
+      "reason": "Only differs when a full URL sits in the middle of a path and \"..\" follows it.",
+      "ids": ["843"]
+    },
+    {
+      "class": "low value",
+      "reason": "Fast path for input with nothing to do. The slow path parses and rebuilds the input: \"HTTP://a.com/x\" comes back as \"http://a.com/x\", and \"mailto:a@b.com\" comes back as \"//\". A test would pin what the function returns for input it was not called to change.",
+      "ids": ["770", "771", "772", "933", "935"]
+    },
+    {
+      "class": "low value",
+      "reason": "Only reached when both queries are non-empty but hold no parameters, such as \"?&\".",
+      "ids": ["963", "965", "968"]
+    },
+    {
+      "class": "deprecated",
+      "reason": "$URL and createURL in url.ts are marked @deprecated upstream in favour of the native URL or parseURL.",
+      "ids": ["451", "465", "471", "477", "478", "479", "481", "483", "486", "496", "503", "510", "511", "512", "515", "520", "522", "523", "525", "534", "538", "543"]
+    }
+  ]
+}

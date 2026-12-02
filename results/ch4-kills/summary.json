@@ -1,0 +1,1350 @@
+{
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "runs": 2,
+  "runScores": [
+    88.72,
+    88.72
+  ],
+  "tests": {
+    "total": 520,
+    "ufo": 489,
+    "added": 31
+  },
+  "before": {
+    "total": 1011,
+    "killed": 823,
+    "timeout": 12,
+    "survived": 112,
+    "noCoverage": 64,
+    "runtimeErrors": 0,
+    "compileErrors": 0,
+    "ignored": 0,
+    "score": 82.59,
+    "coveredScore": 88.17
+  },
+  "after": {
+    "total": 1011,
+    "killed": 881,
+    "timeout": 16,
+    "survived": 59,
+    "noCoverage": 55,
+    "runtimeErrors": 0,
+    "compileErrors": 0,
+    "ignored": 0,
+    "score": 88.72,
+    "coveredScore": 93.83
+  },
+  "newlyDetected": 62,
+  "killsPerAddedTest": 2,
+  "newlyDetectedByStatus": {
+    "Killed": 62
+  },
+  "unattributed": [],
+  "killedToTimeout": [
+    {
+      "id": "323",
+      "file": "src/punycode.ts",
+      "line": 79,
+      "column": 34,
+      "mutator": "BlockStatement",
+      "status": "Timeout",
+      "original": "{ if ((o < f && ++i > 2147483647 && s(\"overflow\"), o == f)) { let n = i; for ...",
+      "replacement": "{}"
+    },
+    {
+      "id": "325",
+      "file": "src/punycode.ts",
+      "line": 80,
+      "column": 22,
+      "mutator": "ConditionalExpression",
+      "status": "Timeout",
+      "original": "o < f && ++i > 2147483647 && s(\"overflow\"), o == f",
+      "replacement": "false"
+    },
+    {
+      "id": "359",
+      "file": "src/punycode.ts",
+      "line": 84,
+      "column": 25,
+      "mutator": "EqualityOperator",
+      "status": "Timeout",
+      "original": "n < s",
+      "replacement": "n >= s"
+    },
+    {
+      "id": "369",
+      "file": "src/punycode.ts",
+      "line": 91,
+      "column": 72,
+      "mutator": "UpdateOperator",
+      "status": "Timeout",
+      "original": "++p",
+      "replacement": "--p"
+    }
+  ],
+  "perTest": [
+    {
+      "test": "parseURL edge cases only treats a script protocol at the start as special",
+      "file": "kills/parse-edge-cases.test.ts",
+      "kills": [
+        "46",
+        "49"
+      ],
+      "only": [
+        "46",
+        "49"
+      ]
+    },
+    {
+      "test": "parseURL edge cases parses and stringifies a protocol-relative URL",
+      "file": "kills/parse-edge-cases.test.ts",
+      "kills": [
+        "112",
+        "174"
+      ],
+      "only": [
+        "112",
+        "174"
+      ]
+    },
+    {
+      "test": "parseURL edge cases uses defaultProto for input without a protocol",
+      "file": "kills/parse-edge-cases.test.ts",
+      "kills": [
+        "68"
+      ],
+      "only": [
+        "68"
+      ]
+    },
+    {
+      "test": "encodeQueryValue edge cases keeps backticks unencoded",
+      "file": "kills/query-edge-cases.test.ts",
+      "kills": [
+        "16"
+      ],
+      "only": [
+        "16"
+      ]
+    },
+    {
+      "test": "parseQuery edge cases ignores __proto__ and constructor keys",
+      "file": "kills/query-edge-cases.test.ts",
+      "kills": [
+        "375",
+        "397",
+        "398",
+        "399",
+        "401",
+        "402",
+        "404",
+        "405"
+      ],
+      "only": [
+        "397",
+        "398",
+        "399",
+        "401",
+        "402",
+        "404",
+        "405"
+      ]
+    },
+    {
+      "test": "parseQuery edge cases parses a string without a leading ?",
+      "file": "kills/query-edge-cases.test.ts",
+      "kills": [
+        "375"
+      ],
+      "only": []
+    },
+    {
+      "test": "base edge cases withBase keeps input that already starts with the base and a query",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "735",
+        "737"
+      ],
+      "only": [
+        "735",
+        "737"
+      ]
+    },
+    {
+      "test": "base edge cases withoutBase keeps slashes in the query",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "761"
+      ],
+      "only": [
+        "761"
+      ]
+    },
+    {
+      "test": "base edge cases withoutBase with an empty base returns the input",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "741",
+        "742",
+        "776",
+        "778",
+        "779"
+      ],
+      "only": [
+        "741",
+        "742"
+      ]
+    },
+    {
+      "test": "hasProtocol edge cases acceptRelative: a double slash later in the path is not protocol-relative",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "559"
+      ],
+      "only": [
+        "559"
+      ]
+    },
+    {
+      "test": "hasProtocol edge cases strict: a URL later in the input is not a protocol",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "544",
+        "547"
+      ],
+      "only": [
+        "544",
+        "547"
+      ]
+    },
+    {
+      "test": "isEmptyURL \"\"",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "776",
+        "778",
+        "779"
+      ],
+      "only": []
+    },
+    {
+      "test": "isEmptyURL \"/\"",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "776",
+        "778",
+        "779",
+        "781",
+        "783"
+      ],
+      "only": [
+        "781",
+        "783"
+      ]
+    },
+    {
+      "test": "isEmptyURL \"/a\"",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "776"
+      ],
+      "only": []
+    },
+    {
+      "test": "isScriptProtocol edge cases https:",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "595",
+        "597"
+      ],
+      "only": []
+    },
+    {
+      "test": "isScriptProtocol edge cases javascript:alert(1)",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "566",
+        "595",
+        "597"
+      ],
+      "only": [
+        "566"
+      ]
+    },
+    {
+      "test": "isScriptProtocol edge cases xjavascript:",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "565",
+        "569",
+        "595",
+        "597"
+      ],
+      "only": [
+        "565",
+        "569"
+      ]
+    },
+    {
+      "test": "join edge cases joinRelativeURL resolves .. after a host",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "835"
+      ],
+      "only": [
+        "835"
+      ]
+    },
+    {
+      "test": "join edge cases joinRelativeURL resolves .. against the previous segment",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "848"
+      ],
+      "only": [
+        "848"
+      ]
+    },
+    {
+      "test": "join edge cases joinURL keeps slashes inside a segment",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "571"
+      ],
+      "only": [
+        "571"
+      ]
+    },
+    {
+      "test": "leading slash edge cases withoutLeadingSlash of / is /",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "706"
+      ],
+      "only": [
+        "706"
+      ]
+    },
+    {
+      "test": "resolveURL edge cases adds a query-only segment without touching the path",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "937",
+        "969"
+      ],
+      "only": []
+    },
+    {
+      "test": "resolveURL edge cases ignores a / segment",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "930"
+      ],
+      "only": [
+        "930"
+      ]
+    },
+    {
+      "test": "resolveURL edge cases ignores an empty ? segment",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "937",
+        "948",
+        "950",
+        "951",
+        "953"
+      ],
+      "only": [
+        "948",
+        "950",
+        "951",
+        "953"
+      ]
+    },
+    {
+      "test": "resolveURL edge cases keeps the segment's query as written when the base has none",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "937",
+        "955",
+        "957",
+        "958",
+        "960",
+        "969"
+      ],
+      "only": [
+        "955",
+        "957",
+        "958",
+        "960"
+      ]
+    },
+    {
+      "test": "resolveURL edge cases overrides the hash, but not with an empty #",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "937",
+        "942",
+        "944",
+        "945",
+        "946",
+        "947"
+      ],
+      "only": [
+        "942",
+        "944",
+        "945",
+        "946",
+        "947"
+      ]
+    },
+    {
+      "test": "trailing slash edge cases a second ? inside the query is kept",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "570",
+        "654",
+        "694"
+      ],
+      "only": [
+        "654",
+        "694"
+      ]
+    },
+    {
+      "test": "trailing slash edge cases hasTrailingSlash: a slash inside the path is not trailing",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "570"
+      ],
+      "only": []
+    },
+    {
+      "test": "trailing slash edge cases withoutTrailingSlash keeps the query",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "622",
+        "624"
+      ],
+      "only": [
+        "622",
+        "624"
+      ]
+    },
+    {
+      "test": "trailing slash edge cases withTrailingSlash keeps the query",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "570"
+      ],
+      "only": []
+    },
+    {
+      "test": "withFragment edge cases an empty # leaves the fragment unchanged",
+      "file": "kills/utilities-edge-cases.test.ts",
+      "kills": [
+        "992",
+        "993",
+        "995",
+        "997",
+        "998"
+      ],
+      "only": [
+        "992",
+        "993",
+        "995",
+        "997",
+        "998"
+      ]
+    }
+  ],
+  "accepted": {
+    "low value": 23,
+    "deprecated": 22,
+    "equivalent": 22
+  },
+  "outOfScope": {
+    "file": "src/punycode.ts",
+    "undetected": 47,
+    "reason": "A minified copy of punycode 2.1.1, vendored into ufo. Its gaps belong to punycode's tests, not ufo's."
+  },
+  "groups": [
+    {
+      "class": "equivalent",
+      "reason": "The capture group always matches, so the default value is never used.",
+      "ids": [
+        "54",
+        "88",
+        "115"
+      ],
+      "mutants": [
+        {
+          "id": "54",
+          "file": "src/parse.ts",
+          "line": 56,
+          "column": 34,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "88",
+          "file": "src/parse.ts",
+          "line": 78,
+          "column": 17,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "115",
+          "file": "src/parse.ts",
+          "line": 113,
+          "column": 21,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        }
+      ]
+    },
+    {
+      "class": "equivalent",
+      "reason": "The fallback array is only read from index 1, and the mutant only changes index 0.",
+      "ids": [
+        "87",
+        "97",
+        "128",
+        "145",
+        "390"
+      ],
+      "mutants": [
+        {
+          "id": "87",
+          "file": "src/parse.ts",
+          "line": 75,
+          "column": 62,
+          "mutator": "ArrayDeclaration",
+          "status": "NoCoverage",
+          "original": "[]",
+          "replacement": "[\"Stryker was here\"]"
+        },
+        {
+          "id": "97",
+          "file": "src/parse.ts",
+          "line": 78,
+          "column": 73,
+          "mutator": "ArrayDeclaration",
+          "status": "NoCoverage",
+          "original": "[]",
+          "replacement": "[\"Stryker was here\"]"
+        },
+        {
+          "id": "128",
+          "file": "src/parse.ts",
+          "line": 114,
+          "column": 48,
+          "mutator": "ArrayDeclaration",
+          "status": "NoCoverage",
+          "original": "[]",
+          "replacement": "[\"Stryker was here\"]"
+        },
+        {
+          "id": "145",
+          "file": "src/parse.ts",
+          "line": 158,
+          "column": 64,
+          "mutator": "ArrayDeclaration",
+          "status": "NoCoverage",
+          "original": "[]",
+          "replacement": "[\"Stryker was here\"]"
+        },
+        {
+          "id": "390",
+          "file": "src/query.ts",
+          "line": 57,
+          "column": 51,
+          "mutator": "ArrayDeclaration",
+          "status": "Survived",
+          "original": "[]",
+          "replacement": "[\"Stryker was here\"]"
+        }
+      ]
+    },
+    {
+      "class": "equivalent",
+      "reason": "A match of this regex always has 3 entries, so < 2 and <= 2 give the same answer.",
+      "ids": [
+        "393"
+      ],
+      "mutants": [
+        {
+          "id": "393",
+          "file": "src/query.ts",
+          "line": 58,
+          "column": 9,
+          "mutator": "EqualityOperator",
+          "status": "Survived",
+          "original": "s.length < 2",
+          "replacement": "s.length <= 2"
+        }
+      ]
+    },
+    {
+      "class": "equivalent",
+      "reason": "Without the ?, the group matches \"\" instead of undefined, and the default path = \"\" gives the same result.",
+      "ids": [
+        "95"
+      ],
+      "mutants": [
+        {
+          "id": "95",
+          "file": "src/parse.ts",
+          "line": 78,
+          "column": 52,
+          "mutator": "Regex",
+          "status": "Survived",
+          "original": "/([^#/?]*)(.*)?/",
+          "replacement": "/([^#/?]*)(.*)/"
+        }
+      ]
+    },
+    {
+      "class": "equivalent",
+      "reason": "test() matches a prefix, so one slash after the colon matches the same inputs as one or two.",
+      "ids": [
+        "549"
+      ],
+      "mutants": [
+        {
+          "id": "549",
+          "file": "src/utils.ts",
+          "line": 11,
+          "column": 31,
+          "mutator": "Regex",
+          "status": "Survived",
+          "original": "/^[\\s\\w\\0+.-]{2,}:([/\\\\]{1,2})/",
+          "replacement": "/^[\\s\\w\\0+.-]{2,}:([/\\\\])/"
+        }
+      ]
+    },
+    {
+      "class": "equivalent",
+      "reason": "This branch only runs when the input ends in a slash, so the input is never empty and the \"/\" fallback is never used.",
+      "ids": [
+        "672"
+      ],
+      "mutants": [
+        {
+          "id": "672",
+          "file": "src/utils.ts",
+          "line": 199,
+          "column": 21,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"/\"",
+          "replacement": "\"\""
+        }
+      ]
+    },
+    {
+      "class": "equivalent",
+      "reason": "Empty inputs are already filtered out, and a \"/\" input splits into empty segments that the inner loop skips.",
+      "ids": [
+        "811",
+        "812",
+        "814",
+        "816",
+        "817"
+      ],
+      "mutants": [
+        {
+          "id": "811",
+          "file": "src/utils.ts",
+          "line": 467,
+          "column": 9,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "!i || i === \"/\"",
+          "replacement": "false"
+        },
+        {
+          "id": "812",
+          "file": "src/utils.ts",
+          "line": 467,
+          "column": 9,
+          "mutator": "LogicalOperator",
+          "status": "Survived",
+          "original": "!i || i === \"/\"",
+          "replacement": "!i && i === \"/\""
+        },
+        {
+          "id": "814",
+          "file": "src/utils.ts",
+          "line": 467,
+          "column": 15,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "i === \"/\"",
+          "replacement": "false"
+        },
+        {
+          "id": "816",
+          "file": "src/utils.ts",
+          "line": 467,
+          "column": 21,
+          "mutator": "StringLiteral",
+          "status": "Survived",
+          "original": "\"/\"",
+          "replacement": "\"\""
+        },
+        {
+          "id": "817",
+          "file": "src/utils.ts",
+          "line": 467,
+          "column": 26,
+          "mutator": "BlockStatement",
+          "status": "Survived",
+          "original": "{ continue; }",
+          "replacement": "{}"
+        }
+      ]
+    },
+    {
+      "class": "equivalent",
+      "reason": "The joined path never contains a \".\" segment, so it neither starts nor ends with \"./\".",
+      "ids": [
+        "879"
+      ],
+      "mutants": [
+        {
+          "id": "879",
+          "file": "src/utils.ts",
+          "line": 498,
+          "column": 47,
+          "mutator": "MethodExpression",
+          "status": "Survived",
+          "original": "url.startsWith(\"./\")",
+          "replacement": "url.endsWith(\"./\")"
+        }
+      ]
+    },
+    {
+      "class": "equivalent",
+      "reason": "stringifyParsedURL adds the \"?\" back when the search string has none.",
+      "ids": [
+        "967"
+      ],
+      "mutants": [
+        {
+          "id": "967",
+          "file": "src/utils.ts",
+          "line": 655,
+          "column": 47,
+          "mutator": "StringLiteral",
+          "status": "Survived",
+          "original": "\"?\"",
+          "replacement": "\"\""
+        }
+      ]
+    },
+    {
+      "class": "equivalent",
+      "reason": "The guard above already returns for an empty hash, so hash === \"\" is never true.",
+      "ids": [
+        "1000",
+        "1002",
+        "1003"
+      ],
+      "mutants": [
+        {
+          "id": "1000",
+          "file": "src/utils.ts",
+          "line": 741,
+          "column": 17,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "hash === \"\"",
+          "replacement": "false"
+        },
+        {
+          "id": "1002",
+          "file": "src/utils.ts",
+          "line": 741,
+          "column": 26,
+          "mutator": "StringLiteral",
+          "status": "Survived",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "1003",
+          "file": "src/utils.ts",
+          "line": 741,
+          "column": 31,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        }
+      ]
+    },
+    {
+      "class": "low value",
+      "reason": "Default for an omitted argument. A test would call the function with no input.",
+      "ids": [
+        "41",
+        "44",
+        "113",
+        "130",
+        "134",
+        "190",
+        "373",
+        "600",
+        "696",
+        "700",
+        "707"
+      ],
+      "mutants": [
+        {
+          "id": "41",
+          "file": "src/encoding.ts",
+          "line": 174,
+          "column": 35,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "44",
+          "file": "src/parse.ts",
+          "line": 51,
+          "column": 34,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "113",
+          "file": "src/parse.ts",
+          "line": 112,
+          "column": 35,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "130",
+          "file": "src/parse.ts",
+          "line": 133,
+          "column": 35,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "134",
+          "file": "src/parse.ts",
+          "line": 157,
+          "column": 35,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "190",
+          "file": "src/parse.ts",
+          "line": 221,
+          "column": 11,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "373",
+          "file": "src/query.ts",
+          "line": 48,
+          "column": 22,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "600",
+          "file": "src/utils.ts",
+          "line": 128,
+          "column": 11,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "696",
+          "file": "src/utils.ts",
+          "line": 220,
+          "column": 41,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "700",
+          "file": "src/utils.ts",
+          "line": 235,
+          "column": 45,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "707",
+          "file": "src/utils.ts",
+          "line": 250,
+          "column": 42,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        }
+      ]
+    },
+    {
+      "class": "low value",
+      "reason": "The Symbol.for key is only visible to a second copy of ufo reading the same parsed object.",
+      "ids": [
+        "43"
+      ],
+      "mutants": [
+        {
+          "id": "43",
+          "file": "src/parse.ts",
+          "line": 4,
+          "column": 37,
+          "mutator": "StringLiteral",
+          "status": "Survived",
+          "original": "\"ufo:protocolRelative\"",
+          "replacement": "\"\""
+        }
+      ]
+    },
+    {
+      "class": "low value",
+      "reason": "Only reached by a URL with no // after the scheme, such as mailto:a@b.com, which parseURL turns into all-empty fields. A test would pin that output.",
+      "ids": [
+        "70",
+        "75"
+      ],
+      "mutants": [
+        {
+          "id": "70",
+          "file": "src/parse.ts",
+          "line": 72,
+          "column": 47,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "75",
+          "file": "src/parse.ts",
+          "line": 75,
+          "column": 14,
+          "mutator": "Regex",
+          "status": "Survived",
+          "original": "/^[\\s\\0]*([\\w+.-]{2,}:)?\\/\\/([^/@]+@)?(.*)/",
+          "replacement": "/[\\s\\0]*([\\w+.-]{2,}:)?\\/\\/([^/@]+@)?(.*)/"
+        }
+      ]
+    },
+    {
+      "class": "low value",
+      "reason": "Only differs when a full URL sits in the middle of a path and \"..\" follows it.",
+      "ids": [
+        "843"
+      ],
+      "mutants": [
+        {
+          "id": "843",
+          "file": "src/utils.ts",
+          "line": 483,
+          "column": 11,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "sindex === 1",
+          "replacement": "true"
+        }
+      ]
+    },
+    {
+      "class": "low value",
+      "reason": "Fast path for input with nothing to do. The slow path parses and rebuilds the input: \"HTTP://a.com/x\" comes back as \"http://a.com/x\", and \"mailto:a@b.com\" comes back as \"//\". A test would pin what the function returns for input it was not called to change.",
+      "ids": [
+        "770",
+        "771",
+        "772",
+        "933",
+        "935"
+      ],
+      "mutants": [
+        {
+          "id": "770",
+          "file": "src/utils.ts",
+          "line": 370,
+          "column": 7,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "!input.includes(\"?\")",
+          "replacement": "false"
+        },
+        {
+          "id": "771",
+          "file": "src/utils.ts",
+          "line": 370,
+          "column": 23,
+          "mutator": "StringLiteral",
+          "status": "Survived",
+          "original": "\"?\"",
+          "replacement": "\"\""
+        },
+        {
+          "id": "772",
+          "file": "src/utils.ts",
+          "line": 370,
+          "column": 29,
+          "mutator": "BlockStatement",
+          "status": "Survived",
+          "original": "{ return input; }",
+          "replacement": "{}"
+        },
+        {
+          "id": "933",
+          "file": "src/utils.ts",
+          "line": 627,
+          "column": 7,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "filteredInputs.length === 0",
+          "replacement": "false"
+        },
+        {
+          "id": "935",
+          "file": "src/utils.ts",
+          "line": 627,
+          "column": 36,
+          "mutator": "BlockStatement",
+          "status": "Survived",
+          "original": "{ return base; }",
+          "replacement": "{}"
+        }
+      ]
+    },
+    {
+      "class": "low value",
+      "reason": "Only reached when both queries are non-empty but hold no parameters, such as \"?&\".",
+      "ids": [
+        "963",
+        "965",
+        "968"
+      ],
+      "mutants": [
+        {
+          "id": "963",
+          "file": "src/utils.ts",
+          "line": 655,
+          "column": 22,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "queryString.length > 0",
+          "replacement": "true"
+        },
+        {
+          "id": "965",
+          "file": "src/utils.ts",
+          "line": 655,
+          "column": 22,
+          "mutator": "EqualityOperator",
+          "status": "Survived",
+          "original": "queryString.length > 0",
+          "replacement": "queryString.length >= 0"
+        },
+        {
+          "id": "968",
+          "file": "src/utils.ts",
+          "line": 655,
+          "column": 67,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        }
+      ]
+    },
+    {
+      "class": "deprecated",
+      "reason": "$URL and createURL in url.ts are marked @deprecated upstream in favour of the native URL or parseURL.",
+      "ids": [
+        "451",
+        "465",
+        "471",
+        "477",
+        "478",
+        "479",
+        "481",
+        "483",
+        "486",
+        "496",
+        "503",
+        "510",
+        "511",
+        "512",
+        "515",
+        "520",
+        "522",
+        "523",
+        "525",
+        "534",
+        "538",
+        "543"
+      ],
+      "mutants": [
+        {
+          "id": "451",
+          "file": "src/url.ts",
+          "line": 23,
+          "column": 23,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "465",
+          "file": "src/url.ts",
+          "line": 45,
+          "column": 41,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "471",
+          "file": "src/url.ts",
+          "line": 53,
+          "column": 45,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "477",
+          "file": "src/url.ts",
+          "line": 61,
+          "column": 32,
+          "mutator": "ConditionalExpression",
+          "status": "NoCoverage",
+          "original": "this.pathname[0] === \"/\"",
+          "replacement": "false"
+        },
+        {
+          "id": "478",
+          "file": "src/url.ts",
+          "line": 61,
+          "column": 32,
+          "mutator": "EqualityOperator",
+          "status": "NoCoverage",
+          "original": "this.pathname[0] === \"/\"",
+          "replacement": "this.pathname[0] !== \"/\""
+        },
+        {
+          "id": "479",
+          "file": "src/url.ts",
+          "line": 61,
+          "column": 53,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"/\"",
+          "replacement": "\"\""
+        },
+        {
+          "id": "481",
+          "file": "src/url.ts",
+          "line": 66,
+          "column": 12,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "q.length > 0",
+          "replacement": "true"
+        },
+        {
+          "id": "483",
+          "file": "src/url.ts",
+          "line": 66,
+          "column": 12,
+          "mutator": "EqualityOperator",
+          "status": "Survived",
+          "original": "q.length > 0",
+          "replacement": "q.length >= 0"
+        },
+        {
+          "id": "486",
+          "file": "src/url.ts",
+          "line": 66,
+          "column": 37,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "496",
+          "file": "src/url.ts",
+          "line": 80,
+          "column": 11,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "typeof value === \"string\"",
+          "replacement": "true"
+        },
+        {
+          "id": "503",
+          "file": "src/url.ts",
+          "line": 88,
+          "column": 52,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "510",
+          "file": "src/url.ts",
+          "line": 96,
+          "column": 9,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "!this.auth",
+          "replacement": "false"
+        },
+        {
+          "id": "511",
+          "file": "src/url.ts",
+          "line": 96,
+          "column": 21,
+          "mutator": "BlockStatement",
+          "status": "NoCoverage",
+          "original": "{ return \"\"; }",
+          "replacement": "{}"
+        },
+        {
+          "id": "512",
+          "file": "src/url.ts",
+          "line": 97,
+          "column": 14,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "515",
+          "file": "src/url.ts",
+          "line": 102,
+          "column": 56,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "520",
+          "file": "src/url.ts",
+          "line": 109,
+          "column": 47,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "522",
+          "file": "src/url.ts",
+          "line": 110,
+          "column": 28,
+          "mutator": "StringLiteral",
+          "status": "NoCoverage",
+          "original": "\"\"",
+          "replacement": "\"Stryker was here!\""
+        },
+        {
+          "id": "523",
+          "file": "src/url.ts",
+          "line": 112,
+          "column": 12,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "this.hasProtocol && this.isAbsolute",
+          "replacement": "true"
+        },
+        {
+          "id": "525",
+          "file": "src/url.ts",
+          "line": 112,
+          "column": 12,
+          "mutator": "LogicalOperator",
+          "status": "Survived",
+          "original": "this.hasProtocol && this.isAbsolute",
+          "replacement": "this.hasProtocol || this.isAbsolute"
+        },
+        {
+          "id": "534",
+          "file": "src/url.ts",
+          "line": 124,
+          "column": 9,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "url.pathname",
+          "replacement": "true"
+        },
+        {
+          "id": "538",
+          "file": "src/url.ts",
+          "line": 129,
+          "column": 9,
+          "mutator": "ConditionalExpression",
+          "status": "Survived",
+          "original": "url.hash",
+          "replacement": "true"
+        },
+        {
+          "id": "543",
+          "file": "src/url.ts",
+          "line": 146,
+          "column": 48,
+          "mutator": "BlockStatement",
+          "status": "NoCoverage",
+          "original": "{ return new $URL(input); }",
+          "replacement": "{}"
+        }
+      ]
+    }
+  ]
+}

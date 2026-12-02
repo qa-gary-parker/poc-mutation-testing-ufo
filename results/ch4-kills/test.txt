@@ -1,0 +1,25 @@
+
+ RUN  v4.1.5 .
+
+ ✓ subject/test/utilities.test.ts (98 tests) 12ms
+ ✓ subject/test/parse.test.ts (56 tests) 8ms
+ ✓ subject/test/encoding.test.ts (58 tests) 9ms
+ ✓ kills/utilities-edge-cases.test.ts (25 tests) 7ms
+ ✓ subject/test/normalize.test.ts (65 tests) 10ms
+ ✓ subject/test/query.test.ts (34 tests) 8ms
+ ✓ subject/test/base.test.ts (36 tests) 5ms
+ ✓ subject/test/trailing-slash.test.ts (45 tests) 6ms
+ ✓ subject/test/join.test.ts (45 tests) 6ms
+ ✓ subject/test/url.test.ts (6 tests) 7ms
+ ✓ subject/test/resolve.test.ts (12 tests) 5ms
+ ✓ kills/parse-edge-cases.test.ts (3 tests) 4ms
+ ✓ subject/test/double-slash.test.ts (5 tests) 3ms
+ ✓ kills/query-edge-cases.test.ts (3 tests) 3ms
+ ✓ subject/test/is-same.test.ts (5 tests) 3ms
+ ✓ subject/test/punycode.test.ts (24 tests) 6ms
+
+ Test Files  16 passed (16)
+      Tests  520 passed (520)
+   Start at  10:43:17
+   Duration  2.18s (transform 144ms, setup 0ms, import 394ms, tests 102ms, environment 1ms)
+
