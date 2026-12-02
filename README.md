@@ -37,6 +37,27 @@ Write-up: [Reading a mutation report](https://garyparker.dev/blog/reading-a-muta
 
 Limits: one library, one commit, Stryker's default mutators. The score is for this suite at this commit, not for ufo in general.
 
+## Chapter 4: killing survivors without chasing the score
+
+**The question:** which of the 176 undetected mutants deserve a test, and how many mutants does each new test kill?
+
+**The answer:** 31 tests in ufo's own style detect 62 more mutants: 2 per test on average, 1 to 8 each. The score goes from 82.59% to 88.72%. The other 114 stay undetected on purpose: 67 are accepted with a reason, and 47 are in the vendored `src/punycode.ts`, out of scope.
+
+| | Mutants | Killed | Timeout | Survived | No coverage | Mutation score | Score of covered code |
+|---|---|---|---|---|---|---|---|
+| Before (ufo's suite) | 1011 | 823 | 12 | 112 | 64 | 82.59% | 88.17% |
+| After (+ `kills/`) | 1011 | 881 | 16 | 59 | 55 | 88.72% | 93.83% |
+
+- The tests are in `kills/`. They import `"../src"` like ufo's own tests, so each file drops into ufo's `test/` unchanged. `subject/` stays identical to upstream.
+- Accepted: 22 equivalent (no test can tell them apart from the original), 23 low value, and 22 in `src/url.ts`, whose `$URL` and `createURL` are deprecated upstream.
+- Low value means the only test that kills the mutant would pin odd behaviour, not a contract. Examples:
+  - #933: the `resolveURL` fast path only differs on input that the slow path normalises, such as `HTTP:`.
+  - #70: `parseURL` turns a URL without `//`, such as `mailto:a@b.com`, into all-empty fields.
+- Timeouts went from 12 to 16. Four `punycode.ts` mutants (#323, #325, #359, #369) went from Killed to Timeout. This chapter runs Stryker with `disableBail`, so it runs every covering test instead of stopping at the first failure. Both statuses count as detected.
+- Each mutant with its reason, and each test with the mutants it kills: [`results/ch4-kills/summary.md`](results/ch4-kills/summary.md).
+
+Limits: same subject, mutators and commit as chapter 3. Each run takes the CI runner 395 to 407 seconds, because `disableBail` runs every covering test.
+
 ## Run it again
 
 ```bash
@@ -44,6 +65,7 @@ npm ci
 npm run test:subject   # ufo's own suite
 npm run measure:ch3    # rewrites results/ch3-report/
 npm run verify:snippets  # rewrites results/ch3-report/snippets.json
+npm run measure:ch4    # rewrites results/ch4-kills/, except accepted.json
 npm test               # checks results/ against the numbers above
 ```
 
@@ -56,7 +78,17 @@ npm test               # checks results/ against the numbers above
 - `results/ch3-report/`: `snippets.json` (the snippet outcomes, error text, and the #258 inputs), `summary.json` and `summary.md` (the numbers above), `mutation.json` and `mutation.html` (the raw report), `test.txt`, `stryker-1.txt`, `stryker-2.txt`, and `env.json` (tool versions, machine, run times).
 - `results/ch3-report-under-load/`: a rerun on a busy machine (load average 32) that the measure script rejected. 9 static mutants timed out in the second run (8 had survived and 1 was killed in the first), and the second run scored 83.38%. `differ.json` lists them; `stryker-1.txt` and `stryker-2.txt` are the two logs.
 - [`tests/ch3-report.test.ts`](tests/ch3-report.test.ts): checks the headline numbers in `summary.json`, recounts the statuses from `mutation.json`, and checks that `snippets.json` matches a fresh run of `verify-snippets`.
-- [`.github/workflows/measure.yml`](.github/workflows/measure.yml): checks `subject/` against ufo at the pinned commit, runs the measure and the tests, and fails if `results/ch3-report/summary.json` changes.
+- `kills/`: the chapter 4 tests. [`vitest.ch4.config.ts`](vitest.ch4.config.ts) runs them with ufo's suite. [`stryker.ch4.config.mjs`](stryker.ch4.config.mjs) uses that config and sets `disableBail`, so the report lists every test that kills each mutant.
+- [`scripts/measure-ch4.mjs`](scripts/measure-ch4.mjs): runs both suites once and Stryker twice, and writes `results/ch4-kills/`. It compares the report with chapter 3 by mutant id. It fails if:
+  - the runs differ;
+  - a mutant that chapter 3 detected is now missed;
+  - an added test kills nothing new;
+  - `accepted.json` is not exactly the undetected mutants outside `punycode.ts`.
+  
+  `--render` rebuilds `summary.json` and `summary.md` from the committed outputs without running anything. [`scripts/report-lib.mjs`](scripts/report-lib.mjs) holds the helpers it shares.
+- `results/ch4-kills/`: `accepted.json` (written by hand: each accepted mutant's class and reason), and the same output files as chapter 3.
+- [`tests/ch4-kills.test.ts`](tests/ch4-kills.test.ts): checks the chapter 4 numbers, and recounts the statuses and the accepted list from `mutation.json`.
+- [`.github/workflows/measure.yml`](.github/workflows/measure.yml): checks `subject/` against ufo at the pinned commit, runs the measures and the tests, and fails if a committed `summary.json` changes or is missing. The chapter 4 job uploads `results/ch4-kills/` as an artifact.
 
 ## Pinning
 
@@ -68,5 +100,6 @@ ufo's files are copied into `subject/` instead of fetched at run time. The run n
 - Stryker uses its default mutators and `perTest` coverage analysis. Mutation score = (killed + timeout) / (killed + timeout + survived + no coverage). Score of covered code leaves out no-coverage mutants.
 - 2 Stryker runs, 82.59% on both, with the same status for every mutant.
 - Vitest runs 489 tests. The report lists 487: Stryker keys tests by full name, and two pairs of ufo's tests share a name.
+- Chapter 4 uses the same tools on a GitHub-hosted runner (Linux x64, 2 CPUs), as recorded in `results/ch4-kills/env.json`. 2 Stryker runs, 88.72% on both, with the same status for every mutant.
 
 This is a proof of concept. It is not maintained as a library.
