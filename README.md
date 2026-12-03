@@ -76,6 +76,7 @@ Limits: same subject, mutators and commit as chapter 3. Each run takes the CI ru
 - The changed files score, 85.9%, is for `query.ts` only (78 mutants).
 - A cold PR run with no baseline cache takes the full-run time.
 - Per run and per mode: [`results/ch5-ci/summary.md`](results/ch5-ci/summary.md).
+- The gate failing at `break` 90, and log lines from a cold and a warm pull request run: [`results/ch5-ci/gate-and-pr-runs.md`](results/ch5-ci/gate-and-pr-runs.md).
 
 Three modes, all on ufo's own suite at `f06c800` with Stryker 10.1.1 ([`stryker.ch5.config.mjs`](stryker.ch5.config.mjs)):
 
@@ -126,7 +127,7 @@ npm test               # checks results/ against the numbers above
 - [`tests/ch4-kills.test.ts`](tests/ch4-kills.test.ts): checks the chapter 4 numbers, and recounts the statuses and the accepted list from `mutation.json`.
 - [`.github/workflows/measure.yml`](.github/workflows/measure.yml): checks `subject/` against ufo at the pinned commit, runs the measures and the tests, and fails if a committed `summary.json` changes or is missing. The chapter 4 job uploads `results/ch4-kills/` as an artifact.
 - [`stryker.ch5.config.mjs`](stryker.ch5.config.mjs), [`.github/workflows/mutation.yml`](.github/workflows/mutation.yml), [`.github/workflows/measure-ch5.yml`](.github/workflows/measure-ch5.yml), [`scripts/measure-ch5.mjs`](scripts/measure-ch5.mjs): chapter 5, described above. Without arguments the script reads the downloaded `results/ch5-ci/runs/<run>/` folders and writes `summary.json` and `summary.md`.
-- `results/ch5-ci/`: `runs/run-1` to `run-3` (the CI artifacts: `env.json`, and `run.json` plus `stryker.txt` per mode), `summary.json` and `summary.md`.
+- `results/ch5-ci/`: `runs/run-1` to `run-3` (the CI artifacts: `env.json`, and `run.json` plus `stryker.txt` per mode), `summary.json`, `summary.md`, and `gate-and-pr-runs.md`.
 - [`tests/ch5-ci.test.ts`](tests/ch5-ci.test.ts): checks the chapter 5 numbers in this README against `summary.json`, and recomputes `summary.json` from the `run.json` files.
 
 ## Pinning
