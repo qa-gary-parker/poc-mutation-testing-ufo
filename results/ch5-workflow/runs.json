@@ -1,0 +1,50 @@
+[
+  {
+    "name": "pr-cold",
+    "role": "first PR, no cache",
+    "conclusion": "success",
+    "createdAt": "2026-12-02T20:26:23Z",
+    "databaseId": 46963315731,
+    "event": "pull_request",
+    "headBranch": "feat/ch5-ci",
+    "headSha": "c7de701f2a646f0538e6ec9da8e8a7bd8477d27a",
+    "url": "https://github.com/qa-gary-parker/poc-mutation-testing-ufo/actions/runs/46963315731",
+    "workflowName": "Mutation"
+  },
+  {
+    "name": "timings",
+    "role": "Measure ch5, the 3 runs in results/ch5-ci",
+    "conclusion": "success",
+    "createdAt": "2026-12-02T20:34:16Z",
+    "databaseId": 46964790129,
+    "event": "workflow_dispatch",
+    "headBranch": "main",
+    "headSha": "eb2d02a283003a5c7144ee6135c27588550ee23e",
+    "url": "https://github.com/qa-gary-parker/poc-mutation-testing-ufo/actions/runs/46964790129",
+    "workflowName": "Measure ch5"
+  },
+  {
+    "name": "baseline",
+    "role": "full run on main, saves the baseline cache",
+    "conclusion": "success",
+    "createdAt": "2026-12-02T20:34:18Z",
+    "databaseId": 46964796850,
+    "event": "workflow_dispatch",
+    "headBranch": "main",
+    "headSha": "eb2d02a283003a5c7144ee6135c27588550ee23e",
+    "url": "https://github.com/qa-gary-parker/poc-mutation-testing-ufo/actions/runs/46964796850",
+    "workflowName": "Mutation"
+  },
+  {
+    "name": "pr-warm",
+    "role": "demo PR, restores that baseline",
+    "conclusion": "success",
+    "createdAt": "2026-12-02T20:50:51Z",
+    "databaseId": 46967851844,
+    "event": "pull_request",
+    "headBranch": "demo/ch5-incremental-pr",
+    "headSha": "552edd4f21b93cdc71591bba8f3062a2f8ceeeb5",
+    "url": "https://github.com/qa-gary-parker/poc-mutation-testing-ufo/actions/runs/46967851844",
+    "workflowName": "Mutation"
+  }
+]

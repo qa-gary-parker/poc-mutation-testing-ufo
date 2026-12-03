@@ -1,0 +1,1711 @@
+full	UNKNOWN STEP	﻿2026-12-02T20:34:23.6330515Z Current runner version: '2.338.2'
+full	UNKNOWN STEP	2026-12-02T20:34:23.6351892Z ##[group]Runner Image Provisioner
+full	UNKNOWN STEP	2026-12-02T20:34:23.6352739Z Hosted Compute Agent
+full	UNKNOWN STEP	2026-12-02T20:34:23.6353316Z Version: 20261111.635
+full	UNKNOWN STEP	2026-12-02T20:34:23.6353849Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+full	UNKNOWN STEP	2026-12-02T20:34:23.6354468Z Build Date: 2026-11-11T01:49:01Z
+full	UNKNOWN STEP	2026-12-02T20:34:23.6355074Z Worker ID: {b0ade6b6-9e0b-4977-b854-b3516c0bf211}
+full	UNKNOWN STEP	2026-12-02T20:34:23.6355654Z Region: westus3
+full	UNKNOWN STEP	2026-12-02T20:34:23.6356146Z Cloud: Azure
+full	UNKNOWN STEP	2026-12-02T20:34:23.6356597Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:23.6357783Z ##[group]Operating System
+full	UNKNOWN STEP	2026-12-02T20:34:23.6358337Z Ubuntu
+full	UNKNOWN STEP	2026-12-02T20:34:23.6358769Z 26.04.1
+full	UNKNOWN STEP	2026-12-02T20:34:23.6359226Z LTS
+full	UNKNOWN STEP	2026-12-02T20:34:23.6359657Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:23.6360143Z ##[group]Runner Image
+full	UNKNOWN STEP	2026-12-02T20:34:23.6360736Z Image: ubuntu-26.04
+full	UNKNOWN STEP	2026-12-02T20:34:23.6361207Z Version: 20261122.9.1
+full	UNKNOWN STEP	2026-12-02T20:34:23.6362275Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+full	UNKNOWN STEP	2026-12-02T20:34:23.6363714Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+full	UNKNOWN STEP	2026-12-02T20:34:23.6364575Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:23.6365552Z ##[group]GITHUB_TOKEN Permissions
+full	UNKNOWN STEP	2026-12-02T20:34:23.6367113Z Contents: read
+full	UNKNOWN STEP	2026-12-02T20:34:23.6367608Z Metadata: read
+full	UNKNOWN STEP	2026-12-02T20:34:23.6368209Z Packages: read
+full	UNKNOWN STEP	2026-12-02T20:34:23.6368679Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:23.6371034Z Secret source: Actions
+full	UNKNOWN STEP	2026-12-02T20:34:23.6371799Z Cache mode: write
+full	UNKNOWN STEP	2026-12-02T20:34:23.6372765Z Prepare workflow directory
+full	UNKNOWN STEP	2026-12-02T20:34:23.6632986Z Prepare all required actions
+full	UNKNOWN STEP	2026-12-02T20:34:23.6687748Z Getting action download info
+full	UNKNOWN STEP	2026-12-02T20:34:24.2496613Z Download action repository 'actions/checkout@v7' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+full	UNKNOWN STEP	2026-12-02T20:34:24.3471528Z Download action repository 'actions/setup-node@v7' (SHA:8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce)
+full	UNKNOWN STEP	2026-12-02T20:34:25.2629932Z Download action repository 'actions/cache@v6' (SHA:55cc8345863c7cc4c66a329aec7e433d2d1c52a9)
+full	UNKNOWN STEP	2026-12-02T20:34:25.3777041Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+full	UNKNOWN STEP	2026-12-02T20:34:25.6021889Z Complete job name: full
+full	UNKNOWN STEP	2026-12-02T20:34:25.6717791Z ##[group]Run actions/checkout@v7
+full	UNKNOWN STEP	2026-12-02T20:34:25.6718299Z with:
+full	UNKNOWN STEP	2026-12-02T20:34:25.6718592Z   repository: qa-gary-parker/poc-mutation-testing-ufo
+full	UNKNOWN STEP	2026-12-02T20:34:25.6720767Z   token: ***
+full	UNKNOWN STEP	2026-12-02T20:34:25.6721000Z   ssh-strict: true
+full	UNKNOWN STEP	2026-12-02T20:34:25.6721226Z   ssh-user: git
+full	UNKNOWN STEP	2026-12-02T20:34:25.6721478Z   persist-credentials: true
+full	UNKNOWN STEP	2026-12-02T20:34:25.6721730Z   clean: true
+full	UNKNOWN STEP	2026-12-02T20:34:25.6721971Z   sparse-checkout-cone-mode: true
+full	UNKNOWN STEP	2026-12-02T20:34:25.6722244Z   fetch-depth: 1
+full	UNKNOWN STEP	2026-12-02T20:34:25.6722634Z   fetch-tags: false
+full	UNKNOWN STEP	2026-12-02T20:34:25.6722874Z   show-progress: true
+full	UNKNOWN STEP	2026-12-02T20:34:25.6723109Z   lfs: false
+full	UNKNOWN STEP	2026-12-02T20:34:25.6723324Z   submodules: false
+full	UNKNOWN STEP	2026-12-02T20:34:25.6723554Z   set-safe-directory: true
+full	UNKNOWN STEP	2026-12-02T20:34:25.6723850Z   allow-unsafe-pr-checkout: false
+full	UNKNOWN STEP	2026-12-02T20:34:25.6724286Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:25.9171583Z Syncing repository: qa-gary-parker/poc-mutation-testing-ufo
+full	UNKNOWN STEP	2026-12-02T20:34:25.9173588Z ##[group]Getting Git version info
+full	UNKNOWN STEP	2026-12-02T20:34:25.9174219Z Working directory is '/home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo'
+full	UNKNOWN STEP	2026-12-02T20:34:25.9174937Z [command]/usr/bin/git version
+full	UNKNOWN STEP	2026-12-02T20:34:25.9175249Z git version 2.56.1
+full	UNKNOWN STEP	2026-12-02T20:34:25.9185910Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:25.9194292Z Temporarily overriding HOME='/home/runner/work/_temp/ecdb3f8e-5077-439a-9893-93da08ae39d3' before making global git config changes
+full	UNKNOWN STEP	2026-12-02T20:34:25.9195369Z Adding repository directory to the temporary git global config as a safe directory
+full	UNKNOWN STEP	2026-12-02T20:34:25.9198575Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo
+full	UNKNOWN STEP	2026-12-02T20:34:25.9253470Z Deleting the contents of '/home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo'
+full	UNKNOWN STEP	2026-12-02T20:34:25.9254981Z ##[group]Determining repository object format
+full	UNKNOWN STEP	2026-12-02T20:34:25.9255652Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:25.9256208Z ##[group]Initializing the repository
+full	UNKNOWN STEP	2026-12-02T20:34:25.9256862Z [command]/usr/bin/git init /home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo
+full	UNKNOWN STEP	2026-12-02T20:34:25.9324350Z hint: Using 'master' as the name for the initial branch. This default branch name
+full	UNKNOWN STEP	2026-12-02T20:34:25.9325166Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+full	UNKNOWN STEP	2026-12-02T20:34:25.9325892Z hint: to use in all of your new repositories, which will suppress this warning,
+full	UNKNOWN STEP	2026-12-02T20:34:25.9326262Z hint: call:
+full	UNKNOWN STEP	2026-12-02T20:34:25.9326465Z hint:
+full	UNKNOWN STEP	2026-12-02T20:34:25.9326766Z hint: 	git config --global init.defaultBranch <name>
+full	UNKNOWN STEP	2026-12-02T20:34:25.9327085Z hint:
+full	UNKNOWN STEP	2026-12-02T20:34:25.9327549Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+full	UNKNOWN STEP	2026-12-02T20:34:25.9328015Z hint: 'development'. The just-created branch can be renamed via this command:
+full	UNKNOWN STEP	2026-12-02T20:34:25.9328402Z hint:
+full	UNKNOWN STEP	2026-12-02T20:34:25.9328728Z hint: 	git branch -m <name>
+full	UNKNOWN STEP	2026-12-02T20:34:25.9328967Z hint:
+full	UNKNOWN STEP	2026-12-02T20:34:25.9329303Z hint: Disable this message with "git config set advice.defaultBranchName false"
+full	UNKNOWN STEP	2026-12-02T20:34:25.9331957Z Initialized empty Git repository in /home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo/.git/
+full	UNKNOWN STEP	2026-12-02T20:34:25.9341143Z [command]/usr/bin/git remote add origin https://github.com/qa-gary-parker/poc-mutation-testing-ufo
+full	UNKNOWN STEP	2026-12-02T20:34:25.9388678Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:25.9392332Z ##[group]Disabling automatic garbage collection
+full	UNKNOWN STEP	2026-12-02T20:34:25.9393036Z [command]/usr/bin/git config --local gc.auto 0
+full	UNKNOWN STEP	2026-12-02T20:34:25.9421807Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:25.9422948Z ##[group]Setting up auth
+full	UNKNOWN STEP	2026-12-02T20:34:25.9423408Z Removing SSH command configuration
+full	UNKNOWN STEP	2026-12-02T20:34:25.9427855Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+full	UNKNOWN STEP	2026-12-02T20:34:25.9456883Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+full	UNKNOWN STEP	2026-12-02T20:34:25.9828718Z Removing HTTP extra header
+full	UNKNOWN STEP	2026-12-02T20:34:25.9833435Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+full	UNKNOWN STEP	2026-12-02T20:34:25.9866923Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+full	UNKNOWN STEP	2026-12-02T20:34:26.0103805Z Removing includeIf entries pointing to credentials config files
+full	UNKNOWN STEP	2026-12-02T20:34:26.0108178Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+full	UNKNOWN STEP	2026-12-02T20:34:26.0136393Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+full	UNKNOWN STEP	2026-12-02T20:34:26.0368595Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-2a89640d-05d2-4472-82b0-17ead43c0b94.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+full	UNKNOWN STEP	2026-12-02T20:34:26.0401365Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo/.git.path /home/runner/work/_temp/git-credentials-2a89640d-05d2-4472-82b0-17ead43c0b94.config
+full	UNKNOWN STEP	2026-12-02T20:34:26.0430150Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-2a89640d-05d2-4472-82b0-17ead43c0b94.config
+full	UNKNOWN STEP	2026-12-02T20:34:26.0458978Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-2a89640d-05d2-4472-82b0-17ead43c0b94.config
+full	UNKNOWN STEP	2026-12-02T20:34:26.0486962Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-2a89640d-05d2-4472-82b0-17ead43c0b94.config
+full	UNKNOWN STEP	2026-12-02T20:34:26.0512799Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:26.0513238Z ##[group]Fetching the repository
+full	UNKNOWN STEP	2026-12-02T20:34:26.0517779Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +eb2d02a283003a5c7144ee6135c27588550ee23e:refs/remotes/origin/main
+full	UNKNOWN STEP	2026-12-02T20:34:27.0679862Z From https://github.com/qa-gary-parker/poc-mutation-testing-ufo
+full	UNKNOWN STEP	2026-12-02T20:34:27.0680403Z  * [new ref]         eb2d02a283003a5c7144ee6135c27588550ee23e -> origin/main
+full	UNKNOWN STEP	2026-12-02T20:34:27.0688600Z [command]/usr/bin/git branch --list --remote origin/main
+full	UNKNOWN STEP	2026-12-02T20:34:27.0713938Z   origin/main
+full	UNKNOWN STEP	2026-12-02T20:34:27.0719641Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+full	UNKNOWN STEP	2026-12-02T20:34:27.0741361Z eb2d02a283003a5c7144ee6135c27588550ee23e
+full	UNKNOWN STEP	2026-12-02T20:34:27.0744801Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:27.0745242Z ##[group]Determining the checkout info
+full	UNKNOWN STEP	2026-12-02T20:34:27.0745848Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:27.0748863Z [command]/usr/bin/git sparse-checkout disable
+full	UNKNOWN STEP	2026-12-02T20:34:27.0797692Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+full	UNKNOWN STEP	2026-12-02T20:34:27.0825654Z ##[group]Checking out the ref
+full	UNKNOWN STEP	2026-12-02T20:34:27.0829274Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+full	UNKNOWN STEP	2026-12-02T20:34:27.1039355Z Switched to a new branch 'main'
+full	UNKNOWN STEP	2026-12-02T20:34:27.1043890Z branch 'main' set up to track 'origin/main'.
+full	UNKNOWN STEP	2026-12-02T20:34:27.1048695Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:27.1087703Z [command]/usr/bin/git log -1 --format=%H
+full	UNKNOWN STEP	2026-12-02T20:34:27.1111373Z eb2d02a283003a5c7144ee6135c27588550ee23e
+full	UNKNOWN STEP	2026-12-02T20:34:27.1415037Z ##[group]Run actions/setup-node@v7
+full	UNKNOWN STEP	2026-12-02T20:34:27.1415323Z with:
+full	UNKNOWN STEP	2026-12-02T20:34:27.1415539Z   node-version: 24.14.1
+full	UNKNOWN STEP	2026-12-02T20:34:27.1415772Z   check-latest: false
+full	UNKNOWN STEP	2026-12-02T20:34:27.1415995Z   allow-alpha: false
+full	UNKNOWN STEP	2026-12-02T20:34:27.1417997Z   token: ***
+full	UNKNOWN STEP	2026-12-02T20:34:27.1418239Z   package-manager-cache: true
+full	UNKNOWN STEP	2026-12-02T20:34:27.1418507Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:27.2429764Z Attempting to download 24.14.1...
+full	UNKNOWN STEP	2026-12-02T20:34:29.1000557Z Acquiring 24.14.1 - x64 from https://github.com/actions/node-versions/releases/download/24.14.1-23521883727/node-24.14.1-linux-x64.tar.gz
+full	UNKNOWN STEP	2026-12-02T20:34:29.7680851Z Extracting ...
+full	UNKNOWN STEP	2026-12-02T20:34:29.7787263Z [command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/f59312c3-8ffc-454f-a2cc-97be4426b0e1 -f /home/runner/work/_temp/88081809-96af-4b5e-9505-b6b754fe44f9
+full	UNKNOWN STEP	2026-12-02T20:34:30.4140721Z Adding to the cache ...
+full	UNKNOWN STEP	2026-12-02T20:34:32.3308833Z ##[group]Environment details
+full	UNKNOWN STEP	2026-12-02T20:34:32.5157413Z node: v24.14.1
+full	UNKNOWN STEP	2026-12-02T20:34:32.5157752Z npm: 11.11.0
+full	UNKNOWN STEP	2026-12-02T20:34:32.5157932Z yarn: 1.22.22
+full	UNKNOWN STEP	2026-12-02T20:34:32.5158376Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:32.5321404Z ##[group]Run npm ci
+full	UNKNOWN STEP	2026-12-02T20:34:32.5321656Z npm ci
+full	UNKNOWN STEP	2026-12-02T20:34:32.5356220Z shell: /usr/bin/bash -e {0}
+full	UNKNOWN STEP	2026-12-02T20:34:32.5356463Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:35.5786705Z 
+full	UNKNOWN STEP	2026-12-02T20:34:35.5793628Z added 227 packages, and audited 228 packages in 3s
+full	UNKNOWN STEP	2026-12-02T20:34:35.5793964Z 
+full	UNKNOWN STEP	2026-12-02T20:34:35.5794159Z 56 packages are looking for funding
+full	UNKNOWN STEP	2026-12-02T20:34:35.5794442Z   run `npm fund` for details
+full	UNKNOWN STEP	2026-12-02T20:34:35.5903685Z 
+full	UNKNOWN STEP	2026-12-02T20:34:35.5904531Z 7 moderate severity vulnerabilities
+full	UNKNOWN STEP	2026-12-02T20:34:35.5905104Z 
+full	UNKNOWN STEP	2026-12-02T20:34:35.5905549Z To address issues that do not require attention, run:
+full	UNKNOWN STEP	2026-12-02T20:34:35.5906203Z   npm audit fix
+full	UNKNOWN STEP	2026-12-02T20:34:35.5906591Z 
+full	UNKNOWN STEP	2026-12-02T20:34:35.5906952Z To address all issues possible, run:
+full	UNKNOWN STEP	2026-12-02T20:34:35.5907489Z   npm audit fix --force
+full	UNKNOWN STEP	2026-12-02T20:34:35.5907855Z 
+full	UNKNOWN STEP	2026-12-02T20:34:35.5908255Z Some issues need review, and may require choosing
+full	UNKNOWN STEP	2026-12-02T20:34:35.5908855Z a different dependency.
+full	UNKNOWN STEP	2026-12-02T20:34:35.5909352Z 
+full	UNKNOWN STEP	2026-12-02T20:34:35.5909703Z Run `npm audit` for details.
+full	UNKNOWN STEP	2026-12-02T20:34:35.6365604Z ##[group]Run npx stryker run stryker.ch5.config.mjs --incremental --force
+full	UNKNOWN STEP	2026-12-02T20:34:35.6366523Z npx stryker run stryker.ch5.config.mjs --incremental --force
+full	UNKNOWN STEP	2026-12-02T20:34:35.6404601Z shell: /usr/bin/bash -e {0}
+full	UNKNOWN STEP	2026-12-02T20:34:35.6404929Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:34:36.6037528Z 20:34:36 (2275) INFO ProjectReader No incremental result file found at reports/ch5/stryker-incremental.json, a full mutation testing run will be performed.
+full	UNKNOWN STEP	2026-12-02T20:34:36.6049595Z 20:34:36 (2275) INFO ProjectReader Found 6 of 52 file(s) to be mutated.
+full	UNKNOWN STEP	2026-12-02T20:34:37.0239803Z 20:34:37 (2275) INFO Instrumenter Instrumented 6 source file(s) with 1011 mutant(s)
+full	UNKNOWN STEP	2026-12-02T20:34:37.1164294Z 20:34:37 (2275) INFO ConcurrencyTokenProvider Creating 4 test runner process(es).
+full	UNKNOWN STEP	2026-12-02T20:34:37.8835466Z 20:34:37 (2275) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+full	UNKNOWN STEP	2026-12-02T20:34:40.0262029Z 20:34:40 (2275) INFO DryRunExecutor Initial test run succeeded. Ran 489 tests in 2 seconds (net 114.64438699999948 ms, overhead 1999.3556130000006 ms).
+full	UNKNOWN STEP	2026-12-02T20:35:55.5354887Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5355175Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5356752Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5359940Z subject/src/encoding.ts:174:35
+full	UNKNOWN STEP	2026-12-02T20:35:55.5366242Z -   export function encodeHost(name = "") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5367168Z +   export function encodeHost(name = "Stryker was here!") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5368443Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5370945Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5371332Z subject/src/encoding.ts:67:33
+full	UNKNOWN STEP	2026-12-02T20:35:55.5371930Z -         .replace(ENC_BACKTICK_RE, "`")
+full	UNKNOWN STEP	2026-12-02T20:35:55.5372608Z +         .replace(ENC_BACKTICK_RE, "")
+full	UNKNOWN STEP	2026-12-02T20:35:55.5373022Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5373369Z     encodeQueryValue hello world
+full	UNKNOWN STEP	2026-12-02T20:35:55.5373823Z     encodeQueryValue hello+world
+full	UNKNOWN STEP	2026-12-02T20:35:55.5374292Z     encodeQueryValue key=value
+full	UNKNOWN STEP	2026-12-02T20:35:55.5374696Z   and 48 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5374940Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5378144Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5378509Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5378912Z subject/src/parse.ts:51:34
+full	UNKNOWN STEP	2026-12-02T20:35:55.5379555Z -   export function parseURL(input = "", defaultProto?: string): ParsedURL {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5380401Z +   export function parseURL(input = "Stryker was here!", defaultProto?: string): ParsedURL {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5380854Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5381004Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5381349Z subject/src/parse.ts:56:34
+full	UNKNOWN STEP	2026-12-02T20:35:55.5381796Z -       const [, _proto, _pathname = ""] = _specialProtoMatch;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5382639Z +       const [, _proto, _pathname = "Stryker was here!"] = _specialProtoMatch;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5383022Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5383211Z [NoCoverage] ArithmeticOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5383578Z subject/src/parse.ts:69:36
+full	UNKNOWN STEP	2026-12-02T20:35:55.5384253Z -       return defaultProto ? parseURL(defaultProto + input) : parsePath(input);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5385024Z +       return defaultProto ? parseURL(defaultProto - input) : parsePath(input);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5385420Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5385579Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5385921Z subject/src/parse.ts:72:47
+full	UNKNOWN STEP	2026-12-02T20:35:55.5386362Z -     const [, protocol = "", auth, hostAndPath = ""] =
+full	UNKNOWN STEP	2026-12-02T20:35:55.5386956Z +     const [, protocol = "", auth, hostAndPath = "Stryker was here!"] =
+full	UNKNOWN STEP	2026-12-02T20:35:55.5387314Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5387480Z [NoCoverage] ArrayDeclaration
+full	UNKNOWN STEP	2026-12-02T20:35:55.5387832Z subject/src/parse.ts:75:62
+full	UNKNOWN STEP	2026-12-02T20:35:55.5388307Z -         .match(/^[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5388943Z +         .match(/^[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || ["Stryker was here"];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5389290Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5389438Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5389786Z subject/src/parse.ts:78:17
+full	UNKNOWN STEP	2026-12-02T20:35:55.5391055Z -     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5391915Z +     let [, host = "Stryker was here!", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5392729Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5392892Z [NoCoverage] ArrayDeclaration
+full	UNKNOWN STEP	2026-12-02T20:35:55.5393268Z subject/src/parse.ts:78:73
+full	UNKNOWN STEP	2026-12-02T20:35:55.5393825Z -     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5394607Z +     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || ["Stryker was here"];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5395019Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5395173Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5395521Z subject/src/parse.ts:112:35
+full	UNKNOWN STEP	2026-12-02T20:35:55.5395980Z -   export function parsePath(input = ""): ParsedPath {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5396694Z +   export function parsePath(input = "Stryker was here!"): ParsedPath {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5397083Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5397235Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5397607Z subject/src/parse.ts:113:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5398071Z -     const [pathname = "", search = "", hash = ""] = (
+full	UNKNOWN STEP	2026-12-02T20:35:55.5398685Z +     const [pathname = "Stryker was here!", search = "", hash = ""] = (
+full	UNKNOWN STEP	2026-12-02T20:35:55.5399044Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5399199Z [NoCoverage] ArrayDeclaration
+full	UNKNOWN STEP	2026-12-02T20:35:55.5404710Z subject/src/parse.ts:114:48
+full	UNKNOWN STEP	2026-12-02T20:35:55.5405339Z -       input.match(/([^#?]*)(\?[^#]*)?(#.*)?/) || []
+full	UNKNOWN STEP	2026-12-02T20:35:55.5413401Z +       input.match(/([^#?]*)(\?[^#]*)?(#.*)?/) || ["Stryker was here"]
+full	UNKNOWN STEP	2026-12-02T20:35:55.5413734Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5413896Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5414241Z subject/src/parse.ts:133:35
+full	UNKNOWN STEP	2026-12-02T20:35:55.5414702Z -   export function parseAuth(input = ""): ParsedAuth {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5415355Z +   export function parseAuth(input = "Stryker was here!"): ParsedAuth {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5415717Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5415868Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5416234Z subject/src/parse.ts:157:35
+full	UNKNOWN STEP	2026-12-02T20:35:55.5416684Z -   export function parseHost(input = ""): ParsedHost {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5417336Z +   export function parseHost(input = "Stryker was here!"): ParsedHost {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5417719Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5417877Z [NoCoverage] ArrayDeclaration
+full	UNKNOWN STEP	2026-12-02T20:35:55.5418318Z subject/src/parse.ts:158:64
+full	UNKNOWN STEP	2026-12-02T20:35:55.5418917Z -     const [hostname, port] = (input.match(/([^/:]*):?(\d+)?/) || []).splice(1);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5419777Z +     const [hostname, port] = (input.match(/([^/:]*):?(\d+)?/) || ["Stryker was here"]).splice(1);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5420300Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5420444Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5420829Z subject/src/parse.ts:192:29
+full	UNKNOWN STEP	2026-12-02T20:35:55.5421230Z -         ? (parsed.protocol || "") + "//"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5421736Z +         ? (parsed.protocol || "Stryker was here!") + "//"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5422034Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5422190Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5424212Z subject/src/parse.ts:221:11
+full	UNKNOWN STEP	2026-12-02T20:35:55.5424632Z -     input = "",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5424993Z +     input = "Stryker was here!",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5425241Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5425364Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5425681Z subject/src/parse.ts:53:5
+full	UNKNOWN STEP	2026-12-02T20:35:55.5426162Z -       /^[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
+full	UNKNOWN STEP	2026-12-02T20:35:55.5426718Z +       /[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
+full	UNKNOWN STEP	2026-12-02T20:35:55.5427094Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5427453Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5427944Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5434870Z     withFragment "https://example.com#bar" + "0"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5435310Z   and 173 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5435499Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5435506Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5435626Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5435948Z subject/src/parse.ts:53:5
+full	UNKNOWN STEP	2026-12-02T20:35:55.5436427Z -       /^[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
+full	UNKNOWN STEP	2026-12-02T20:35:55.5439426Z +       /^[\S\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
+full	UNKNOWN STEP	2026-12-02T20:35:55.5439945Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5440310Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5440990Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5441494Z     withFragment "https://example.com#bar" + "0"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5441902Z   and 173 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5442077Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5442084Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5442206Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5442694Z subject/src/parse.ts:75:14
+full	UNKNOWN STEP	2026-12-02T20:35:55.5443195Z -         .match(/^[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5443775Z +         .match(/[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5444193Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5444525Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5445004Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5445491Z     withFragment "https://example.com#bar" + "0"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5445893Z   and 101 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5446076Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5446082Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5446207Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5446516Z subject/src/parse.ts:78:52
+full	UNKNOWN STEP	2026-12-02T20:35:55.5447046Z -     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5447725Z +     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)/) || [];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5448169Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5448509Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5448972Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5449439Z     withFragment "https://example.com#bar" + "0"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5449840Z   and 101 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5450009Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5450016Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5452897Z [Survived] BooleanLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5453308Z subject/src/parse.ts:93:25
+full	UNKNOWN STEP	2026-12-02T20:35:55.5453721Z -       [protocolRelative]: !protocol,
+full	UNKNOWN STEP	2026-12-02T20:35:55.5454163Z +       [protocolRelative]: protocol,
+full	UNKNOWN STEP	2026-12-02T20:35:55.5454508Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5454853Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5455349Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5455862Z     withFragment "https://example.com#bar" + "0"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5456270Z   and 101 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5456445Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5456463Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5456612Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5456955Z subject/src/parse.ts:4:37
+full	UNKNOWN STEP	2026-12-02T20:35:55.5457481Z -   const protocolRelative = Symbol.for("ufo:protocolRelative");
+full	UNKNOWN STEP	2026-12-02T20:35:55.5458070Z +   const protocolRelative = Symbol.for("");
+full	UNKNOWN STEP	2026-12-02T20:35:55.5458515Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5458723Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5458878Z [NoCoverage] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5459230Z subject/src/punycode.ts:13:15
+full	UNKNOWN STEP	2026-12-02T20:35:55.5459571Z -   function s(n) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5459911Z -     throw new RangeError(o[n]);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5460253Z -   }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5460515Z +   function s(n) {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5460687Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5460845Z [NoCoverage] CallExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5461208Z subject/src/punycode.ts:14:3
+full	UNKNOWN STEP	2026-12-02T20:35:55.5461599Z -     throw new RangeError(o[n]);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5461928Z +     ;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5462069Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5462222Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5462760Z subject/src/punycode.ts:30:34
+full	UNKNOWN STEP	2026-12-02T20:35:55.5463211Z -       e.length > 1 && ((r = e[0] + "@"), (n = e[1]));
+full	UNKNOWN STEP	2026-12-02T20:35:55.5463732Z +       e.length > 1 && ((r = e[0] + ""), (n = e[1]));
+full	UNKNOWN STEP	2026-12-02T20:35:55.5464011Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5464199Z [NoCoverage] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5464590Z subject/src/punycode.ts:51:35
+full	UNKNOWN STEP	2026-12-02T20:35:55.5465054Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5465532Z +                   if (r >= 55296 && true && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5465775Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5466190Z [NoCoverage] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5466556Z subject/src/punycode.ts:51:35
+full	UNKNOWN STEP	2026-12-02T20:35:55.5466978Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5467707Z +                   if (r >= 55296 && r < 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5467985Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5468145Z [NoCoverage] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5468491Z subject/src/punycode.ts:51:35
+full	UNKNOWN STEP	2026-12-02T20:35:55.5468900Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5469369Z +                   if (r >= 55296 && r > 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5469617Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5469812Z [NoCoverage] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5470176Z subject/src/punycode.ts:51:49
+full	UNKNOWN STEP	2026-12-02T20:35:55.5470581Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5471036Z +                   if (r >= 55296 && r <= 56319 && true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5471285Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5471419Z [NoCoverage] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5471768Z subject/src/punycode.ts:51:49
+full	UNKNOWN STEP	2026-12-02T20:35:55.5472174Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5493298Z +                   if (r >= 55296 && r <= 56319 && o <= e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5493590Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5493758Z [NoCoverage] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5494125Z subject/src/punycode.ts:51:49
+full	UNKNOWN STEP	2026-12-02T20:35:55.5494550Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5495034Z +                   if (r >= 55296 && r <= 56319 && o >= e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5495296Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5495446Z [NoCoverage] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5495783Z subject/src/punycode.ts:51:56
+full	UNKNOWN STEP	2026-12-02T20:35:55.5496250Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5496701Z -                     const e = n.charCodeAt(o++);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5497116Z -                     (64512 & e) == 56320
+full	UNKNOWN STEP	2026-12-02T20:35:55.5497615Z -                       ? t.push(((1023 & r) << 10) + (1023 & e) + 65536)
+full	UNKNOWN STEP	2026-12-02T20:35:55.5498049Z -                       : (t.push(r), o--);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5498295Z -                   } else {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5498583Z +                   if (r >= 55296 && r <= 56319 && o < e) {} else {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5498845Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5498993Z [NoCoverage] UpdateOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5499340Z subject/src/punycode.ts:52:42
+full	UNKNOWN STEP	2026-12-02T20:35:55.5499755Z -                     const e = n.charCodeAt(o++);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5500200Z +                     const e = n.charCodeAt(o--);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5500433Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5500618Z [NoCoverage] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5500981Z subject/src/punycode.ts:53:19
+full	UNKNOWN STEP	2026-12-02T20:35:55.5501353Z -                     (64512 & e) == 56320
+full	UNKNOWN STEP	2026-12-02T20:35:55.5501692Z +                     true
+full	UNKNOWN STEP	2026-12-02T20:35:55.5501861Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5502040Z [NoCoverage] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5502391Z subject/src/punycode.ts:53:19
+full	UNKNOWN STEP	2026-12-02T20:35:55.5502901Z -                     (64512 & e) == 56320
+full	UNKNOWN STEP	2026-12-02T20:35:55.5503230Z +                     false
+full	UNKNOWN STEP	2026-12-02T20:35:55.5503408Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5503550Z [NoCoverage] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5503891Z subject/src/punycode.ts:53:19
+full	UNKNOWN STEP	2026-12-02T20:35:55.5504239Z -                     (64512 & e) == 56320
+full	UNKNOWN STEP	2026-12-02T20:35:55.5504608Z +                     (64512 & e) != 56320
+full	UNKNOWN STEP	2026-12-02T20:35:55.5504824Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5504985Z [NoCoverage] ArithmeticOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5505317Z subject/src/punycode.ts:54:30
+full	UNKNOWN STEP	2026-12-02T20:35:55.5505771Z -                       ? t.push(((1023 & r) << 10) + (1023 & e) + 65536)
+full	UNKNOWN STEP	2026-12-02T20:35:55.5506313Z +                       ? t.push(((1023 & r) << 10) + (1023 & e) - 65536)
+full	UNKNOWN STEP	2026-12-02T20:35:55.5506591Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5506764Z [NoCoverage] ArithmeticOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5507100Z subject/src/punycode.ts:54:30
+full	UNKNOWN STEP	2026-12-02T20:35:55.5507537Z -                       ? t.push(((1023 & r) << 10) + (1023 & e) + 65536)
+full	UNKNOWN STEP	2026-12-02T20:35:55.5508271Z +                       ? t.push(((1023 & r) << 10) - (1023 & e) + 65536)
+full	UNKNOWN STEP	2026-12-02T20:35:55.5508555Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5508690Z [NoCoverage] UpdateOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5509139Z subject/src/punycode.ts:55:35
+full	UNKNOWN STEP	2026-12-02T20:35:55.5509506Z -                       : (t.push(r), o--);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5509908Z +                       : (t.push(r), o++);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5510121Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5510257Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5510577Z subject/src/punycode.ts:76:53
+full	UNKNOWN STEP	2026-12-02T20:35:55.5511012Z -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5511499Z +                 (o - f > e((2147483647 - i) / a) && s(""),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5511767Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5511907Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5512228Z subject/src/punycode.ts:80:53
+full	UNKNOWN STEP	2026-12-02T20:35:55.5512857Z -                   if ((o < f && ++i > 2147483647 && s("overflow"), o == f)) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5513427Z +                   if ((o < f && ++i > 2147483647 && s(""), o == f)) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5513674Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5513771Z [Survived] ArithmeticOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5514009Z subject/src/punycode.ts:17:10
+full	UNKNOWN STEP	2026-12-02T20:35:55.5514283Z -     return n + 22 + 75 * (n < 26) - ((t != 0) << 5);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5514592Z +     return n + 22 + 75 * (n < 26) + ((t != 0) << 5);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5514816Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5515585Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5516028Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5516415Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5516662Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5516771Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5516775Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5516901Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5517136Z subject/src/punycode.ts:17:37
+full	UNKNOWN STEP	2026-12-02T20:35:55.5517402Z -     return n + 22 + 75 * (n < 26) - ((t != 0) << 5);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5517708Z +     return n + 22 + 75 * (n < 26) - ((false) << 5);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5517952Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5518192Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5518458Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5518701Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5518916Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5519026Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5519030Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5519129Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5519351Z subject/src/punycode.ts:21:52
+full	UNKNOWN STEP	2026-12-02T20:35:55.5519658Z -     for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n > 455; r += 36) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5520037Z +     for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n >= 455; r += 36) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5520289Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5520511Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5520776Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5521003Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5521197Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5521302Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5521313Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5521424Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5521660Z subject/src/punycode.ts:30:5
+full	UNKNOWN STEP	2026-12-02T20:35:55.5521939Z -       e.length > 1 && ((r = e[0] + "@"), (n = e[1]));
+full	UNKNOWN STEP	2026-12-02T20:35:55.5522303Z +       true;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5522686Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5522977Z     normalizeURL http://foo.com
+full	UNKNOWN STEP	2026-12-02T20:35:55.5523224Z     normalizeURL http://foo.com/bar
+full	UNKNOWN STEP	2026-12-02T20:35:55.5523466Z     normalizeURL proto://path/to
+full	UNKNOWN STEP	2026-12-02T20:35:55.5523671Z   and 88 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5523783Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5523788Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5523907Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5524139Z subject/src/punycode.ts:30:5
+full	UNKNOWN STEP	2026-12-02T20:35:55.5524407Z -       e.length > 1 && ((r = e[0] + "@"), (n = e[1]));
+full	UNKNOWN STEP	2026-12-02T20:35:55.5524638Z +       false;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5524804Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5524993Z     normalizeURL http://foo.com
+full	UNKNOWN STEP	2026-12-02T20:35:55.5525225Z     normalizeURL http://foo.com/bar
+full	UNKNOWN STEP	2026-12-02T20:35:55.5525458Z     normalizeURL proto://path/to
+full	UNKNOWN STEP	2026-12-02T20:35:55.5525658Z   and 88 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5525975Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5525981Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5526073Z [Survived] ArrayDeclaration
+full	UNKNOWN STEP	2026-12-02T20:35:55.5526391Z subject/src/punycode.ts:32:17
+full	UNKNOWN STEP	2026-12-02T20:35:55.5526608Z -         const o = [];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5526838Z +         const o = ["Stryker was here"];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5527052Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5527240Z     normalizeURL http://foo.com
+full	UNKNOWN STEP	2026-12-02T20:35:55.5527456Z     normalizeURL http://foo.com/bar
+full	UNKNOWN STEP	2026-12-02T20:35:55.5527701Z     normalizeURL proto://path/to
+full	UNKNOWN STEP	2026-12-02T20:35:55.5527920Z   and 88 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5528026Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5528031Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5528147Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5528379Z subject/src/punycode.ts:51:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5528652Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5548952Z +                   if (true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5549277Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5549724Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5550100Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5550361Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5550568Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5550698Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5550702Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5550819Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5551059Z subject/src/punycode.ts:51:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5551357Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5551648Z +                   if (false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5551846Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5552081Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5552351Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5553804Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5554035Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5554149Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5554154Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5554260Z [Survived] LogicalOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5554494Z subject/src/punycode.ts:51:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5554787Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5555113Z +                   if (r >= 55296 && r <= 56319 || o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5555351Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5555594Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5555867Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5556106Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5556309Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5556418Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5556423Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5556539Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5556789Z subject/src/punycode.ts:51:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5557056Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5557330Z +                   if (true && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5557540Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5557763Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5558032Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5558274Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5558465Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5558565Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5558569Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5558675Z [Survived] LogicalOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5558892Z subject/src/punycode.ts:51:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5559162Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5559458Z +                   if (r >= 55296 || r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5559683Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5559901Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5560170Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5560409Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5560616Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5560737Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5560742Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5560866Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5561110Z subject/src/punycode.ts:51:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5561383Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5561683Z +                   if (true && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5561911Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5562312Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5562718Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5562949Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5563257Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5563369Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5563373Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5563468Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5563689Z subject/src/punycode.ts:51:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5563957Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5564260Z +                   if (r > 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5564495Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5564725Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5564987Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5565226Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5565437Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5565542Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5565547Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5565646Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5565871Z subject/src/punycode.ts:51:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5566144Z -                   if (r >= 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5566440Z +                   if (r < 55296 && r <= 56319 && o < e) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5566669Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5566894Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5567147Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5567377Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5567569Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5567679Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5567683Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5567771Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5567985Z subject/src/punycode.ts:66:15
+full	UNKNOWN STEP	2026-12-02T20:35:55.5568219Z -                 o < 128 && t.push(r(o));
+full	UNKNOWN STEP	2026-12-02T20:35:55.5568480Z +                 o <= 128 && t.push(r(o));
+full	UNKNOWN STEP	2026-12-02T20:35:55.5568692Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5568904Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5569157Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5569394Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5569592Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5569689Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5569702Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5569935Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5570145Z subject/src/punycode.ts:73:27
+full	UNKNOWN STEP	2026-12-02T20:35:55.5570394Z -                   t >= f && t < o && (o = t);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5570663Z +                   t >= f && t <= o && (o = t);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5570882Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5571097Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5571346Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5571575Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5571765Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5571872Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5571876Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5571994Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5572223Z subject/src/punycode.ts:76:16
+full	UNKNOWN STEP	2026-12-02T20:35:55.5572648Z -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5572915Z +                 (false,
+full	UNKNOWN STEP	2026-12-02T20:35:55.5573095Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5573315Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5573581Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5573810Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5574010Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5574111Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5574123Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5574235Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5574456Z subject/src/punycode.ts:76:16
+full	UNKNOWN STEP	2026-12-02T20:35:55.5574732Z -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5574989Z +                 (true,
+full	UNKNOWN STEP	2026-12-02T20:35:55.5575167Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5575380Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5575630Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5575854Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5576049Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5576158Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5576162Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5576259Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5576471Z subject/src/punycode.ts:76:16
+full	UNKNOWN STEP	2026-12-02T20:35:55.5576863Z -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5577190Z +                 (o - f >= e((2147483647 - i) / a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5577550Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5577769Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5578023Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5578248Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5578446Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5578554Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5578558Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5578649Z [Survived] ArithmeticOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5578863Z subject/src/punycode.ts:76:16
+full	UNKNOWN STEP	2026-12-02T20:35:55.5579146Z -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5579462Z +                 (o + f > e((2147483647 - i) / a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5579693Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5579938Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5580199Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5580428Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5580637Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5580737Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5580741Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5580842Z [Survived] ArithmeticOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5581064Z subject/src/punycode.ts:76:26
+full	UNKNOWN STEP	2026-12-02T20:35:55.5581337Z -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5581648Z +                 (o - f > e((2147483647 - i) * a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5581888Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5582105Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5582357Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5582672Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5582864Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5582974Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5582978Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5583079Z [Survived] ArithmeticOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5583292Z subject/src/punycode.ts:76:27
+full	UNKNOWN STEP	2026-12-02T20:35:55.5583563Z -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5583874Z +                 (o - f > e((2147483647 + i) / a) && s("overflow"),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5584112Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5584319Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5584581Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5584806Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5584998Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5585097Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5585109Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5585197Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5585401Z subject/src/punycode.ts:80:31
+full	UNKNOWN STEP	2026-12-02T20:35:55.5585701Z -                   if ((o < f && ++i > 2147483647 && s("overflow"), o == f)) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5586077Z +                   if ((o < f && ++i >= 2147483647 && s("overflow"), o == f)) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5586330Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5586541Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5586810Z     normalizeURL http://مثال.إختبار
+full	UNKNOWN STEP	2026-12-02T20:35:55.5587072Z     normalizeURL http://例子.测试
+full	UNKNOWN STEP	2026-12-02T20:35:55.5587277Z   and 6 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5587386Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5587391Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5587494Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5587711Z subject/src/punycode.ts:83:44
+full	UNKNOWN STEP	2026-12-02T20:35:55.5588002Z -                       const s = o <= l ? 1 : o >= l + 26 ? 26 : o - l;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5588348Z +                       const s = o <= l ? 1 : o > l + 26 ? 26 : o - l;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5588589Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5588809Z     normalizeURL http://✪df.ws/123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5589061Z     normalizeURL http://➡.ws/䨹
+full	UNKNOWN STEP	2026-12-02T20:35:55.5589297Z     normalizeURL http://⌘.ws
+full	UNKNOWN STEP	2026-12-02T20:35:55.5589490Z   and 17 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5589591Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5589595Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5589685Z [Survived] ObjectLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5589896Z subject/src/punycode.ts:6:11
+full	UNKNOWN STEP	2026-12-02T20:35:55.5590087Z -   const o = {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5590306Z -     overflow: "Overflow Error",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5590552Z -     "not-basic": "Illegal Input",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5590805Z -     "invalid-input": "Invalid Input",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5591017Z -   };
+full	UNKNOWN STEP	2026-12-02T20:35:55.5591302Z +   const o = {};
+full	UNKNOWN STEP	2026-12-02T20:35:55.5591509Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5591732Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5591826Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5592038Z subject/src/punycode.ts:7:13
+full	UNKNOWN STEP	2026-12-02T20:35:55.5592268Z -     overflow: "Overflow Error",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5592562Z +     overflow: "",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5592765Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5592887Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5592973Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5593180Z subject/src/punycode.ts:8:16
+full	UNKNOWN STEP	2026-12-02T20:35:55.5593408Z -     "not-basic": "Illegal Input",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5593619Z +     "not-basic": "",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5593829Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5593954Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5594038Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5594240Z subject/src/punycode.ts:9:20
+full	UNKNOWN STEP	2026-12-02T20:35:55.5594485Z -     "invalid-input": "Invalid Input",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5594714Z +     "invalid-input": "",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5594937Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5595055Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5595163Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5595367Z subject/src/query.ts:48:22
+full	UNKNOWN STEP	2026-12-02T20:35:55.5595571Z -     parametersString = "",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5595862Z +     parametersString = "Stryker was here!",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5596018Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5596151Z [NoCoverage] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5596360Z subject/src/query.ts:62:55
+full	UNKNOWN STEP	2026-12-02T20:35:55.5596629Z -       if (key === "__proto__" || key === "constructor") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5596907Z -         continue;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5597078Z -       }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5597321Z +       if (key === "__proto__" || key === "constructor") {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5597490Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5597606Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5597832Z subject/src/query.ts:53:7
+full	UNKNOWN STEP	2026-12-02T20:35:55.5598066Z -     if (parametersString[0] === "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5598286Z +     if (true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5598460Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5598658Z     normalizeURL http://foo.com
+full	UNKNOWN STEP	2026-12-02T20:35:55.5598889Z     normalizeURL http://foo.com/bar
+full	UNKNOWN STEP	2026-12-02T20:35:55.5599130Z     normalizeURL proto://path/to
+full	UNKNOWN STEP	2026-12-02T20:35:55.5599334Z   and 98 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5599443Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5599447Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5599535Z [Survived] ArrayDeclaration
+full	UNKNOWN STEP	2026-12-02T20:35:55.5599743Z subject/src/query.ts:57:51
+full	UNKNOWN STEP	2026-12-02T20:35:55.5600010Z -       const s = parameter.match(/([^=]+)=?(.*)/) || [];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5600379Z +       const s = parameter.match(/([^=]+)=?(.*)/) || ["Stryker was here"];
+full	UNKNOWN STEP	2026-12-02T20:35:55.5600655Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5600836Z     normalizeURL http://foo.com
+full	UNKNOWN STEP	2026-12-02T20:35:55.5601058Z     normalizeURL http://foo.com/bar
+full	UNKNOWN STEP	2026-12-02T20:35:55.5601295Z     normalizeURL proto://path/to
+full	UNKNOWN STEP	2026-12-02T20:35:55.5601493Z   and 60 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5601592Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5601597Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5601689Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5601899Z subject/src/query.ts:58:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5602096Z -       if (s.length < 2) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5602296Z +       if (s.length <= 2) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5602656Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5602863Z     normalizeURL http://foo.com
+full	UNKNOWN STEP	2026-12-02T20:35:55.5603089Z     normalizeURL http://foo.com/bar
+full	UNKNOWN STEP	2026-12-02T20:35:55.5603319Z     normalizeURL proto://path/to
+full	UNKNOWN STEP	2026-12-02T20:35:55.5603522Z   and 98 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5603629Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5603633Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5603739Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5603966Z subject/src/query.ts:62:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5604230Z -       if (key === "__proto__" || key === "constructor") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5604478Z +       if (false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5604644Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5604808Z     normalizeURL .?foo=123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5605014Z     normalizeURL ./?foo=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5605245Z     normalizeURL /test?query=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5605456Z   and 35 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5605688Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5605693Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5605788Z [Survived] LogicalOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5606092Z subject/src/query.ts:62:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5606347Z -       if (key === "__proto__" || key === "constructor") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5606654Z +       if (key === "__proto__" && key === "constructor") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5606882Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5607042Z     normalizeURL .?foo=123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5607251Z     normalizeURL ./?foo=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5607470Z     normalizeURL /test?query=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5607673Z   and 35 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5607780Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5607784Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5607896Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5608111Z subject/src/query.ts:62:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5608360Z -       if (key === "__proto__" || key === "constructor") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5608640Z +       if (false || key === "constructor") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5608858Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5609025Z     normalizeURL .?foo=123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5609236Z     normalizeURL ./?foo=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5609453Z     normalizeURL /test?query=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5609659Z   and 35 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5609763Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5609767Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5609854Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5610056Z subject/src/query.ts:62:17
+full	UNKNOWN STEP	2026-12-02T20:35:55.5610310Z -       if (key === "__proto__" || key === "constructor") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5610594Z +       if (key === "" || key === "constructor") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5610818Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5610982Z     normalizeURL .?foo=123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5611182Z     normalizeURL ./?foo=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5611403Z     normalizeURL /test?query=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5611612Z   and 35 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5611713Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5611717Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5611826Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5612042Z subject/src/query.ts:62:32
+full	UNKNOWN STEP	2026-12-02T20:35:55.5612300Z -       if (key === "__proto__" || key === "constructor") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5612758Z +       if (key === "__proto__" || false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5612978Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5613148Z     normalizeURL .?foo=123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5613351Z     normalizeURL ./?foo=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5613568Z     normalizeURL /test?query=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5613790Z   and 35 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5613909Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5613914Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5614003Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5614224Z subject/src/query.ts:62:40
+full	UNKNOWN STEP	2026-12-02T20:35:55.5614499Z -       if (key === "__proto__" || key === "constructor") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5614801Z +       if (key === "__proto__" || key === "") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5615035Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5615205Z     normalizeURL .?foo=123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5615414Z     normalizeURL ./?foo=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5615654Z     normalizeURL /test?query=123#hash
+full	UNKNOWN STEP	2026-12-02T20:35:55.5615867Z   and 35 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5615975Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5615980Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5616076Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5616287Z subject/src/url.ts:23:23
+full	UNKNOWN STEP	2026-12-02T20:35:55.5616504Z -     constructor(input = "") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5616764Z +     constructor(input = "Stryker was here!") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5616929Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5617021Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5617221Z subject/src/url.ts:45:41
+full	UNKNOWN STEP	2026-12-02T20:35:55.5617470Z -       return parseHost(this.host).port || "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5617803Z +       return parseHost(this.host).port || "Stryker was here!";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5618002Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5618088Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5618300Z subject/src/url.ts:53:45
+full	UNKNOWN STEP	2026-12-02T20:35:55.5618555Z -       return parseAuth(this.auth).password || "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5618908Z +       return parseAuth(this.auth).password || "Stryker was here!";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5619107Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5619355Z [NoCoverage] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5619582Z subject/src/url.ts:61:32
+full	UNKNOWN STEP	2026-12-02T20:35:55.5619859Z -       return this.hasProtocol || this.pathname[0] === "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5620263Z +       return this.hasProtocol || false;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5620408Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5620510Z [NoCoverage] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5620722Z subject/src/url.ts:61:32
+full	UNKNOWN STEP	2026-12-02T20:35:55.5620986Z -       return this.hasProtocol || this.pathname[0] === "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5621312Z +       return this.hasProtocol || this.pathname[0] !== "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5621492Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5621582Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5621782Z subject/src/url.ts:61:53
+full	UNKNOWN STEP	2026-12-02T20:35:55.5622045Z -       return this.hasProtocol || this.pathname[0] === "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5622372Z +       return this.hasProtocol || this.pathname[0] === "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5622648Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5622733Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5622930Z subject/src/url.ts:66:37
+full	UNKNOWN STEP	2026-12-02T20:35:55.5623173Z -       return q.length > 0 ? "?" + q : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5623468Z +       return q.length > 0 ? "?" + q : "Stryker was here!";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5623639Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5623733Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5623937Z subject/src/url.ts:88:52
+full	UNKNOWN STEP	2026-12-02T20:35:55.5624280Z -       return (this.protocol ? this.protocol + "//" : "") + encodeHost(this.host);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5624792Z +       return (this.protocol ? this.protocol + "//" : "Stryker was here!") + encodeHost(this.host);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5625061Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5625154Z [NoCoverage] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5625354Z subject/src/url.ts:96:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5625551Z -       if (!this.auth) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5625747Z -         return "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5625920Z -       }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5626094Z +       if (!this.auth) {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5626205Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5626298Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5626499Z subject/src/url.ts:97:14
+full	UNKNOWN STEP	2026-12-02T20:35:55.5626688Z -         return "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5626902Z +         return "Stryker was here!";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5627041Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5627131Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5627330Z subject/src/url.ts:102:56
+full	UNKNOWN STEP	2026-12-02T20:35:55.5627611Z -         (password ? ":" + encodeURIComponent(password) : "")
+full	UNKNOWN STEP	2026-12-02T20:35:55.5628002Z +         (password ? ":" + encodeURIComponent(password) : "Stryker was here!")
+full	UNKNOWN STEP	2026-12-02T20:35:55.5628224Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5628307Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5628510Z subject/src/url.ts:109:47
+full	UNKNOWN STEP	2026-12-02T20:35:55.5628768Z -         (this.protocol ? this.protocol + "//" : "") +
+full	UNKNOWN STEP	2026-12-02T20:35:55.5629127Z +         (this.protocol ? this.protocol + "//" : "Stryker was here!") +
+full	UNKNOWN STEP	2026-12-02T20:35:55.5629333Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5629417Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5629618Z subject/src/url.ts:110:28
+full	UNKNOWN STEP	2026-12-02T20:35:55.5629838Z -         (auth ? auth + "@" : "") +
+full	UNKNOWN STEP	2026-12-02T20:35:55.5630111Z +         (auth ? auth + "@" : "Stryker was here!") +
+full	UNKNOWN STEP	2026-12-02T20:35:55.5630269Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5630363Z [NoCoverage] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5630572Z subject/src/url.ts:146:48
+full	UNKNOWN STEP	2026-12-02T20:35:55.5630832Z -   export function createURL(input: string): $URL {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5631087Z -     return new $URL(input);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5631287Z -   }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5631517Z +   export function createURL(input: string): $URL {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5631677Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5631798Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5632018Z subject/src/url.ts:66:12
+full	UNKNOWN STEP	2026-12-02T20:35:55.5632244Z -       return q.length > 0 ? "?" + q : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5632598Z +       return true ? "?" + q : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5632808Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5632973Z     $URL getters
+full	UNKNOWN STEP	2026-12-02T20:35:55.5633144Z     $URL append
+full	UNKNOWN STEP	2026-12-02T20:35:55.5633243Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5633254Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5633346Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5633726Z subject/src/url.ts:66:12
+full	UNKNOWN STEP	2026-12-02T20:35:55.5633952Z -       return q.length > 0 ? "?" + q : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5634213Z +       return q.length >= 0 ? "?" + q : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5634524Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5634677Z     $URL getters
+full	UNKNOWN STEP	2026-12-02T20:35:55.5634838Z     $URL append
+full	UNKNOWN STEP	2026-12-02T20:35:55.5634935Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5634940Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5635049Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5635262Z subject/src/url.ts:80:11
+full	UNKNOWN STEP	2026-12-02T20:35:55.5635566Z -             typeof value === "string" ? value : JSON.stringify(value),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5635899Z +             true ? value : JSON.stringify(value),
+full	UNKNOWN STEP	2026-12-02T20:35:55.5636122Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5636272Z     $URL getters
+full	UNKNOWN STEP	2026-12-02T20:35:55.5636365Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5636369Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5636475Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5636696Z subject/src/url.ts:96:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5636892Z -       if (!this.auth) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5637081Z +       if (false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5637249Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5637401Z     $URL getters
+full	UNKNOWN STEP	2026-12-02T20:35:55.5637563Z     $URL append
+full	UNKNOWN STEP	2026-12-02T20:35:55.5637664Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5637668Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5637778Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5637997Z subject/src/url.ts:112:12
+full	UNKNOWN STEP	2026-12-02T20:35:55.5638249Z -       return this.hasProtocol && this.isAbsolute
+full	UNKNOWN STEP	2026-12-02T20:35:55.5638490Z +       return true
+full	UNKNOWN STEP	2026-12-02T20:35:55.5638657Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5638812Z     $URL getters
+full	UNKNOWN STEP	2026-12-02T20:35:55.5638974Z     $URL append
+full	UNKNOWN STEP	2026-12-02T20:35:55.5639066Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5639070Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5639163Z [Survived] LogicalOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5639366Z subject/src/url.ts:112:12
+full	UNKNOWN STEP	2026-12-02T20:35:55.5639602Z -       return this.hasProtocol && this.isAbsolute
+full	UNKNOWN STEP	2026-12-02T20:35:55.5639886Z +       return this.hasProtocol || this.isAbsolute
+full	UNKNOWN STEP	2026-12-02T20:35:55.5640107Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5640269Z     $URL getters
+full	UNKNOWN STEP	2026-12-02T20:35:55.5640429Z     $URL append
+full	UNKNOWN STEP	2026-12-02T20:35:55.5640523Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5640527Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5640642Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5640861Z subject/src/url.ts:124:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5641063Z -       if (url.pathname) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5641260Z +       if (true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5641425Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5641580Z     $URL append
+full	UNKNOWN STEP	2026-12-02T20:35:55.5641673Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5641677Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5641792Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5642009Z subject/src/url.ts:129:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5642195Z -       if (url.hash) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5642377Z +       if (true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5642635Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5642788Z     $URL append
+full	UNKNOWN STEP	2026-12-02T20:35:55.5642879Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5642883Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5642981Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5643182Z subject/src/utils.ts:128:11
+full	UNKNOWN STEP	2026-12-02T20:35:55.5643379Z -     input = "",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5643589Z +     input = "Stryker was here!",
+full	UNKNOWN STEP	2026-12-02T20:35:55.5643725Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5643817Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5644017Z subject/src/utils.ts:199:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5644221Z -       return input || "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5644426Z +       return input || "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5644545Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5644630Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5644835Z subject/src/utils.ts:220:41
+full	UNKNOWN STEP	2026-12-02T20:35:55.5645106Z -   export function hasLeadingSlash(input = ""): boolean {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5645505Z +   export function hasLeadingSlash(input = "Stryker was here!"): boolean {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5645738Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5645823Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5646025Z subject/src/utils.ts:235:45
+full	UNKNOWN STEP	2026-12-02T20:35:55.5646306Z -   export function withoutLeadingSlash(input = ""): string {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5646728Z +   export function withoutLeadingSlash(input = "Stryker was here!"): string {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5646959Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5647051Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5647368Z subject/src/utils.ts:236:63
+full	UNKNOWN STEP	2026-12-02T20:35:55.5647687Z -     return (hasLeadingSlash(input) ? input.slice(1) : input) || "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5648183Z +     return (hasLeadingSlash(input) ? input.slice(1) : input) || "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5648395Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5648487Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5648690Z subject/src/utils.ts:250:42
+full	UNKNOWN STEP	2026-12-02T20:35:55.5648961Z -   export function withLeadingSlash(input = ""): string {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5649351Z +   export function withLeadingSlash(input = "Stryker was here!"): string {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5649581Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5649694Z [NoCoverage] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5649925Z subject/src/utils.ts:644:28
+full	UNKNOWN STEP	2026-12-02T20:35:55.5650193Z -       if (urlSegment.hash && urlSegment.hash !== "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5650478Z +       if (urlSegment.hash && true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5650613Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5650712Z [NoCoverage] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5650926Z subject/src/utils.ts:644:28
+full	UNKNOWN STEP	2026-12-02T20:35:55.5651189Z -       if (urlSegment.hash && urlSegment.hash !== "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5651504Z +       if (urlSegment.hash && urlSegment.hash === "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5651669Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5651760Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5651962Z subject/src/utils.ts:644:48
+full	UNKNOWN STEP	2026-12-02T20:35:55.5652219Z -       if (urlSegment.hash && urlSegment.hash !== "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5652654Z +       if (urlSegment.hash && urlSegment.hash !== "") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5652827Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5652920Z [NoCoverage] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5653125Z subject/src/utils.ts:644:53
+full	UNKNOWN STEP	2026-12-02T20:35:55.5653518Z -       if (urlSegment.hash && urlSegment.hash !== "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5653827Z -         url.hash = urlSegment.hash;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5654027Z -       }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5654265Z +       if (urlSegment.hash && urlSegment.hash !== "#") {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5654442Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5654531Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5654737Z subject/src/utils.ts:655:67
+full	UNKNOWN STEP	2026-12-02T20:35:55.5655046Z -           url.search = queryString.length > 0 ? "?" + queryString : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5655488Z +           url.search = queryString.length > 0 ? "?" + queryString : "Stryker was here!";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5655734Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5655819Z [NoCoverage] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5656023Z subject/src/utils.ts:656:14
+full	UNKNOWN STEP	2026-12-02T20:35:55.5656221Z -         } else {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5656437Z -           url.search = urlSegment.search;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5656648Z -         }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5656810Z +         } else {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5656914Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5657002Z [NoCoverage] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5657203Z subject/src/utils.ts:741:31
+full	UNKNOWN STEP	2026-12-02T20:35:55.5657488Z -     parsed.hash = hash === "" ? "" : "#" + encodeHash(hash);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5657876Z +     parsed.hash = hash === "" ? "Stryker was here!" : "#" + encodeHash(hash);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5658086Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5658203Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5658425Z subject/src/utils.ts:107:10
+full	UNKNOWN STEP	2026-12-02T20:35:55.5658705Z -     return !!protocol && PROTOCOL_SCRIPT_RE.test(protocol);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5658978Z +     return true;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5659143Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5659319Z     isScriptProtocol blob:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5659512Z     isScriptProtocol data:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5659722Z     isScriptProtocol javascript:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5659925Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5660032Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5660036Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5660130Z [Survived] LogicalOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5660333Z subject/src/utils.ts:107:10
+full	UNKNOWN STEP	2026-12-02T20:35:55.5660607Z -     return !!protocol && PROTOCOL_SCRIPT_RE.test(protocol);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5660942Z +     return !!protocol || PROTOCOL_SCRIPT_RE.test(protocol);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5661181Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5661345Z     isScriptProtocol blob:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5661541Z     isScriptProtocol data:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5661891Z     isScriptProtocol javascript:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5662095Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5662195Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5662296Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5662407Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5662814Z subject/src/utils.ts:159:7
+full	UNKNOWN STEP	2026-12-02T20:35:55.5663051Z -     if (!hasTrailingSlash(input, true)) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5663288Z +     if (false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5663450Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5663657Z     withoutTrailingSlash, queryParams: true
+full	UNKNOWN STEP	2026-12-02T20:35:55.5663918Z     withoutTrailingSlash, queryParams: true /
+full	UNKNOWN STEP	2026-12-02T20:35:55.5664198Z     withoutTrailingSlash, queryParams: true bar
+full	UNKNOWN STEP	2026-12-02T20:35:55.5664432Z   and 12 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5664542Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5664546Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5664639Z [Survived] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5664846Z subject/src/utils.ts:159:39
+full	UNKNOWN STEP	2026-12-02T20:35:55.5665081Z -     if (!hasTrailingSlash(input, true)) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5665314Z -       return input || "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5665507Z -     }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5665723Z +     if (!hasTrailingSlash(input, true)) {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5665939Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5666135Z     withoutTrailingSlash, queryParams: true
+full	UNKNOWN STEP	2026-12-02T20:35:55.5666429Z     withoutTrailingSlash, queryParams: true bar
+full	UNKNOWN STEP	2026-12-02T20:35:55.5666719Z     withoutTrailingSlash, queryParams: true bar#abc
+full	UNKNOWN STEP	2026-12-02T20:35:55.5666965Z   and 1 more test!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5667068Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5667072Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5667162Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5667368Z subject/src/utils.ts:172:53
+full	UNKNOWN STEP	2026-12-02T20:35:55.5667685Z -       (cleanPath || "/") + (s.length > 0 ? `?${s.join("?")}` : "") + fragment
+full	UNKNOWN STEP	2026-12-02T20:35:55.5668089Z +       (cleanPath || "/") + (s.length > 0 ? `?${s.join("")}` : "") + fragment
+full	UNKNOWN STEP	2026-12-02T20:35:55.5668354Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5668580Z     withoutTrailingSlash, queryParams: true foo/?123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5668892Z     withoutTrailingSlash, queryParams: true foo/?123#abc
+full	UNKNOWN STEP	2026-12-02T20:35:55.5669209Z     withoutTrailingSlash, queryParams: true foo/?k=123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5669460Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5669565Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5669572Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5669659Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5669865Z subject/src/utils.ts:212:48
+full	UNKNOWN STEP	2026-12-02T20:35:55.5670173Z -     return s0 + "/" + (s.length > 0 ? `?${s.join("?")}` : "") + fragment;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5670547Z +     return s0 + "/" + (s.length > 0 ? `?${s.join("")}` : "") + fragment;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5670809Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5671020Z     withTrailingSlash, queryParams: true foo?123
+full	UNKNOWN STEP	2026-12-02T20:35:55.5671309Z     withTrailingSlash, queryParams: true foo?123#abc
+full	UNKNOWN STEP	2026-12-02T20:35:55.5671481Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5671485Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5671601Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5671827Z subject/src/utils.ts:298:42
+full	UNKNOWN STEP	2026-12-02T20:35:55.5672110Z -       if (!nextChar || nextChar === "/" || nextChar === "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5672429Z +       if (!nextChar || nextChar === "/" || false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5672756Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5672953Z     withBase "/admin/" + "/admin-dashboard"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5673218Z     withBase "/admin" + "/admin-dashboard"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5673361Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5673365Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5673456Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5673658Z subject/src/utils.ts:298:55
+full	UNKNOWN STEP	2026-12-02T20:35:55.5673928Z -       if (!nextChar || nextChar === "/" || nextChar === "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5674257Z +       if (!nextChar || nextChar === "/" || nextChar === "") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5674506Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5674695Z     withBase "/admin/" + "/admin-dashboard"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5674936Z     withBase "/admin" + "/admin-dashboard"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5675078Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5675082Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5675188Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5675408Z subject/src/utils.ts:319:7
+full	UNKNOWN STEP	2026-12-02T20:35:55.5675625Z -     if (isEmptyURL(base)) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5675826Z +     if (false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5676110Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5676285Z     withoutBase "/"-"/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5676473Z     withoutBase "/"-"/foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5676757Z     withoutBase "/"-"/foo/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5676945Z   and 19 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5677058Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5677062Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5677156Z [Survived] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5677360Z subject/src/utils.ts:319:25
+full	UNKNOWN STEP	2026-12-02T20:35:55.5677562Z -     if (isEmptyURL(base)) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5677762Z -       return input;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5677936Z -     }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5678135Z +     if (isEmptyURL(base)) {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5678324Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5678483Z     withoutBase "/"-"/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5678672Z     withoutBase "/test/"-"/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5678871Z     withoutBase "/?test"-"/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5679059Z   and 1 more test!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5679164Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5679169Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5679245Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5679435Z subject/src/utils.ts:333:53
+full	UNKNOWN STEP	2026-12-02T20:35:55.5679742Z -     const trimmed = input.slice(_base.length).replace(/^\/+/, "");
+full	UNKNOWN STEP	2026-12-02T20:35:55.5680130Z +     const trimmed = input.slice(_base.length).replace(/\/+/, "");
+full	UNKNOWN STEP	2026-12-02T20:35:55.5680387Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5680569Z     withoutBase "/base"-"/base/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5680793Z     withoutBase "/base/"-"/base"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5681008Z     withoutBase "/base/a"-"/base"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5681214Z   and 9 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5681321Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5681325Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5681433Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5681654Z subject/src/utils.ts:370:7
+full	UNKNOWN STEP	2026-12-02T20:35:55.5681877Z -     if (!input.includes("?")) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5682086Z +     if (false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5682246Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5682418Z     filterQuery /foo filter "bar"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5682734Z     filterQuery /foo?bar=1 filter "bar"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5682991Z     filterQuery /foo?bar=1&baz=2 filter "bar"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5683150Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5683153Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5683247Z [Survived] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5683453Z subject/src/utils.ts:370:29
+full	UNKNOWN STEP	2026-12-02T20:35:55.5683675Z -     if (!input.includes("?")) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5683883Z -       return input;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5684054Z -     }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5684246Z +     if (!input.includes("?")) {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5684454Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5684629Z     filterQuery /foo filter "bar"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5684754Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5684758Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5684852Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5685055Z subject/src/utils.ts:370:23
+full	UNKNOWN STEP	2026-12-02T20:35:55.5685271Z -     if (!input.includes("?")) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5685500Z +     if (!input.includes("")) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5685694Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5685873Z     filterQuery /foo filter "bar"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5686092Z     filterQuery /foo?bar=1 filter "bar"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5686339Z     filterQuery /foo?bar=1&baz=2 filter "bar"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5686491Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5686495Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5686581Z [Survived] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5686779Z subject/src/utils.ts:405:41
+full	UNKNOWN STEP	2026-12-02T20:35:55.5687031Z -   export function isEmptyURL(url: string) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5687284Z -     return !url || url === "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5687479Z -   }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5687701Z +   export function isEmptyURL(url: string) {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5687931Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5688091Z     withBase "/" + "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5688279Z     withBase "/foo" + ""
+full	UNKNOWN STEP	2026-12-02T20:35:55.5688464Z     withBase "/foo/" + "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5688655Z   and 33 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5688765Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5688769Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5688879Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5689099Z subject/src/utils.ts:406:10
+full	UNKNOWN STEP	2026-12-02T20:35:55.5689320Z -     return !url || url === "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5689525Z +     return false;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5689806Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5689968Z     withBase "/" + "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5690145Z     withBase "/foo" + ""
+full	UNKNOWN STEP	2026-12-02T20:35:55.5690418Z     withBase "/foo/" + "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5690601Z   and 33 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5690707Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5690711Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5690805Z [Survived] LogicalOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5691007Z subject/src/utils.ts:406:10
+full	UNKNOWN STEP	2026-12-02T20:35:55.5691223Z -     return !url || url === "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5691441Z +     return !url && url === "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5691633Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5691788Z     withBase "/" + "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5691973Z     withBase "/foo" + ""
+full	UNKNOWN STEP	2026-12-02T20:35:55.5692158Z     withBase "/foo/" + "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5692339Z   and 33 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5692440Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5692554Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5692663Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5692877Z subject/src/utils.ts:406:18
+full	UNKNOWN STEP	2026-12-02T20:35:55.5693097Z -     return !url || url === "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5693309Z +     return !url || false;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5693490Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5693647Z     withBase "/" + "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5693828Z     withBase "/foo" + ""
+full	UNKNOWN STEP	2026-12-02T20:35:55.5694014Z     withBase "/foo/" + "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5694199Z   and 33 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5694297Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5694301Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5694391Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5694597Z subject/src/utils.ts:406:26
+full	UNKNOWN STEP	2026-12-02T20:35:55.5694813Z -     return !url || url === "/";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5695034Z +     return !url || url === "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5695227Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5695396Z     withBase "/" + "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5695573Z     withBase "/foo" + ""
+full	UNKNOWN STEP	2026-12-02T20:35:55.5695753Z     withBase "/foo/" + "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5695934Z   and 33 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5696036Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5696040Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5696173Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5696393Z subject/src/utils.ts:467:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5696610Z -       if (!i || i === "/") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5696809Z +       if (false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5696981Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5697195Z     joinRelativeURL joinRelativeURL("/") === "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5697549Z     joinRelativeURL joinRelativeURL(, "./") === "./"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5697995Z     joinRelativeURL joinRelativeURL("./", "a") === "./a"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5698397Z   and 25 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5698557Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5698562Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5698704Z [Survived] LogicalOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5699028Z subject/src/utils.ts:467:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5699246Z -       if (!i || i === "/") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5699466Z +       if (!i && i === "/") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5699660Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5700122Z     joinRelativeURL joinRelativeURL("/") === "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5700679Z     joinRelativeURL joinRelativeURL(, "./") === "./"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5701245Z     joinRelativeURL joinRelativeURL("./", "a") === "./a"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5701596Z   and 25 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5701733Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5701737Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5701907Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5702284Z subject/src/utils.ts:467:15
+full	UNKNOWN STEP	2026-12-02T20:35:55.5702782Z -       if (!i || i === "/") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5703163Z +       if (!i || false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5703438Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5703797Z     joinRelativeURL joinRelativeURL("/") === "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5704346Z     joinRelativeURL joinRelativeURL(, "./") === "./"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5704773Z     joinRelativeURL joinRelativeURL("./", "a") === "./a"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5705186Z   and 25 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5705320Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5705324Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5705483Z [Survived] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5705777Z subject/src/utils.ts:467:26
+full	UNKNOWN STEP	2026-12-02T20:35:55.5706125Z -       if (!i || i === "/") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5718791Z -         continue;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5719092Z -       }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5719614Z +       if (!i || i === "/") {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5719945Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5720304Z     joinRelativeURL joinRelativeURL("/") === "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5721020Z     joinRelativeURL joinRelativeURL("/", "/b") === "/b"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5721490Z     joinRelativeURL joinRelativeURL("/", "./") === "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5721866Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5722016Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5722023Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5722164Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5722691Z subject/src/utils.ts:467:21
+full	UNKNOWN STEP	2026-12-02T20:35:55.5723046Z -       if (!i || i === "/") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5723387Z +       if (!i || i === "") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5723699Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5724024Z     joinRelativeURL joinRelativeURL("/") === "/"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5724476Z     joinRelativeURL joinRelativeURL(, "./") === "./"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5724963Z     joinRelativeURL joinRelativeURL("./", "a") === "./a"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5725366Z   and 25 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5725546Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5725553Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5725728Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5726071Z subject/src/utils.ts:475:13
+full	UNKNOWN STEP	2026-12-02T20:35:55.5726541Z -           if (segments.length === 1 && hasProtocol(segments[0])) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5727091Z +           if (true && hasProtocol(segments[0])) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5727467Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5727846Z     joinRelativeURL joinRelativeURL("/a", "../b") === "/b"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5728407Z     joinRelativeURL joinRelativeURL("/a/b/c", "../../d") === "/a/d"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5728946Z     joinRelativeURL joinRelativeURL("/a", "../../d") === "/d"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5729369Z   and 10 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5729544Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5729551Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5729729Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5730092Z subject/src/utils.ts:483:11
+full	UNKNOWN STEP	2026-12-02T20:35:55.5730600Z -         if (sindex === 1 && segments[segments.length - 1]?.endsWith(":/")) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5731224Z +         if (true && segments[segments.length - 1]?.endsWith(":/")) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5731652Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5732028Z     joinRelativeURL joinRelativeURL("./", "a") === "./a"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5732794Z     joinRelativeURL joinRelativeURL("./a", "./b") === "./a/b"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5733275Z     joinRelativeURL joinRelativeURL("/a") === "/a"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5733644Z   and 22 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5733792Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5733798Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5733938Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5734259Z subject/src/utils.ts:483:67
+full	UNKNOWN STEP	2026-12-02T20:35:55.5734752Z -         if (sindex === 1 && segments[segments.length - 1]?.endsWith(":/")) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5735358Z +         if (sindex === 1 && segments[segments.length - 1]?.endsWith("")) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5735774Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5736113Z     joinRelativeURL joinRelativeURL("./a", "./b") === "./a/b"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5736639Z     joinRelativeURL joinRelativeURL("a", "b/", "/c") === "a/b/c"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5737385Z     joinRelativeURL joinRelativeURL("https://google.com/", "./foo", "/bar") === "https://google.com/foo/bar"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5737975Z   and 2 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5738138Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5738144Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5738291Z [Survived] MethodExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5738598Z subject/src/utils.ts:498:47
+full	UNKNOWN STEP	2026-12-02T20:35:55.5739073Z -       } else if (input[0]?.startsWith("./") && !url.startsWith("./")) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5739657Z +       } else if (input[0]?.startsWith("./") && !url.endsWith("./")) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5740058Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5740373Z     joinRelativeURL joinRelativeURL(, "./") === "./"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5740847Z     joinRelativeURL joinRelativeURL("./", "a") === "./a"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5741327Z     joinRelativeURL joinRelativeURL("./a", "./b") === "./a/b"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5741617Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5741632Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5741766Z [Survived] MethodExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5742286Z subject/src/utils.ts:625:26
+full	UNKNOWN STEP	2026-12-02T20:35:55.5742949Z -     const filteredInputs = inputs.filter((input) => isNonEmptyURL(input));
+full	UNKNOWN STEP	2026-12-02T20:35:55.5743604Z +     const filteredInputs = inputs;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5743906Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5744233Z     resolveURL [] -> ''
+full	UNKNOWN STEP	2026-12-02T20:35:55.5744518Z     resolveURL [ '/' ] -> '/'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5744841Z     resolveURL [ '/a' ] -> '/a'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5745117Z   and 7 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5745271Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5745277Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5745453Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5745796Z subject/src/utils.ts:627:7
+full	UNKNOWN STEP	2026-12-02T20:35:55.5746169Z -     if (filteredInputs.length === 0) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5746510Z +     if (false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5746742Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5746971Z     resolveURL [] -> ''
+full	UNKNOWN STEP	2026-12-02T20:35:55.5747241Z     resolveURL [ '/' ] -> '/'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5747551Z     resolveURL [ '/a' ] -> '/a'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5747825Z   and 7 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5747980Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5747987Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5748119Z [Survived] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5748429Z subject/src/utils.ts:627:36
+full	UNKNOWN STEP	2026-12-02T20:35:55.5748796Z -     if (filteredInputs.length === 0) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5749143Z -       return base;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5749395Z -     }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5749693Z +     if (filteredInputs.length === 0) {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5750003Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5750231Z     resolveURL [] -> ''
+full	UNKNOWN STEP	2026-12-02T20:35:55.5750504Z     resolveURL [ '/' ] -> '/'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5750812Z     resolveURL [ '/a' ] -> '/a'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5751085Z   and 1 more test!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5751222Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5751237Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5751391Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5751717Z subject/src/utils.ts:637:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5752062Z -       if (urlSegment.pathname) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5752395Z +       if (true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5752764Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5753035Z     resolveURL [ 'a', 'b' ] -> 'a/b'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5753390Z     resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5753766Z     resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5754094Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5754244Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5754252Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5754420Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5754747Z subject/src/utils.ts:644:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5755156Z -       if (urlSegment.hash && urlSegment.hash !== "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5755543Z +       if (false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5755786Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5756057Z     resolveURL [ 'a', 'b' ] -> 'a/b'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5756432Z     resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5756798Z     resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5757123Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5757276Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5757282Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5757440Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5757779Z subject/src/utils.ts:649:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5758221Z -       if (urlSegment.search && urlSegment.search !== "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5758621Z +       if (true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5758866Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5759138Z     resolveURL [ 'a', 'b' ] -> 'a/b'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5759499Z     resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5759863Z     resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5760183Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5760314Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5760320Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5760446Z [Survived] LogicalOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5760745Z subject/src/utils.ts:649:9
+full	UNKNOWN STEP	2026-12-02T20:35:55.5761166Z -       if (urlSegment.search && urlSegment.search !== "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5761694Z +       if (urlSegment.search || urlSegment.search !== "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5762074Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5762336Z     resolveURL [ 'a', 'b' ] -> 'a/b'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5762806Z     resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5763449Z     resolveURL [ 'a', 'b/', '/c' ] -> 'a/b/c'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5763821Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5763988Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5763995Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5764310Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5764681Z subject/src/utils.ts:649:30
+full	UNKNOWN STEP	2026-12-02T20:35:55.5765097Z -       if (urlSegment.search && urlSegment.search !== "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5765554Z +       if (urlSegment.search && true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5765662Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5765908Z     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5765918Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5765924Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5766058Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5766203Z subject/src/utils.ts:649:52
+full	UNKNOWN STEP	2026-12-02T20:35:55.5766448Z -       if (urlSegment.search && urlSegment.search !== "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5766718Z +       if (urlSegment.search && urlSegment.search !== "") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5766829Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5767053Z     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5767070Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5767078Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5767263Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5767421Z subject/src/utils.ts:650:11
+full	UNKNOWN STEP	2026-12-02T20:35:55.5767625Z -         if (url.search && url.search !== "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5767760Z +         if (true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5767869Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5768116Z     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5768127Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5768133Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5768284Z [Survived] LogicalOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5768435Z subject/src/utils.ts:650:11
+full	UNKNOWN STEP	2026-12-02T20:35:55.5768654Z -         if (url.search && url.search !== "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5768861Z +         if (url.search || url.search !== "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5768959Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5769194Z     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5769204Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5769210Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5769400Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5769539Z subject/src/utils.ts:650:25
+full	UNKNOWN STEP	2026-12-02T20:35:55.5769757Z -         if (url.search && url.search !== "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5769942Z +         if (url.search && true) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5770046Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5770285Z     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5770295Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5770300Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5770432Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5770568Z subject/src/utils.ts:650:40
+full	UNKNOWN STEP	2026-12-02T20:35:55.5770768Z -         if (url.search && url.search !== "?") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5770961Z +         if (url.search && url.search !== "") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5771057Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5771288Z     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5771296Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5771302Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5771473Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5771604Z subject/src/utils.ts:655:22
+full	UNKNOWN STEP	2026-12-02T20:35:55.5771910Z -           url.search = queryString.length > 0 ? "?" + queryString : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5772125Z +           url.search = true ? "?" + queryString : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5772233Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5772638Z     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5772649Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5772655Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5772784Z [Survived] EqualityOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5772924Z subject/src/utils.ts:655:22
+full	UNKNOWN STEP	2026-12-02T20:35:55.5773225Z -           url.search = queryString.length > 0 ? "?" + queryString : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5773521Z +           url.search = queryString.length >= 0 ? "?" + queryString : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5773630Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5773862Z     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5773871Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5773876Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5774001Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5774136Z subject/src/utils.ts:655:47
+full	UNKNOWN STEP	2026-12-02T20:35:55.5774677Z -           url.search = queryString.length > 0 ? "?" + queryString : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5774970Z +           url.search = queryString.length > 0 ? "" + queryString : "";
+full	UNKNOWN STEP	2026-12-02T20:35:55.5775192Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5775425Z     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+full	UNKNOWN STEP	2026-12-02T20:35:55.5775434Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5775439Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5775598Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5775745Z subject/src/utils.ts:737:7
+full	UNKNOWN STEP	2026-12-02T20:35:55.5775908Z -     if (!hash || hash === "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5776016Z +     if (false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5776121Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5776307Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5776508Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5776685Z     withFragment "https://example.com" + ""
+full	UNKNOWN STEP	2026-12-02T20:35:55.5776792Z   and 4 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5776800Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5776813Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5776947Z [Survived] LogicalOperator
+full	UNKNOWN STEP	2026-12-02T20:35:55.5777089Z subject/src/utils.ts:737:7
+full	UNKNOWN STEP	2026-12-02T20:35:55.5777241Z -     if (!hash || hash === "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5777403Z +     if (!hash && hash === "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5777509Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5777687Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5777870Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5778032Z     withFragment "https://example.com" + ""
+full	UNKNOWN STEP	2026-12-02T20:35:55.5778148Z   and 4 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5778156Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5778162Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5778330Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5778464Z subject/src/utils.ts:737:16
+full	UNKNOWN STEP	2026-12-02T20:35:55.5778627Z -     if (!hash || hash === "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5778755Z +     if (!hash || false) {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5778848Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5779029Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5779211Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5779404Z     withFragment "https://example.com#bar" + "0"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5779519Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5779530Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5779536Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5779662Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5779801Z subject/src/utils.ts:737:25
+full	UNKNOWN STEP	2026-12-02T20:35:55.5779955Z -     if (!hash || hash === "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5780102Z +     if (!hash || hash === "") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5780207Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5780384Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5780566Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5780746Z     withFragment "https://example.com#bar" + "0"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5780853Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5780860Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5780865Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5780984Z [Survived] BlockStatement
+full	UNKNOWN STEP	2026-12-02T20:35:55.5781117Z subject/src/utils.ts:737:30
+full	UNKNOWN STEP	2026-12-02T20:35:55.5781278Z -     if (!hash || hash === "#") {
+full	UNKNOWN STEP	2026-12-02T20:35:55.5781394Z -       return input;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5781495Z -     }
+full	UNKNOWN STEP	2026-12-02T20:35:55.5781650Z +     if (!hash || hash === "#") {}
+full	UNKNOWN STEP	2026-12-02T20:35:55.5781753Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5781926Z     withFragment "https://example.com" + ""
+full	UNKNOWN STEP	2026-12-02T20:35:55.5781934Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5781940Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5782106Z [Survived] ConditionalExpression
+full	UNKNOWN STEP	2026-12-02T20:35:55.5782239Z subject/src/utils.ts:741:17
+full	UNKNOWN STEP	2026-12-02T20:35:55.5782639Z -     parsed.hash = hash === "" ? "" : "#" + encodeHash(hash);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5782877Z +     parsed.hash = false ? "" : "#" + encodeHash(hash);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5782982Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5783157Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5783333Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5783519Z     withFragment "https://example.com#bar" + "0"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5783624Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5783633Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5783639Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5783760Z [Survived] StringLiteral
+full	UNKNOWN STEP	2026-12-02T20:35:55.5784028Z subject/src/utils.ts:741:26
+full	UNKNOWN STEP	2026-12-02T20:35:55.5784305Z -     parsed.hash = hash === "" ? "" : "#" + encodeHash(hash);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5784745Z +     parsed.hash = hash === "Stryker was here!" ? "" : "#" + encodeHash(hash);
+full	UNKNOWN STEP	2026-12-02T20:35:55.5784850Z Tests ran:
+full	UNKNOWN STEP	2026-12-02T20:35:55.5785019Z     withFragment "https://example.com" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5785215Z     withFragment "https://example.com#bar" + "foo"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5785401Z     withFragment "https://example.com#bar" + "0"
+full	UNKNOWN STEP	2026-12-02T20:35:55.5785506Z   and 3 more tests!
+full	UNKNOWN STEP	2026-12-02T20:35:55.5785514Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5785520Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5785635Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5785779Z subject/src/utils.ts:11:31
+full	UNKNOWN STEP	2026-12-02T20:35:55.5786087Z -   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5786378Z +   const PROTOCOL_STRICT_REGEX = /[\s\w\0+.-]{2,}:([/\\]{1,2})/;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5786542Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5786550Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5786658Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5786800Z subject/src/utils.ts:11:31
+full	UNKNOWN STEP	2026-12-02T20:35:55.5787080Z -   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5787361Z +   const PROTOCOL_STRICT_REGEX = /^[\S\w\0+.-]{2,}:([/\\]{1,2})/;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5787531Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5787539Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5787652Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5787779Z subject/src/utils.ts:11:31
+full	UNKNOWN STEP	2026-12-02T20:35:55.5788053Z -   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5788299Z +   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\])/;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5788450Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5788457Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5788561Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5788697Z subject/src/utils.ts:13:33
+full	UNKNOWN STEP	2026-12-02T20:35:55.5788981Z -   const PROTOCOL_RELATIVE_REGEX = /^([/\\]\s*){2,}[^/\\]/;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5789228Z +   const PROTOCOL_RELATIVE_REGEX = /([/\\]\s*){2,}[^/\\]/;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5789381Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5789389Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5789500Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5789640Z subject/src/utils.ts:14:28
+full	UNKNOWN STEP	2026-12-02T20:35:55.5789990Z -   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5790346Z +   const PROTOCOL_SCRIPT_RE = /[\s\0]*(blob|data|javascript|vbscript):$/i;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5790506Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5790525Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5790628Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5790779Z subject/src/utils.ts:14:28
+full	UNKNOWN STEP	2026-12-02T20:35:55.5791124Z -   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5791478Z +   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):/i;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5791641Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5791650Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5791756Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5791900Z subject/src/utils.ts:14:28
+full	UNKNOWN STEP	2026-12-02T20:35:55.5792126Z -   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5792339Z +   const PROTOCOL_SCRIPT_RE = /^[\S\0]*(blob|data|javascript|vbscript):$/i;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5792620Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5792629Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5792751Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5792854Z subject/src/utils.ts:15:27
+full	UNKNOWN STEP	2026-12-02T20:35:55.5792995Z -   const TRAILING_SLASH_RE = /\/$|\/\?|\/#/;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5793116Z +   const TRAILING_SLASH_RE = /\/|\/\?|\/#/;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5793226Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5793232Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5793309Z [Survived] Regex
+full	UNKNOWN STEP	2026-12-02T20:35:55.5793398Z subject/src/utils.ts:16:31
+full	UNKNOWN STEP	2026-12-02T20:35:55.5793528Z -   const JOIN_LEADING_SLASH_RE = /^\.?\//;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5793651Z +   const JOIN_LEADING_SLASH_RE = /\.?\//;
+full	UNKNOWN STEP	2026-12-02T20:35:55.5793750Z Ran all tests for this mutant.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5793754Z 
+full	UNKNOWN STEP	2026-12-02T20:35:55.5793877Z Ran 14.35 tests per mutant on average.
+full	UNKNOWN STEP	2026-12-02T20:35:55.5794292Z -------------|------------------|----------|-----------|------------|----------|----------|
+full	UNKNOWN STEP	2026-12-02T20:35:55.5794568Z              | % Mutation score |          |           |            |          |          |
+full	UNKNOWN STEP	2026-12-02T20:35:55.5794824Z File         |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+full	UNKNOWN STEP	2026-12-02T20:35:55.5795050Z -------------|--------|---------|----------|-----------|------------|----------|----------|
+full	UNKNOWN STEP	2026-12-02T20:35:55.5795260Z All files    |  82.59 |   88.17 |      823 |        12 |        112 |       64 |        0 |
+full	UNKNOWN STEP	2026-12-02T20:35:55.5795446Z  encoding.ts |  95.35 |   97.62 |       41 |         0 |          1 |        1 |        0 |
+full	UNKNOWN STEP	2026-12-02T20:35:55.5795620Z  parse.ts    |  86.00 |   95.56 |      129 |         0 |          6 |       15 |        0 |
+full	UNKNOWN STEP	2026-12-02T20:35:55.5795791Z  punycode.ts |  73.89 |   82.61 |      121 |        12 |         28 |       19 |        0 |
+full	UNKNOWN STEP	2026-12-02T20:35:55.5795960Z  query.ts    |  85.90 |   88.16 |       67 |         0 |          9 |        2 |        0 |
+full	UNKNOWN STEP	2026-12-02T20:35:55.5796151Z  url.ts      |  75.56 |   89.47 |       68 |         0 |          8 |       14 |        0 |
+full	UNKNOWN STEP	2026-12-02T20:35:55.5796313Z  utils.ts    |  84.47 |   86.87 |      397 |         0 |         60 |       13 |        0 |
+full	UNKNOWN STEP	2026-12-02T20:35:55.5796537Z -------------|--------|---------|----------|-----------|------------|----------|----------|
+full	UNKNOWN STEP	2026-12-02T20:35:55.5797405Z 20:35:55 (2275) INFO JsonReporter Your report can be found at: file:///home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo/reports/ch5/mutation.json
+full	UNKNOWN STEP	2026-12-02T20:35:55.5797888Z 20:35:55 (2275) INFO MutationTestReportHelper Final mutation score of 82.59 is greater than or equal to break threshold 80
+full	UNKNOWN STEP	2026-12-02T20:35:55.5798186Z 20:35:55 (2275) INFO MutationTestExecutor Done in 1 minute and 19 seconds.
+full	UNKNOWN STEP	2026-12-02T20:35:55.7333087Z ##[group]Run actions/cache/save@v6
+full	UNKNOWN STEP	2026-12-02T20:35:55.7333338Z with:
+full	UNKNOWN STEP	2026-12-02T20:35:55.7333533Z   path: reports/ch5/stryker-incremental.json
+full	UNKNOWN STEP	2026-12-02T20:35:55.7333788Z   key: stryker-incremental-46964796850
+full	UNKNOWN STEP	2026-12-02T20:35:55.7334042Z   enableCrossOsArchive: false
+full	UNKNOWN STEP	2026-12-02T20:35:55.7334243Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:35:55.8439555Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo --files-from manifest.txt --use-compress-program zstdmt
+full	UNKNOWN STEP	2026-12-02T20:35:56.5400977Z Sent 78666 of 78666 (100.0%), 0.2 MBs/sec
+full	UNKNOWN STEP	2026-12-02T20:35:57.0392248Z Cache saved with key: stryker-incremental-46964796850
+full	UNKNOWN STEP	2026-12-02T20:35:57.0511441Z ##[group]Run actions/upload-artifact@v7
+full	UNKNOWN STEP	2026-12-02T20:35:57.0511693Z with:
+full	UNKNOWN STEP	2026-12-02T20:35:57.0511872Z   name: mutation-full
+full	UNKNOWN STEP	2026-12-02T20:35:57.0512073Z   path: reports/ch5/mutation.json
+full	UNKNOWN STEP	2026-12-02T20:35:57.0512296Z   if-no-files-found: warn
+full	UNKNOWN STEP	2026-12-02T20:35:57.0512713Z   compression-level: 6
+full	UNKNOWN STEP	2026-12-02T20:35:57.0513016Z   overwrite: false
+full	UNKNOWN STEP	2026-12-02T20:35:57.0513234Z   include-hidden-files: false
+full	UNKNOWN STEP	2026-12-02T20:35:57.0513440Z   archive: true
+full	UNKNOWN STEP	2026-12-02T20:35:57.0513626Z ##[endgroup]
+full	UNKNOWN STEP	2026-12-02T20:35:57.1647838Z With the provided path, there will be 1 file uploaded
+full	UNKNOWN STEP	2026-12-02T20:35:57.1679095Z Artifact name is valid!
+full	UNKNOWN STEP	2026-12-02T20:35:57.1679875Z Root directory input is valid!
+full	UNKNOWN STEP	2026-12-02T20:35:57.7587485Z Uploading artifact: mutation-full.zip
+full	UNKNOWN STEP	2026-12-02T20:35:57.7617003Z Beginning upload of artifact content to blob storage
+full	UNKNOWN STEP	2026-12-02T20:35:58.1235089Z Uploaded bytes 66559
+full	UNKNOWN STEP	2026-12-02T20:35:58.1869522Z Finished uploading artifact content to blob storage!
+full	UNKNOWN STEP	2026-12-02T20:35:58.1870675Z SHA256 digest of uploaded artifact is 90d22e22e1090caa8db17cb790c5608dbfa67a68ca9d4ec6baf877f6a60ac449
+full	UNKNOWN STEP	2026-12-02T20:35:58.1871381Z Finalizing artifact upload
+full	UNKNOWN STEP	2026-12-02T20:35:58.9279590Z Artifact mutation-full successfully finalized. Artifact ID 15652370556
+full	UNKNOWN STEP	2026-12-02T20:35:58.9280738Z Artifact mutation-full has been successfully uploaded! Final size is 66559 bytes. Artifact ID is 15652370556
+full	UNKNOWN STEP	2026-12-02T20:35:58.9283595Z Artifact download URL: https://github.com/qa-gary-parker/poc-mutation-testing-ufo/actions/runs/46964796850/artifacts/15652370556
+full	UNKNOWN STEP	2026-12-02T20:35:58.9441212Z Post job cleanup.
+full	UNKNOWN STEP	2026-12-02T20:35:59.0460649Z Post job cleanup.
+full	UNKNOWN STEP	2026-12-02T20:35:59.1211211Z [command]/usr/bin/git version
+full	UNKNOWN STEP	2026-12-02T20:35:59.1257808Z git version 2.56.1
+full	UNKNOWN STEP	2026-12-02T20:35:59.1285817Z Temporarily overriding HOME='/home/runner/work/_temp/a8f20b1e-5900-4624-9d98-4f46475f1dfe' before making global git config changes
+full	UNKNOWN STEP	2026-12-02T20:35:59.1287107Z Adding repository directory to the temporary git global config as a safe directory
+full	UNKNOWN STEP	2026-12-02T20:35:59.1291105Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo
+full	UNKNOWN STEP	2026-12-02T20:35:59.1323732Z Removing SSH command configuration
+full	UNKNOWN STEP	2026-12-02T20:35:59.1344437Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+full	UNKNOWN STEP	2026-12-02T20:35:59.1358973Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+full	UNKNOWN STEP	2026-12-02T20:35:59.1645583Z Removing HTTP extra header
+full	UNKNOWN STEP	2026-12-02T20:35:59.1655076Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+full	UNKNOWN STEP	2026-12-02T20:35:59.1708739Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+full	UNKNOWN STEP	2026-12-02T20:35:59.2021418Z Removing includeIf entries pointing to credentials config files
+full	UNKNOWN STEP	2026-12-02T20:35:59.2029925Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+full	UNKNOWN STEP	2026-12-02T20:35:59.2061492Z includeif.gitdir:/home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo/.git.path
+full	UNKNOWN STEP	2026-12-02T20:35:59.2063053Z includeif.gitdir:/home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo/.git/worktrees/*.path
+full	UNKNOWN STEP	2026-12-02T20:35:59.2063987Z includeif.gitdir:/github/workspace/.git.path
+full	UNKNOWN STEP	2026-12-02T20:35:59.2064714Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+full	UNKNOWN STEP	2026-12-02T20:35:59.2066894Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo/.git.path
+full	UNKNOWN STEP	2026-12-02T20:35:59.2090658Z /home/runner/work/_temp/git-credentials-2a89640d-05d2-4472-82b0-17ead43c0b94.config
+full	UNKNOWN STEP	2026-12-02T20:35:59.2115274Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-2a89640d\-05d2\-4472\-82b0\-17ead43c0b94\.config
+full	UNKNOWN STEP	2026-12-02T20:35:59.2171792Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo/.git/worktrees/*.path
+full	UNKNOWN STEP	2026-12-02T20:35:59.2187704Z /home/runner/work/_temp/git-credentials-2a89640d-05d2-4472-82b0-17ead43c0b94.config
+full	UNKNOWN STEP	2026-12-02T20:35:59.2203559Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/poc-mutation-testing-ufo/poc-mutation-testing-ufo/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-2a89640d\-05d2\-4472\-82b0\-17ead43c0b94\.config
+full	UNKNOWN STEP	2026-12-02T20:35:59.2239191Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+full	UNKNOWN STEP	2026-12-02T20:35:59.2262170Z /github/runner_temp/git-credentials-2a89640d-05d2-4472-82b0-17ead43c0b94.config
+full	UNKNOWN STEP	2026-12-02T20:35:59.2270446Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-2a89640d\-05d2\-4472\-82b0\-17ead43c0b94\.config
+full	UNKNOWN STEP	2026-12-02T20:35:59.2306637Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+full	UNKNOWN STEP	2026-12-02T20:35:59.2327054Z /github/runner_temp/git-credentials-2a89640d-05d2-4472-82b0-17ead43c0b94.config
+full	UNKNOWN STEP	2026-12-02T20:35:59.2333385Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-2a89640d\-05d2\-4472\-82b0\-17ead43c0b94\.config
+full	UNKNOWN STEP	2026-12-02T20:35:59.2363478Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+full	UNKNOWN STEP	2026-12-02T20:35:59.2593930Z Removing credentials config '/home/runner/work/_temp/git-credentials-2a89640d-05d2-4472-82b0-17ead43c0b94.config'
+full	UNKNOWN STEP	2026-12-02T20:35:59.2720777Z Cleaning up orphan processes
