@@ -1,6 +1,6 @@
 # Chapter 5: the gate and pull request runs
 
-Log lines from two pull request runs of `.github/workflows/mutation.yml`, copied from the Actions logs. Actions deletes logs after 90 days, so the lines are kept here.
+Log lines from two pull request runs of `.github/workflows/mutation.yml`, copied from the Actions logs. Actions deletes logs after 90 days, so the full logs are kept in [`results/ch5-workflow/`](../ch5-workflow/), with the run IDs in `runs.json`.
 
 ## Cold: no baseline in the cache
 
@@ -38,16 +38,11 @@ Run https://github.com/qa-gary-parker/poc-mutation-testing-ufo/actions/runs/4696
 
 ## Gate: break at 90, local
 
-A local run at `17d5d21` with `thresholds.break` raised from 80 to 90, to check that the gate fails. Node 24.14.1, macOS 15.7.4, Apple M4 Max. Config used, not committed:
-
-```js
-import ch5 from './stryker.ch5.config.mjs';
-export default { ...ch5, jsonReporter: { fileName: 'reports/ch5-gate/mutation.json' }, incrementalFile: 'reports/ch5-gate/stryker-incremental.json', thresholds: { ...ch5.thresholds, break: 90 } };
-```
-
-`npx stryker run <that config>` exited 1:
+[`stryker.ch5-gate.config.mjs`](../../stryker.ch5-gate.config.mjs) is the chapter 5 config with `thresholds.break` raised from 80 to 90. A local run on a clean tree exited 1. Full output, exit code and environment: [`results/ch5-gate/`](../ch5-gate/).
 
 ```
-All files    |  82.59 |   88.17 |      823 |        12 |        112 |       64 |        0 |
-12:07:06 (23921) ERROR MutationTestReportHelper Final mutation score 82.59 under breaking threshold 90, setting exit code to 1 (failure).
+All files    |  82.99 |   88.60 |      814 |        25 |        108 |       64 |        0 |
+12:13:20 (36989) ERROR MutationTestReportHelper Final mutation score 82.99 under breaking threshold 90, setting exit code to 1 (failure).
 ```
+
+The local score is 82.99%, not the runner's 82.59%. 25 mutants timed out locally against 12 on the runner, and Stryker counts a timeout as detected.

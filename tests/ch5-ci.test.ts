@@ -85,3 +85,42 @@ describe('chapter 5: the numbers in the post', () => {
     ]) expect(section).toContain(row);
   });
 });
+
+describe('chapter 5: the gate and the workflow runs', () => {
+  const log = (name: string) => readFileSync(`results/ch5-workflow/${name}.log`, 'utf8');
+  const ids = Object.fromEntries(
+    JSON.parse(readFileSync('results/ch5-workflow/runs.json', 'utf8')).map((r: { name: string; databaseId: number }) => [r.name, r.databaseId]),
+  );
+
+  it('fails the build with break at 90', () => {
+    expect(readFileSync('results/ch5-gate/exit-code.txt', 'utf8').trim()).toBe('1');
+    expect(readFileSync('results/ch5-gate/stryker.txt', 'utf8')).toContain(
+      'Final mutation score 82.99 under breaking threshold 90, setting exit code to 1 (failure).',
+    );
+  });
+
+  it('saves the baseline on main, and the PR restores that key', () => {
+    const key = `stryker-incremental-${ids.baseline}`;
+    expect(log('baseline')).toContain(`Cache saved with key: ${key}`);
+    expect(log('pr-warm')).toContain(`Cache restored from key: ${key}`);
+  });
+
+  it('reuses 1004 of 1011 on the warm PR and passes both steps', () => {
+    const pr = log('pr-warm');
+    for (const line of [
+      '1004 of 1011 mutant result(s) are reused.',
+      'Final mutation score of 82.59 is greater than or equal to break threshold 80',
+      'Instrumented 1 source file(s) with 78 mutant(s)',
+      'Final mutation score of 85.90 is greater than or equal to break threshold 80',
+    ]) expect(pr).toContain(line);
+  });
+
+  it('runs all 1011 mutants on the cold PR', () => {
+    const pr = log('pr-cold');
+    for (const line of [
+      'Cache not found for input keys: stryker-incremental-none, stryker-incremental-',
+      'No incremental result file found at reports/ch5/stryker-incremental.json',
+      'Instrumented 6 source file(s) with 1011 mutant(s)',
+    ]) expect(pr).toContain(line);
+  });
+});

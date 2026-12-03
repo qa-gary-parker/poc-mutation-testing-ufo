@@ -74,7 +74,7 @@ Limits: same subject, mutators and commit as chapter 3. Each run takes the CI ru
 
 - StrykerJS 10.1.1, Vitest 4.1.5, Node v24.14.1, ufo at `f06c800`. 3 runs per mode, one per GitHub-hosted runner (Linux x64, 4 CPUs). The 3 runners had 3 CPU models (AMD EPYC 9V45, 9V74, 7763), which is why full spans 70.5 to 107.4 s. Compare modes within a run, not across runs.
 - The changed files score, 85.9%, is for `query.ts` only (78 mutants).
-- A cold PR run with no baseline cache takes the full-run time.
+- A cold PR run with no baseline cache takes the full-run time: it tests all 1011 mutants ([`results/ch5-workflow/pr-cold.log`](results/ch5-workflow/pr-cold.log)).
 - Per run and per mode: [`results/ch5-ci/summary.md`](results/ch5-ci/summary.md).
 - The gate failing at `break` 90, and log lines from a cold and a warm pull request run: [`results/ch5-ci/gate-and-pr-runs.md`](results/ch5-ci/gate-and-pr-runs.md).
 
@@ -85,6 +85,8 @@ Three modes, all on ufo's own suite at `f06c800` with Stryker 10.1.1 ([`stryker.
 - Changed files: `--mutate <files>` mutates only the files a PR changed, and reuses nothing.
 
 The gate is `thresholds.break: 80`. Stryker exits 1 when the score is below it. The baseline score is 82.59%, so 80 leaves 2.59 points of room. With `--mutate`, the score is for the changed files only.
+
+With `break` at 90 ([`stryker.ch5-gate.config.mjs`](stryker.ch5-gate.config.mjs)), a local run scored 82.99% and exited 1: [`results/ch5-gate/`](results/ch5-gate/).
 
 - [`mutation.yml`](.github/workflows/mutation.yml): on a pull request, restores the baseline from the cache that the nightly run saved on `main`, runs incremental, then runs changed files. Nightly (03:17 UTC) and on dispatch, runs full, saves the baseline when the ref is `main`, and uploads `mutation.json`.
 - [`measure-ch5.yml`](.github/workflows/measure-ch5.yml): dispatch only. Three jobs, one per runner. Each job runs `scripts/measure-ch5.mjs run`, which times four modes in order on the same machine and uploads `results/ch5-ci/runs/<run>/`.
@@ -128,6 +130,7 @@ npm test               # checks results/ against the numbers above
 - [`.github/workflows/measure.yml`](.github/workflows/measure.yml): checks `subject/` against ufo at the pinned commit, runs the measures and the tests, and fails if a committed `summary.json` changes or is missing. The chapter 4 job uploads `results/ch4-kills/` as an artifact.
 - [`stryker.ch5.config.mjs`](stryker.ch5.config.mjs), [`.github/workflows/mutation.yml`](.github/workflows/mutation.yml), [`.github/workflows/measure-ch5.yml`](.github/workflows/measure-ch5.yml), [`scripts/measure-ch5.mjs`](scripts/measure-ch5.mjs): chapter 5, described above. Without arguments the script reads the downloaded `results/ch5-ci/runs/<run>/` folders and writes `summary.json` and `summary.md`.
 - `results/ch5-ci/`: `runs/run-1` to `run-3` (the CI artifacts: `env.json`, and `run.json` plus `stryker.txt` per mode), `summary.json`, `summary.md`, and `gate-and-pr-runs.md`.
+- `results/ch5-workflow/`: the logs of the `Mutation` workflow runs (`baseline.log` saves the cache on `main`, `pr-cold.log` and `pr-warm.log` are pull requests), and `runs.json` with their run IDs. `results/ch5-gate/`: the local run with `break` at 90 (`stryker.txt`, `exit-code.txt`, `env.json`).
 - [`tests/ch5-ci.test.ts`](tests/ch5-ci.test.ts): checks the chapter 5 numbers in this README against `summary.json`, and recomputes `summary.json` from the `run.json` files.
 
 ## Pinning
