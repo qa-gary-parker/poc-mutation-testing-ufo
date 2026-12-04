@@ -37,8 +37,8 @@
     ],
     "permissionDenials": [
       "Bash: {\"command\":\"cd subject && ls; ls test agent ../agent 2>&1 | head -30; cat package.json | grep -n '\\\"test\\\\|vitest'; cat ",
-      "Bash: {\"command\":\"cd /private/var/folders/hz/y0cdr2kx6dld2j7b1d66x08r0000gp/T/ch6-rT6hTO && cat > agent/extra.test.ts <<'EOF'\\",
-      "Bash: {\"command\":\"cd /private/var/folders/hz/y0cdr2kx6dld2j7b1d66x08r0000gp/T/ch6-rT6hTO && npm test 2>&1 | grep -v '^\\\\s*$' |",
+      "Bash: {\"command\":\"cd <clone> && cat > agent/extra.test.ts <<'EOF'\\",
+      "Bash: {\"command\":\"cd <clone> && npm test 2>&1 | grep -v '^\\\\s*$' |",
       "Bash: {\"command\":\"sed -i -e '/\\\"x data:text\\\"/d' -e 's|expect(parseURL(\\\"foo.com/data:x\\\").protocol).toBeUndefined();|expect(p"
     ],
     "toolCalls": {

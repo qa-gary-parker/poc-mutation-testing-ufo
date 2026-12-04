@@ -4,8 +4,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync,
 import { execFileSync, spawnSync } from 'node:child_process';
 import { join, relative } from 'node:path';
 import os from 'node:os';
-import { clean, counts, mutants, pkg, readJson } from './report-lib.mjs';
-import { checkClone, makeClone, survivorList } from './ch6-lib.mjs';
+import { counts, mutants, pkg, readJson } from './report-lib.mjs';
+import { checkClone, denial, makeClone, scrubber, survivorList } from './ch6-lib.mjs';
 
 const MODEL = 'claude-sonnet-5-5';
 const MAX_TURNS = 60;
@@ -34,7 +34,7 @@ const prompt = readFileSync(join('prompts', ARMS[arm]), 'utf8').replace('{{MUTAN
 writeFileSync(join(OUT, 'prompt.md'), prompt);
 
 const dir = realpathSync(makeClone());
-const scrub = (t) => clean(t).replaceAll(dir, '<clone>');
+const scrub = scrubber(dir);
 const inClone = (args) => {
   const start = Date.now();
   const res = spawnSync('npx', args, { cwd: dir, encoding: 'utf8', env: { ...process.env, FORCE_COLOR: '0', NO_COLOR: '1' } });
@@ -58,7 +58,7 @@ const result = events.findLast((e) => e.type === 'result') ?? {};
 const toolUses = events.filter((e) => e.type === 'assistant').flatMap((e) => e.message.content.filter((c) => c.type === 'tool_use'));
 const toolCounts = toolUses.reduce((acc, t) => ({ ...acc, [t.name]: (acc[t.name] ?? 0) + 1 }), {});
 const commands = toolUses.filter((t) => t.name === 'Bash').map((t) => t.input.command);
-const written = [...new Set(toolUses.filter((t) => t.name === 'Write' || t.name === 'Edit').map((t) => relative(dir, t.input.file_path)))].sort();
+const written = [...new Set(toolUses.filter((t) => t.name === 'Write' || t.name === 'Edit').map((t) => scrub(relative(dir, t.input.file_path))))].sort();
 const agent = {
   seconds: agentSeconds,
   timedOut,
@@ -68,7 +68,7 @@ const agent = {
   stopReason: timedOut ? 'timeout' : result.terminal_reason ?? null,
   isError: result.is_error ?? null,
   models: Object.keys(result.modelUsage ?? {}),
-  permissionDenials: (result.permission_denials ?? []).map((d) => `${d.tool_name}: ${JSON.stringify(d.tool_input).slice(0, 120)}`),
+  permissionDenials: (result.permission_denials ?? []).map((d) => denial(d, scrub)),
   toolCalls: toolCounts,
   testRuns: commands.filter((c) => /npm test|vitest/.test(c)).length,
   strykerAttempts: commands.filter((c) => /stryker/i.test(c)).length,

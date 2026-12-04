@@ -37,8 +37,8 @@
     ],
     "permissionDenials": [
       "Bash: {\"command\":\"cd subject && ls; ls src test; wc -l src/*.ts; cat package.json | grep -A15 '\\\"scripts\\\"'; ls ../agent 2>&1\"",
-      "Bash: {\"command\":\"cd /private/var/folders/hz/y0cdr2kx6dld2j7b1d66x08r0000gp/T/ch6-l1Ejfl && cat > agent/utils.test.ts <<'EOF'\\",
-      "Bash: {\"command\":\"cd /private/var/folders/hz/y0cdr2kx6dld2j7b1d66x08r0000gp/T/ch6-l1Ejfl && npm test 2>&1 | grep -v '^\\\\s*$' |"
+      "Bash: {\"command\":\"cd <clone> && cat > agent/utils.test.ts <<'EOF'\\",
+      "Bash: {\"command\":\"cd <clone> && npm test 2>&1 | grep -v '^\\\\s*$' |"
     ],
     "toolCalls": {
       "Bash": 10,

@@ -38,7 +38,7 @@
     "permissionDenials": [
       "Bash: {\"command\":\"cd subject/src; for l in 128 199 220 235 236 250 498 625; do echo \\\"== $l\\\"; sed -n \\\"${l}p\\\" utils.ts; done",
       "Bash: {\"command\":\"cd ../..; cat > agent/extra.test.ts <<'EOF'\\nimport { describe, expect, test } from \\\"vitest\\\";\\nimport {\\n ",
-      "Bash: {\"command\":\"cd .. 2>/dev/null; cd /private/var/folders/hz/y0cdr2kx6dld2j7b1d66x08r0000gp/T/ch6-TgEKeP && npm test 2>&1 |",
+      "Bash: {\"command\":\"cd .. 2>/dev/null; cd <clone> && npm test 2>&1 |",
       "Bash: {\"command\":\"sed -i '' -e 's|expect(parseURL(\\\"foo javascript:x\\\").protocol).toBeUndefined();|expect(parseURL(\\\"foo javas"
     ],
     "toolCalls": {

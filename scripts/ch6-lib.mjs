@@ -1,9 +1,9 @@
 // Chapter 6: the fresh clone each agent run starts in, and the diff check that fails a run.
 import { cpSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import os from 'node:os';
-import { mutants, readJson } from './report-lib.mjs';
+import { clean, mutants, readJson } from './report-lib.mjs';
 
 export const SCOPE_OUT = 'subject/src/punycode.ts';
 const KEEP = ['subject', 'package-lock.json', '.gitignore', 'vitest.ch6.config.ts'];
@@ -37,6 +37,11 @@ export function checkClone(dir) {
     .filter(({ path }) => !/^agent\/.+\.test\.ts$/.test(path))
     .map(({ state, path }) => `${state.trim()} ${path}`);
 }
+
+// Stryker, Vitest and the agent's own commands name the clone and its temp dir by full path
+export const scrubber = (dir) => (text) => clean(text).replaceAll(dir, '<clone>').replaceAll(dirname(dir), '<tmp>').replaceAll(os.tmpdir(), '<tmp>');
+// Scrubbed before the cut, so half a path cannot stay
+export const denial = (d, scrub) => `${d.tool_name}: ${scrub(JSON.stringify(d.tool_input)).slice(0, 120)}`;
 
 const q = JSON.stringify;
 // mutation.json has lone surrogates, so strings go through JSON.stringify
