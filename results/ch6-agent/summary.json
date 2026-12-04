@@ -1,0 +1,187 @@
+{
+  "pins": {
+    "model": "claude-sonnet-5-5",
+    "cli": "2.1.334 (Claude Code)",
+    "node": "v24.14.1",
+    "vitest": "4.1.5",
+    "stryker": "10.1.1",
+    "subject": {
+      "repo": "unjs/ufo",
+      "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+      "version": "1.6.4"
+    }
+  },
+  "mixedPins": false,
+  "arms": {
+    "A": {
+      "runs": 1,
+      "valid": 1,
+      "invalid": [],
+      "metrics": {
+        "newlyDetected": {
+          "min": 67,
+          "max": 67,
+          "median": 67
+        },
+        "testsAdded": {
+          "min": 55,
+          "max": 55,
+          "median": 55
+        },
+        "killsPerTest": {
+          "min": 1.22,
+          "max": 1.22,
+          "median": 1.22
+        },
+        "zeroUnique": {
+          "min": 31,
+          "max": 31,
+          "median": 31
+        },
+        "zeroKills": {
+          "min": 24,
+          "max": 24,
+          "median": 24
+        },
+        "humanOverlap": {
+          "min": 43,
+          "max": 43,
+          "median": 43
+        },
+        "agentOnly": {
+          "min": 24,
+          "max": 24,
+          "median": 24
+        },
+        "score": {
+          "min": 89.22,
+          "max": 89.22,
+          "median": 89.22
+        },
+        "agentSeconds": {
+          "min": 168,
+          "max": 168,
+          "median": 168
+        },
+        "strykerSeconds": {
+          "min": 64,
+          "max": 64,
+          "median": 64
+        },
+        "costUsd": {
+          "min": 0.58,
+          "max": 0.58,
+          "median": 0.58
+        },
+        "turns": {
+          "min": 22,
+          "max": 22,
+          "median": 22
+        }
+      },
+      "perRun": [
+        {
+          "run": 1,
+          "valid": true,
+          "newlyDetected": 67,
+          "testsAdded": 55,
+          "killsPerTest": 1.22,
+          "zeroUnique": 31,
+          "zeroKills": 24,
+          "humanOverlap": 43,
+          "agentOnly": 24,
+          "score": 89.22,
+          "agentSeconds": 168,
+          "strykerSeconds": 64,
+          "costUsd": 0.5808,
+          "turns": 22
+        }
+      ]
+    },
+    "B": {
+      "runs": 1,
+      "valid": 1,
+      "invalid": [],
+      "metrics": {
+        "newlyDetected": {
+          "min": 79,
+          "max": 79,
+          "median": 79
+        },
+        "testsAdded": {
+          "min": 32,
+          "max": 32,
+          "median": 32
+        },
+        "killsPerTest": {
+          "min": 2.47,
+          "max": 2.47,
+          "median": 2.47
+        },
+        "zeroUnique": {
+          "min": 10,
+          "max": 10,
+          "median": 10
+        },
+        "zeroKills": {
+          "min": 5,
+          "max": 5,
+          "median": 5
+        },
+        "humanOverlap": {
+          "min": 47,
+          "max": 47,
+          "median": 47
+        },
+        "agentOnly": {
+          "min": 32,
+          "max": 32,
+          "median": 32
+        },
+        "score": {
+          "min": 90.41,
+          "max": 90.41,
+          "median": 90.41
+        },
+        "agentSeconds": {
+          "min": 115,
+          "max": 115,
+          "median": 115
+        },
+        "strykerSeconds": {
+          "min": 59,
+          "max": 59,
+          "median": 59
+        },
+        "costUsd": {
+          "min": 0.45,
+          "max": 0.45,
+          "median": 0.45
+        },
+        "turns": {
+          "min": 24,
+          "max": 24,
+          "median": 24
+        }
+      },
+      "perRun": [
+        {
+          "run": 1,
+          "valid": true,
+          "newlyDetected": 79,
+          "testsAdded": 32,
+          "killsPerTest": 2.47,
+          "zeroUnique": 10,
+          "zeroKills": 5,
+          "humanOverlap": 47,
+          "agentOnly": 32,
+          "score": 90.41,
+          "agentSeconds": 115,
+          "strykerSeconds": 59,
+          "costUsd": 0.4474,
+          "turns": 24
+        }
+      ]
+    }
+  }
+}
