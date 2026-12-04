@@ -36,7 +36,7 @@
       "claude-sonnet-5-5"
     ],
     "permissionDenials": [
-      "Bash: {\"command\":\"mkdir -p /private/var/folders/hz/y0cdr2kx6dld2j7b1d66x08r0000gp/T/ch6-JuEjEM/agent && cd /private/var/folder",
+      "Bash: {\"command\":\"mkdir -p <clone>/agent && cd <clone>",
       "Bash: {\"command\":\"sed -i '' -e 's|expect(parseURL(\\\"x javascript:a\\\").protocol).toBeUndefined();|expect(parseURL(\\\"x javascrip"
     ],
     "toolCalls": {
