@@ -1,0 +1,9 @@
+
+ RUN  v4.1.5 <clone>
+
+
+ Test Files  15 passed (15)
+      Tests  548 passed (548)
+   Start at  12:31:45
+   Duration  564ms (transform 1.00s, setup 0ms, import 1.60s, tests 79ms, environment 1ms)
+
