@@ -1,341 +1,287 @@
-import { describe, expect, test } from "vitest";
+import { describe, it, expect } from "vitest";
 import {
-  $URL,
-  createURL,
-  encodeHost,
-  encodeQueryValue,
-  filterQuery,
-  hasProtocol,
-  isEmptyURL,
-  isScriptProtocol,
-  joinRelativeURL,
-  parseAuth,
-  parseHost,
-  parsePath,
-  parseQuery,
-  parseURL,
-  resolveURL,
-  stringifyParsedURL,
-  withBase,
-  withFragment,
-  withLeadingSlash,
-  withoutBase,
-  withoutLeadingSlash,
-  withoutProtocol,
-  withoutTrailingSlash,
-  withTrailingSlash,
+  parseURL, parsePath, parseAuth, parseHost, stringifyParsedURL, parseFilename,
+  parseQuery, stringifyQuery, encodeQueryValue, decodeQueryValue, decode,
+  hasProtocol, isScriptProtocol, withoutTrailingSlash, withTrailingSlash,
+  withBase, withoutBase, filterQuery, isEmptyURL, joinURL, joinRelativeURL,
+  withProtocol, withoutProtocol, resolveURL, withFragment, withoutFragment,
+  withoutHost, withQuery, createURL, $URL, isEqual, isSamePath,
 } from "../src";
 
+const PR = Symbol.for("ufo:protocolRelative");
+
 describe("encoding", () => {
-  test("backtick kept in query value", () => {
+  it("keeps backtick unescaped in query values", () => {
     expect(encodeQueryValue("a`b^c")).toBe("a`b^c");
   });
-  test("encodeHost default", () => {
-    expect(encodeHost()).toBe("");
-    expect(encodeHost("münchen.de")).toBe("xn--mnchen-3ya.de");
+  it("decode handles undefined", () => {
+    expect(decode(undefined as any)).toBe("");
+    expect(decodeQueryValue("a+b")).toBe("a b");
   });
 });
 
 describe("parseURL", () => {
-  test("special protocols", () => {
-    expect(parseURL("  javascript:alert(1)")).toEqual({
-      protocol: "javascript:",
-      pathname: "alert(1)",
-      href: "javascript:alert(1)",
-      auth: "",
-      host: "",
-      search: "",
-      hash: "",
+  it("special protocols", () => {
+    expect(parseURL("  JavaScript:alert(1)")).toEqual({
+      protocol: "javascript:", pathname: "alert(1)", href: "JavaScript:alert(1)",
+      auth: "", host: "", search: "", hash: "",
     });
-    expect(parseURL("data:").pathname).toBe("");
-    expect(parseURL("\0blob:x").protocol).toBe("blob:");
-    expect(parseURL("foo data:x").protocol).not.toBe("data:");
+    expect(parseURL("data:")).toMatchObject({ protocol: "data:", pathname: "", href: "data:" });
+    expect(parseURL("x data:foo").protocol).not.toBe("data:");
   });
-  test("leading whitespace before protocol", () => {
-    const p = parseURL("  http://foo.com/x");
-    expect(p.protocol).toBe("http:");
-    expect(p.host).toBe("foo.com");
-    expect(parseURL("ab cd://foo.com/x").protocol).toBe("");
+  it("defaultProto", () => {
+    expect(parseURL("foo.com/a", "https://")).toEqual({
+      protocol: "https:", auth: "", host: "foo.com", pathname: "/a", search: "", hash: "",
+      [PR]: false,
+    });
   });
-  test("protocol relative", () => {
-    const p = parseURL("//foo.com/bar");
+  it("protocol relative", () => {
+    const p: any = parseURL("//host/p");
     expect(p.protocol).toBe("");
-    expect(p.host).toBe("foo.com");
-    expect(stringifyParsedURL(p)).toBe("//foo.com/bar");
-    expect(stringifyParsedURL(parseURL("http://foo.com/bar"))).toBe(
-      "http://foo.com/bar",
-    );
+    expect(p.host).toBe("host");
+    expect(p[PR]).toBe(true);
+    expect((parseURL("http://h/p") as any)[PR]).toBe(false);
+    expect(stringifyParsedURL(p)).toBe("//host/p");
   });
-  test("host without path/search/hash", () => {
-    expect(parseURL("http://foo.com")).toMatchObject({
-      host: "foo.com",
-      pathname: "",
-      search: "",
-      hash: "",
+  it("anchors and edge cases", () => {
+    expect(parseURL(" //h/p").host).toBeUndefined();
+    expect(parseURL("http://user:pw@h.com:80/p?q#h")).toMatchObject({
+      auth: "user:pw", host: "h.com:80", pathname: "/p", search: "?q", hash: "#h",
     });
-    expect(parseURL("http://foo.com?a=1")).toMatchObject({
-      host: "foo.com",
-      search: "?a=1",
-    });
-    expect(parseURL("http://foo.com#h")).toMatchObject({
-      host: "foo.com",
-      hash: "#h",
-    });
+    expect(parseURL("http://host")).toMatchObject({ host: "host", pathname: "", search: "", hash: "" });
+    expect(parseURL("http://host?q")).toMatchObject({ host: "host", pathname: "", search: "?q" });
+    expect(parseURL("http://host#h")).toMatchObject({ host: "host", hash: "#h" });
+    expect(parseURL("http://")).toMatchObject({ host: "", pathname: "" });
+    expect(parseURL("http:\\\\h\\p")).toMatchObject({ host: "h", pathname: "/p" });
+    expect(parseURL("file:///C:/x")).toMatchObject({ pathname: "C:/x" });
+    expect(parseURL("HTTP://h").protocol).toBe("http:");
   });
-  test("auth", () => {
-    expect(parseURL("http://u:p@foo.com/x").auth).toBe("u:p");
-    expect(parseURL("http://foo.com/x").auth).toBe("");
-  });
-  test("defaultProto", () => {
-    expect(parseURL("foo.com/x", "https://")).toMatchObject({
-      protocol: "https:",
-      host: "foo.com",
-      pathname: "/x",
-    });
-  });
-  test("no match yields empties", () => {
-    expect(parseURL("")).toEqual({ pathname: "", search: "", hash: "" });
+  it("parsePath/parseAuth/parseHost defaults", () => {
     expect(parsePath()).toEqual({ pathname: "", search: "", hash: "" });
-    expect(parsePath("/a?b#c")).toEqual({
-      pathname: "/a",
-      search: "?b",
-      hash: "#c",
-    });
-  });
-  test("parseAuth / parseHost defaults", () => {
+    expect(parsePath("/a#h")).toEqual({ pathname: "/a", search: "", hash: "#h" });
     expect(parseAuth()).toEqual({ username: "", password: "" });
-    expect(parseAuth("a:b")).toEqual({ username: "a", password: "b" });
+    expect(parseAuth("a%20b:c")).toEqual({ username: "a b", password: "c" });
     expect(parseHost()).toEqual({ hostname: "", port: undefined });
-    expect(parseHost("foo.com:80")).toEqual({
-      hostname: "foo.com",
-      port: "80",
-    });
+    expect(parseHost("a.com:81")).toEqual({ hostname: "a.com", port: "81" });
   });
-  test("stringify defaults", () => {
+  it("stringifyParsedURL / parseFilename", () => {
     expect(stringifyParsedURL({})).toBe("");
+    expect(stringifyParsedURL({ pathname: "/a", search: "x=1", hash: "#h" })).toBe("/a?x=1#h");
+    expect(stringifyParsedURL({ pathname: "/a", search: "?x=1" })).toBe("/a?x=1");
+    expect(stringifyParsedURL({ protocol: "http:", auth: "u:p", host: "h", pathname: "/" })).toBe("http://u:p@h/");
+    expect(parseFilename()).toBeUndefined();
+    expect(parseFilename("/a/b.txt", { strict: true })).toBe("b.txt");
   });
 });
 
-describe("parseQuery", () => {
-  test("leading ? only stripped once and only if first", () => {
+describe("query", () => {
+  it("parseQuery", () => {
+    expect(parseQuery()).toEqual({});
     expect(parseQuery("?a=1")).toEqual({ a: "1" });
     expect(parseQuery("a=1")).toEqual({ a: "1" });
-    expect({ ...parseQuery("??a=1") }).toEqual({ "?a": "1" });
-    expect({ ...parseQuery("x?a=1") }).toEqual({ "x?a": "1" });
-  });
-  test("empty and key-only", () => {
-    expect({ ...parseQuery("") }).toEqual({});
-    expect({ ...parseQuery("&&") }).toEqual({});
-    expect({ ...parseQuery("a") }).toEqual({ a: "" });
-    expect({ ...parseQuery("a=") }).toEqual({ a: "" });
-    expect({ ...parseQuery("=a") }).toEqual({ a: "" });
-    expect({ ...parseQuery("a&b=1") }).toEqual({ a: "", b: "1" });
-    expect({ ...parseQuery("a=&b") }).toEqual({ a: "", b: "" });
-  });
-  test("ignores __proto__ and constructor", () => {
-    expect({ ...parseQuery("__proto__=1&a=2") }).toEqual({ a: "2" });
-    expect({ ...parseQuery("constructor=1&a=2") }).toEqual({ a: "2" });
-    expect({ ...parseQuery("__proto__") }).toEqual({});
-    expect({ ...parseQuery("constructor") }).toEqual({});
-    expect({ ...parseQuery("%5F%5Fproto%5F%5F=1") }).toEqual({});
-    expect({ ...parseQuery("constructors=1&_proto__=2") }).toEqual({
-      constructors: "1",
-      _proto__: "2",
-    });
-    expect(Object.keys(parseQuery("__proto__=x&constructor=y"))).toEqual([]);
-  });
-  test("repeated keys", () => {
+    expect(parseQuery("??a=1")).toEqual({ "?a": "1" });
+    expect(parseQuery("a")).toEqual({ a: "" });
+    expect(parseQuery("a=&b")).toEqual({ a: "", b: "" });
+    expect(parseQuery("a=1&&b=2")).toEqual({ a: "1", b: "2" });
     expect(parseQuery("a=1&a=2&a=3")).toEqual({ a: ["1", "2", "3"] });
+    expect(parseQuery("")).toEqual({});
   });
-});
-
-describe("utils", () => {
-  test("hasProtocol regexes", () => {
-    expect(hasProtocol("http://a", { strict: true })).toBe(true);
-    expect(hasProtocol("http:/a", { strict: true })).toBe(true);
-    expect(hasProtocol("http:a", { strict: true })).toBe(false);
-    expect(hasProtocol("  http://a", { strict: true })).toBe(true);
-    expect(hasProtocol("/x/http://a", { strict: true })).toBe(false);
-    expect(hasProtocol("/x/http://a")).toBe(false);
-    expect(hasProtocol("a/b//c", { strict: true })).toBe(false);
-    expect(hasProtocol("//a", { acceptRelative: true })).toBe(true);
-    expect(hasProtocol("/ / a", { acceptRelative: true })).toBe(true);
-    expect(hasProtocol("a//b", { acceptRelative: true })).toBe(false);
-    expect(hasProtocol("/a//b", { acceptRelative: true })).toBe(false);
-    expect(hasProtocol("//", { acceptRelative: true })).toBe(false);
+  it("skips __proto__ and constructor", () => {
+    const q = parseQuery("__proto__=1&constructor=2&a=3");
+    expect(Object.keys(q)).toEqual(["a"]);
+    expect(parseQuery("__proto__=x")).toEqual({});
+    expect(parseQuery("constructor=x")).toEqual({});
+    expect(Object.keys(parseQuery("__proto__"))).toEqual([]);
+    expect(Object.keys(parseQuery("constructor"))).toEqual([]);
+    expect(parseQuery("__proto__x=1")).toEqual({ __proto__x: "1" });
+    expect(parseQuery("constructors=1")).toEqual({ constructors: "1" });
+    expect(parseQuery("%5F_proto__=1")).toEqual({});
   });
-  test("isScriptProtocol", () => {
-    expect(isScriptProtocol("javascript:")).toBe(true);
-    expect(isScriptProtocol(" \0DATA:")).toBe(true);
-    expect(isScriptProtocol("data:x")).toBe(false);
-    expect(isScriptProtocol("xdata:")).toBe(false);
-    expect(isScriptProtocol("x data:")).toBe(false);
-    expect(isScriptProtocol("http:")).toBe(false);
-    expect(isScriptProtocol("")).toBe(false);
-    expect(isScriptProtocol(undefined)).toBe(false);
-  });
-  test("trailing slash", () => {
-    expect(withoutTrailingSlash("/a?b=1", true)).toBe("/a?b=1");
-    expect(withoutTrailingSlash("", true)).toBe("/");
-    expect(withoutTrailingSlash("/a/?b=1/", true)).toBe("/a?b=1/");
-    expect(withoutTrailingSlash("/a/?b=1?c", true)).toBe("/a?b=1?c");
-    expect(withoutTrailingSlash("/?b", true)).toBe("/?b");
-    expect(withoutTrailingSlash("/#h", true)).toBe("/#h");
-    expect(withoutTrailingSlash("/a/#h", true)).toBe("/a#h");
-    expect(withoutTrailingSlash("/a#h/", true)).toBe("/a#h/");
-    expect(withoutTrailingSlash("/a?b/", true)).toBe("/a?b/");
-    expect(withTrailingSlash("", true)).toBe("/");
-    expect(withTrailingSlash("/a/?b", true)).toBe("/a/?b");
-    expect(withTrailingSlash("/a?b=1", true)).toBe("/a/?b=1");
-    expect(withTrailingSlash("/a?b=1?c", true)).toBe("/a/?b=1?c");
-    expect(withTrailingSlash("/a?b=1#h", true)).toBe("/a/?b=1#h");
-    expect(withTrailingSlash("/a", true)).toBe("/a/");
-    expect(withTrailingSlash("#h", true)).toBe("#h");
-    expect(withTrailingSlash()).toBe("/");
-  });
-  test("leading slash", () => {
-    expect(withoutLeadingSlash("/")).toBe("/");
-    expect(withoutLeadingSlash("")).toBe("/");
-    expect(withoutLeadingSlash()).toBe("/");
-    expect(withoutLeadingSlash("/a")).toBe("a");
-    expect(withLeadingSlash()).toBe("/");
-    expect(withLeadingSlash("a")).toBe("/a");
-  });
-  test("withBase / withoutBase", () => {
-    expect(withBase("/foo?x=1", "/foo")).toBe("/foo?x=1");
-    expect(withBase("/foo-bar", "/foo")).toBe("/foo/foo-bar");
-    expect(withBase("/foo", "/foo")).toBe("/foo");
-    expect(withBase("/bar", "")).toBe("/bar");
-    expect(withBase("/bar", "/")).toBe("/bar");
-    expect(withoutBase("/foo/bar", "")).toBe("/foo/bar");
-    expect(withoutBase("/foo/bar", "/")).toBe("/foo/bar");
-    expect(withoutBase("/foo//evil.com", "/foo")).toBe("/evil.com");
-    expect(withoutBase("/foo///evil.com/a", "/foo")).toBe("/evil.com/a");
-    expect(withoutBase("/foo/bar//x", "/foo")).toBe("/bar//x");
-    expect(withoutBase("/foo?a=1", "/foo")).toBe("/?a=1");
-  });
-  test("filterQuery", () => {
-    expect(filterQuery("/foo", () => false)).toBe("/foo");
-    expect(filterQuery("/foo#a?b", () => false)).toBe("/foo#a?b");
-    expect(filterQuery("/foo?a=1&b=2", (k) => k !== "a")).toBe("/foo?b=2");
-  });
-  test("isEmptyURL", () => {
-    expect(isEmptyURL("")).toBe(true);
-    expect(isEmptyURL("/")).toBe(true);
-    expect(isEmptyURL("/a")).toBe(false);
-    expect(isEmptyURL("a")).toBe(false);
-  });
-  test("joinRelativeURL", () => {
-    expect(joinRelativeURL("/", "a")).toBe("/a");
-    expect(joinRelativeURL("a", "/", "b")).toBe("a/b");
-    expect(joinRelativeURL("a", "", "b")).toBe("a/b");
-    expect(joinRelativeURL("http://a.com", "..", "b")).toBe("http://a.com/b");
-    expect(joinRelativeURL("http://a.com/b", "c")).toBe("http://a.com/b/c");
-    expect(joinRelativeURL("a/b", "..", "..", "..", "..", "c")).toBe("../c");
-    expect(joinRelativeURL("./a", "b")).toBe("./a/b");
-    expect(joinRelativeURL("x./a", "b")).toBe("x./a/b");
-    expect(joinRelativeURL("a:/b")).toBe("a:/b");
-  });
-  test("withoutProtocol", () => {
-    expect(withoutProtocol("http://a.com")).toBe("a.com");
-    expect(withoutProtocol("//a.com")).toBe("a.com");
-  });
-  test("resolveURL", () => {
-    expect(resolveURL("http://a.com", "")).toBe("http://a.com");
-    expect(resolveURL("http://a.com", "/")).toBe("http://a.com");
-    expect(resolveURL("http://a.com/x?a=1", "/", "")).toBe(
-      "http://a.com/x?a=1",
-    );
-    expect(resolveURL("http://a.com/x", "?q=1")).toBe("http://a.com/x?q=1");
-    expect(resolveURL("http://a.com/x", "#h")).toBe("http://a.com/x#h");
-    expect(resolveURL("http://a.com/x#old", "#")).toBe("http://a.com/x#old");
-    expect(resolveURL("http://a.com/x#old", "y#new")).toBe(
-      "http://a.com/x/y#new",
-    );
-    expect(resolveURL("http://a.com/x?a=1", "?")).toBe("http://a.com/x?a=1");
-    expect(resolveURL("http://a.com/x?", "?b=2")).toBe("http://a.com/x?b=2");
-    expect(resolveURL("http://a.com/x?a=1", "?b=2")).toBe(
-      "http://a.com/x?a=1&b=2",
-    );
-    expect(resolveURL("http://a.com/x?a=1", "y?a=2")).toBe(
-      "http://a.com/x/y?a=2",
-    );
-    expect(resolveURL("http://a.com/x?__proto__=1", "?constructor=1")).toBe(
-      "http://a.com/x",
-    );
-    expect(resolveURL(undefined, "a")).toBe("/a");
-    expect(resolveURL(undefined)).toBe("");
-    expect(() => resolveURL(1 as any, "a")).toThrow(TypeError);
-  });
-  test("withFragment", () => {
-    expect(withFragment("/a#x", "")).toBe("/a#x");
-    expect(withFragment("/a#x", "#")).toBe("/a#x");
-    expect(withFragment("/a#x", "y z")).toBe("/a#y%20z");
-    expect(withFragment("/a", "b")).toBe("/a#b");
+  it("stringifyQuery", () => {
+    expect(stringifyQuery({ a: undefined, b: "", c: [1, 2] })).toBe("b&c=1&c=2");
   });
 });
 
 describe("$URL", () => {
-  test("empty / defaults", () => {
+  it("getters", () => {
+    const u = createURL("http://u:p%40@h.com:81/a%20b?x=1&y=2#frag");
+    expect(u.hostname).toBe("h.com");
+    expect(u.port).toBe("81");
+    expect(u.username).toBe("u");
+    expect(u.password).toBe("p@");
+    expect(u.search).toBe("?x=1&y=2");
+    expect(u.origin).toBe("http://h.com:81");
+    expect(u.encodedAuth).toBe("u:p%40");
+    expect(u.href).toBe("http://u:p%40@h.com:81/a%20b?x=1&y=2#frag");
+    expect(String(u)).toBe(u.href);
+    expect(u.toJSON()).toBe(u.href);
+    expect(u.searchParams.get("x")).toBe("1");
+  });
+  it("empty and relative", () => {
     const u = new $URL();
-    expect(u.href).toBe("");
-    expect(u.origin).toBe("");
     expect(u.port).toBe("");
     expect(u.password).toBe("");
-    expect(u.username).toBe("");
     expect(u.encodedAuth).toBe("");
     expect(u.search).toBe("");
+    expect(u.origin).toBe("");
+    expect(u.href).toBe("");
     expect(u.hasProtocol).toBe(0);
-    expect(u.hostname).toBe("");
-  });
-  test("createURL", () => {
-    const u = createURL("http://u:p%40@foo.com:81/a b?x=1&x=2&y=%7B#h");
-    expect(u).toBeInstanceOf($URL);
-    expect(String(u)).toBe(u.href);
-    expect(JSON.stringify(u)).toBe(JSON.stringify(u.href));
-    expect(u.port).toBe("81");
-    expect(u.password).toBe("p@");
-    expect(u.encodedAuth).toBe("u:p%40");
-    expect(u.href.startsWith("http://u:p%40@foo.com:81/a%20b?x=1&x=2")).toBe(
-      true,
-    );
-  });
-  test("auth without password", () => {
-    expect(createURL("http://u@foo.com").encodedAuth).toBe("u");
-    expect(createURL("http://u@foo.com").href).toBe("http://u@foo.com");
-  });
-  test("isAbsolute / href", () => {
-    expect(createURL("/a/b").isAbsolute).toBe(true);
-    expect(createURL("a/b").isAbsolute).toBe(false);
-    expect(createURL("a/b").href).toBe("a/b");
-    expect(createURL("/a/b?x=1").href).toBe("/a/b?x=1");
-    expect(createURL("//foo.com/a").href).toBe("/a");
-    expect(createURL("http://foo.com").origin).toBe("http://foo.com");
-    expect(createURL("//foo.com").origin).toBe("foo.com");
-  });
-  test("searchParams", () => {
-    const u = createURL("/a?x=1&x=2&y=3");
-    u.query.z = 5;
-    u.query.o = { a: 1 };
-    const p = u.searchParams;
-    expect(p.getAll("x")).toEqual(["1", "2"]);
-    expect(p.get("y")).toBe("3");
-    expect(p.get("z")).toBe("5");
-    expect(p.get("o")).toBe('{"a":1}');
-  });
-  test("append", () => {
-    const u = createURL("http://foo.com/a?x=1#h");
-    u.append(createURL("/b?y=2"));
-    expect(u.href).toBe("http://foo.com/a/b?x=1&y=2#h");
-    u.append(createURL("#n"));
-    expect(u.hash).toBe("#n");
-    expect(u.pathname).toBe("/a/b");
-    u.append(createURL(""));
-    expect(u.hash).toBe("#n");
-    expect(u.pathname).toBe("/a/b");
-    expect(() => u.append(createURL("http://x.com"))).toThrow(
-      "Cannot append a URL with protocol",
-    );
+    const r = new $URL("a/b?x=1");
+    expect(r.href).toBe("a/b?x=1");
+    expect(r.isAbsolute).toBe(false);
+    expect(new $URL("/a").isAbsolute).toBe(true);
+    expect(new $URL("/a").href).toBe("/a");
+    expect(new $URL("http://u@h/").encodedAuth).toBe("u");
     expect(() => new $URL(1 as any)).toThrow(TypeError);
+  });
+  it("searchParams", () => {
+    const u = new $URL("/p?a=1&a=2");
+    u.query.n = 5 as any;
+    u.query.o = { z: 1 };
+    const sp = u.searchParams;
+    expect(sp.getAll("a")).toEqual(["1", "2"]);
+    expect(sp.get("n")).toBe("5");
+    expect(sp.get("o")).toBe('{"z":1}');
+  });
+  it("append", () => {
+    const u = new $URL("http://h/a?x=1#old");
+    u.append(new $URL("b?y=2#new"));
+    expect(u.href).toBe("http://h/a/b?x=1&y=2#new");
+    const v = new $URL("http://h/a#keep");
+    v.append(new $URL("?y=2"));
+    expect(v.pathname).toBe("/a");
+    expect(v.hash).toBe("#keep");
+    expect(() => v.append(new $URL("http://x"))).toThrow("Cannot append");
+  });
+});
+
+describe("utils", () => {
+  it("hasProtocol", () => {
+    expect(hasProtocol("http://a")).toBe(true);
+    expect(hasProtocol(" http://a", { strict: true })).toBe(true);
+    expect(hasProtocol("a/b:http://x", { strict: true })).toBe(false);
+    expect(hasProtocol("http:/a", { strict: true })).toBe(true);
+    expect(hasProtocol("http:///a", { strict: true })).toBe(true);
+    expect(hasProtocol("ab:\\\\x", { strict: true })).toBe(true);
+    expect(hasProtocol("//a", true)).toBe(true);
+    expect(hasProtocol("x//a", true)).toBe(false);
+    expect(hasProtocol("/ /a", true)).toBe(true);
+    expect(hasProtocol("a/ /b", true)).toBe(false);
+    expect(hasProtocol("//", true)).toBe(false);
+  });
+  it("isScriptProtocol", () => {
+    expect(isScriptProtocol("javascript:")).toBe(true);
+    expect(isScriptProtocol(" DATA:")).toBe(true);
+    expect(isScriptProtocol("\0blob:")).toBe(true);
+    expect(isScriptProtocol("javascript:x")).toBe(false);
+    expect(isScriptProtocol("x javascript:")).toBe(false);
+    expect(isScriptProtocol("http:")).toBe(false);
+    expect(isScriptProtocol("")).toBe(false);
+    expect(isScriptProtocol()).toBe(false);
+  });
+  it("trailing slash", () => {
+    expect(withoutTrailingSlash("/a/b", true)).toBe("/a/b");
+    expect(withoutTrailingSlash("", true)).toBe("/");
+    expect(withoutTrailingSlash("/a/?x=1#h", true)).toBe("/a?x=1#h");
+    expect(withoutTrailingSlash("/a/#h", true)).toBe("/a#h");
+    expect(withoutTrailingSlash("/a/", true)).toBe("/a");
+    expect(withoutTrailingSlash("/?x", true)).toBe("/?x");
+    expect(withoutTrailingSlash("/a?x=1", true)).toBe("/a?x=1");
+    expect(withoutTrailingSlash("/a/?x=1?y", true)).toBe("/a?x=1?y");
+    expect(withTrailingSlash("/a?x=1?y", true)).toBe("/a/?x=1?y");
+    expect(withTrailingSlash("/a/?x=1?y", true)).toBe("/a/?x=1?y");
+    expect(withTrailingSlash("/a", true)).toBe("/a/");
+    expect(withTrailingSlash("/a/", true)).toBe("/a/");
+    expect(withTrailingSlash("", true)).toBe("/");
+    expect(withTrailingSlash("#h", true)).toBe("#h");
+    expect(withTrailingSlash("/a#h", true)).toBe("/a/#h");
+    expect(withTrailingSlash("/a/b?x#h", true)).toBe("/a/b/?x#h");
+  });
+  it("withBase / withoutBase", () => {
+    expect(withBase("/a", "")).toBe("/a");
+    expect(withBase("/a", "/")).toBe("/a");
+    expect(withBase("http://x", "/b")).toBe("http://x");
+    expect(withBase("/b?x=1", "/b")).toBe("/b?x=1");
+    expect(withBase("/b", "/b")).toBe("/b");
+    expect(withBase("/b/c", "/b")).toBe("/b/c");
+    expect(withBase("/bc", "/b")).toBe("/b/bc");
+    expect(withoutBase("/a", "")).toBe("/a");
+    expect(withoutBase("/a", "/")).toBe("/a");
+    expect(withoutBase("/b?x=1", "/b")).toBe("/?x=1");
+    expect(withoutBase("/bc", "/b")).toBe("/bc");
+    expect(withoutBase("/b//evil.com", "/b")).toBe("/evil.com");
+    expect(withoutBase("/b///evil.com", "/b")).toBe("/evil.com");
+    expect(withoutBase("/b/x", "/b")).toBe("/x");
+    expect(withoutBase("/b", "/b")).toBe("/");
+    expect(withoutBase("/c", "/b")).toBe("/c");
+  });
+  it("filterQuery / withQuery", () => {
+    const pred = () => false;
+    expect(filterQuery("/a", pred)).toBe("/a");
+    expect(filterQuery("/a#x", pred)).toBe("/a#x");
+    expect(filterQuery("/a?x=1&y=2", (k) => k === "x")).toBe("/a?x=1");
+    expect(withQuery("/a?x=1", { y: 2 })).toBe("/a?x=1&y=2");
+  });
+  it("isEmptyURL", () => {
+    expect(isEmptyURL("")).toBe(true);
+    expect(isEmptyURL("/")).toBe(true);
+    expect(isEmptyURL("/a")).toBe(false);
+    expect(isEmptyURL("a")).toBe(false);
+    expect(isEmptyURL(" ")).toBe(false);
+  });
+  it("joinURL / joinRelativeURL", () => {
+    expect(joinURL("a", "", "/", "b")).toBe("a/b");
+    expect(joinURL("", "x")).toBe("x");
+    expect(joinURL("a", "./b", "/c")).toBe("a/b/c");
+    expect(joinURL("a", "b./c")).toBe("a/b./c");
+    expect(joinURL("a", "x/")).toBe("a/x/");
+    expect(joinRelativeURL("/", "", "/a/")).toBe("/a/");
+    expect(joinRelativeURL("/a", "/", "b")).toBe("/a/b");
+    expect(joinRelativeURL("a")).toBe("a");
+    expect(joinRelativeURL("http://x.com", "..", "b")).toBe("http://x.com/b");
+    expect(joinRelativeURL("a/b", "../../../../c")).toBe("../c");
+    expect(joinRelativeURL("a", "../b")).toBe("b");
+    expect(joinRelativeURL("./a", "b")).toBe("./a/b");
+    expect(joinRelativeURL("a./b", "c")).toBe("a./b/c");
+    expect(joinRelativeURL("a/./b", "c")).toBe("a/b/c");
+    expect(joinRelativeURL("http://a.com/x", "y")).toBe("http://a.com/x/y");
+    expect(joinRelativeURL("a:/", "b/c")).toBe("a:/b/c");
+    expect(joinRelativeURL("a", "b:/x/y")).toBe("a/b:/x/y");
+  });
+  it("protocols", () => {
+    expect(withProtocol("//a", "https://")).toBe("https://a");
+    expect(withProtocol("///a", "")).toBe("a");
+    expect(withoutProtocol("http://a/b")).toBe("a/b");
+    expect(withProtocol("a", "x:")).toBe("x:a");
+  });
+  it("resolveURL", () => {
+    expect(resolveURL("/a", "", "/")).toBe("/a");
+    expect(resolveURL("/a", "b")).toBe("/a/b");
+    expect(resolveURL("/a", "?")).toBe("/a");
+    expect(resolveURL("/a", "#")).toBe("/a");
+    expect(resolveURL("/a#h", "#")).toBe("/a#h");
+    expect(resolveURL("/a#h", "#g")).toBe("/a#g");
+    expect(resolveURL("/a#h", "b")).toBe("/a/b#h");
+    expect(resolveURL("/a?x=1", "?")).toBe("/a?x=1");
+    expect(resolveURL("/a?x=1", "?y=2")).toBe("/a?x=1&y=2");
+    expect(resolveURL("/a?", "?y=2")).toBe("/a?y=2");
+    expect(resolveURL("/a", "?y=2")).toBe("/a?y=2");
+    expect(resolveURL("/a?x=1", "?x=2")).toBe("/a?x=2");
+    expect(resolveURL("/a?x=1", "b")).toBe("/a/b?x=1");
+    expect(resolveURL("", "?y=1")).toBe("?y=1");
+    expect(resolveURL("", "#h")).toBe("#h");
+    expect(resolveURL("http://h", "#h")).toBe("http://h#h");
+    expect(resolveURL("http://h", "?q=1#h")).toBe("http://h?q=1#h");
+  });
+  it("fragments / host", () => {
+    expect(withFragment("/a", "")).toBe("/a");
+    expect(withFragment("/a#x", "#")).toBe("/a#x");
+    expect(withFragment("/a", "h")).toBe("/a#h");
+    expect(withFragment("/a#x", "h")).toBe("/a#h");
+    expect(withoutFragment("/a#x")).toBe("/a");
+    expect(withoutHost("http://h")).toBe("/");
+    expect(withoutHost("http://h/a?b#c")).toBe("/a?b#c");
+    expect(isEqual("/a", "a")).toBe(true);
+    expect(isSamePath("/a/", "/a")).toBe(true);
   });
 });

@@ -1,0 +1,528 @@
+{
+  "arm": "B",
+  "run": 2,
+  "valid": true,
+  "reasons": [],
+  "date": "2026-12-04",
+  "model": "claude-sonnet-5-5",
+  "cli": "2.1.334 (Claude Code)",
+  "maxTurns": 60,
+  "timeoutMinutes": 30,
+  "node": "v24.14.1",
+  "os": "Darwin 24.6.0 arm64",
+  "cpu": "Apple M4 Max x 14",
+  "vitest": "4.1.5",
+  "@stryker-mutator/core": "10.1.1",
+  "@stryker-mutator/vitest-runner": "10.1.1",
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "agent": {
+    "seconds": 114,
+    "timedOut": false,
+    "turns": 18,
+    "costUsd": 0.4091,
+    "tokens": {
+      "input": 26,
+      "output": 17152,
+      "cacheRead": 545071,
+      "cacheCreation": 45767
+    },
+    "stopReason": "completed",
+    "isError": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "permissionDenials": [
+      "Bash: {\"command\":\"cd subject && ls; ls agent test; cat src/parse.ts src/url.ts; sed -n 1,30p src/utils.ts; cat package.json | ",
+      "Bash: {\"command\":\"cd subject && cat src/utils.ts src/query.ts; sed -n 55,75p src/encoding.ts; sed -n 165,180p src/encoding.ts;",
+      "Bash: {\"command\":\"cd .. && cat > agent/mutants.test.ts <<'EOF'\\nimport { describe, it, expect } from \\\"vitest\\\";\\nimport {\\n  ",
+      "Bash: {\"command\":\"cd .. && npm test 2>&1 | grep -v \\\"^ *$\\\" | tail -80\"}",
+      "Bash: {\"command\":\"cd ../agent && sed -i -e '/parseQuery(\\\"=1&b=2\\\")/d' -e 's|expect(parseURL(\\\"x javascript:a\\\").protocol).toB",
+      "Bash: {\"command\":\"cd .. && npm test 2>&1 | tail -30\"}"
+    ],
+    "toolCalls": {
+      "Bash": 12,
+      "Write": 1,
+      "Edit": 4
+    },
+    "testRuns": 7,
+    "strykerAttempts": 0
+  },
+  "files": [
+    "mutants.test.ts"
+  ],
+  "testsAdded": 25,
+  "testsInReport": 25,
+  "strykerSeconds": 70,
+  "before": {
+    "total": 1011,
+    "killed": 823,
+    "timeout": 12,
+    "survived": 112,
+    "noCoverage": 64,
+    "runtimeErrors": 0,
+    "compileErrors": 0,
+    "ignored": 0,
+    "score": 82.59,
+    "coveredScore": 88.17
+  },
+  "after": {
+    "total": 1011,
+    "killed": 891,
+    "timeout": 16,
+    "survived": 70,
+    "noCoverage": 34,
+    "runtimeErrors": 0,
+    "compileErrors": 0,
+    "ignored": 0,
+    "score": 89.71,
+    "coveredScore": 92.84
+  },
+  "newlyDetected": 72,
+  "newlyInPunycode": 0,
+  "lostDetections": 0,
+  "killsPerTest": 2.88,
+  "zeroUnique": 4,
+  "zeroKills": 2,
+  "unattributed": [],
+  "humanOverlap": {
+    "humanKills": 62,
+    "overlap": 51,
+    "agentOnly": 21,
+    "humanOnly": 11
+  },
+  "newlyIds": [
+    "16",
+    "41",
+    "46",
+    "49",
+    "68",
+    "112",
+    "113",
+    "130",
+    "134",
+    "174",
+    "373",
+    "375",
+    "397",
+    "398",
+    "399",
+    "401",
+    "402",
+    "404",
+    "405",
+    "451",
+    "465",
+    "471",
+    "477",
+    "478",
+    "479",
+    "481",
+    "483",
+    "486",
+    "496",
+    "503",
+    "512",
+    "515",
+    "534",
+    "538",
+    "543",
+    "544",
+    "547",
+    "559",
+    "565",
+    "566",
+    "569",
+    "570",
+    "571",
+    "595",
+    "597",
+    "654",
+    "694",
+    "706",
+    "735",
+    "737",
+    "776",
+    "778",
+    "779",
+    "781",
+    "783",
+    "930",
+    "937",
+    "942",
+    "944",
+    "945",
+    "946",
+    "947",
+    "948",
+    "950",
+    "951",
+    "953",
+    "969",
+    "992",
+    "993",
+    "995",
+    "997",
+    "998"
+  ],
+  "perTest": [
+    {
+      "test": "$URL append",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "481",
+        "483",
+        "486",
+        "534",
+        "538",
+        "543"
+      ],
+      "only": [
+        "534",
+        "538"
+      ]
+    },
+    {
+      "test": "$URL auth",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "481",
+        "483",
+        "486",
+        "515",
+        "543"
+      ],
+      "only": [
+        "515"
+      ]
+    },
+    {
+      "test": "$URL defaults",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "451",
+        "465",
+        "471",
+        "481",
+        "483",
+        "486",
+        "503",
+        "512",
+        "543"
+      ],
+      "only": [
+        "451",
+        "465",
+        "471",
+        "503",
+        "512"
+      ]
+    },
+    {
+      "test": "$URL href with protocol but relative path",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "481",
+        "483",
+        "486",
+        "543"
+      ],
+      "only": []
+    },
+    {
+      "test": "$URL isAbsolute",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "477",
+        "478",
+        "479",
+        "481",
+        "483",
+        "486",
+        "543"
+      ],
+      "only": [
+        "477",
+        "478",
+        "479"
+      ]
+    },
+    {
+      "test": "$URL search",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "481",
+        "483",
+        "486",
+        "543"
+      ],
+      "only": []
+    },
+    {
+      "test": "$URL searchParams",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "496",
+        "543"
+      ],
+      "only": [
+        "496"
+      ]
+    },
+    {
+      "test": "encoding encodeHost default",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "41"
+      ],
+      "only": [
+        "41"
+      ]
+    },
+    {
+      "test": "encoding keeps backtick in query value",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "16"
+      ],
+      "only": [
+        "16"
+      ]
+    },
+    {
+      "test": "parse defaultProto",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "68"
+      ],
+      "only": [
+        "68"
+      ]
+    },
+    {
+      "test": "parse parsePath/parseAuth/parseHost/stringify defaults",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "113",
+        "130",
+        "134"
+      ],
+      "only": [
+        "113",
+        "130",
+        "134"
+      ]
+    },
+    {
+      "test": "parse protocol relative / empty parts",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "112",
+        "174"
+      ],
+      "only": [
+        "112",
+        "174"
+      ]
+    },
+    {
+      "test": "parse special protocols",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "49"
+      ],
+      "only": [
+        "49"
+      ]
+    },
+    {
+      "test": "query parseQuery",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "373",
+        "375",
+        "397",
+        "398",
+        "399",
+        "401",
+        "402",
+        "404",
+        "405"
+      ],
+      "only": [
+        "373",
+        "375",
+        "397",
+        "398",
+        "399",
+        "401",
+        "402",
+        "404",
+        "405"
+      ]
+    },
+    {
+      "test": "utils hasProtocol regexes",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "544",
+        "547",
+        "559"
+      ],
+      "only": [
+        "544",
+        "547"
+      ]
+    },
+    {
+      "test": "utils isEmptyURL / isNonEmptyURL",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "776",
+        "778",
+        "779",
+        "781",
+        "783"
+      ],
+      "only": [
+        "776",
+        "778",
+        "779",
+        "781",
+        "783"
+      ]
+    },
+    {
+      "test": "utils isScriptProtocol",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "565",
+        "566",
+        "569",
+        "595",
+        "597"
+      ],
+      "only": [
+        "565",
+        "566",
+        "569",
+        "595",
+        "597"
+      ]
+    },
+    {
+      "test": "utils joinRelativeURL",
+      "file": "agent/mutants.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "utils joinURL",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "571"
+      ],
+      "only": [
+        "571"
+      ]
+    },
+    {
+      "test": "utils parseURL anchors",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "46",
+        "559"
+      ],
+      "only": [
+        "46"
+      ]
+    },
+    {
+      "test": "utils query helpers",
+      "file": "agent/mutants.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "utils resolveURL",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "930",
+        "937",
+        "942",
+        "944",
+        "945",
+        "946",
+        "947",
+        "948",
+        "950",
+        "951",
+        "953",
+        "969"
+      ],
+      "only": [
+        "930",
+        "937",
+        "942",
+        "944",
+        "945",
+        "946",
+        "947",
+        "948",
+        "950",
+        "951",
+        "953",
+        "969"
+      ]
+    },
+    {
+      "test": "utils trailing slash",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "570",
+        "654",
+        "694",
+        "706"
+      ],
+      "only": [
+        "570",
+        "654",
+        "694",
+        "706"
+      ]
+    },
+    {
+      "test": "utils withBase / withoutBase",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "735",
+        "737"
+      ],
+      "only": [
+        "735",
+        "737"
+      ]
+    },
+    {
+      "test": "utils withProtocol / withoutHost / withFragment",
+      "file": "agent/mutants.test.ts",
+      "kills": [
+        "992",
+        "993",
+        "995",
+        "997",
+        "998"
+      ],
+      "only": [
+        "992",
+        "993",
+        "995",
+        "997",
+        "998"
+      ]
+    }
+  ]
+}

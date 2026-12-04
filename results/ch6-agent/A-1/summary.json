@@ -3,7 +3,7 @@
   "run": 1,
   "valid": true,
   "reasons": [],
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "model": "claude-sonnet-5-5",
   "cli": "2.1.334 (Claude Code)",
   "maxTurns": 60,
@@ -20,15 +20,15 @@
     "version": "1.6.4"
   },
   "agent": {
-    "seconds": 168,
+    "seconds": 175,
     "timedOut": false,
-    "turns": 22,
-    "costUsd": 0.5808,
+    "turns": 18,
+    "costUsd": 0.5706,
     "tokens": {
-      "input": 20,
-      "output": 31321,
-      "cacheRead": 344064,
-      "cacheCreation": 58294
+      "input": 22,
+      "output": 30645,
+      "cacheRead": 477010,
+      "cacheCreation": 54089
     },
     "stopReason": "completed",
     "isError": false,
@@ -36,26 +36,26 @@
       "claude-sonnet-5-5"
     ],
     "permissionDenials": [
-      "Bash: {\"command\":\"cd subject && ls; cat package.json | grep -A15 '\\\"scripts\\\"'; ls src test ../agent 2>&1; wc -l src/*.ts; cat",
-      "Bash: {\"command\":\"cd subject && ls && ls src test ../agent; wc -l src/*.ts\"}",
-      "Bash: {\"command\":\"cat > agent/extra.test.ts <<'EOF'\\nimport { describe, expect, it } from \\\"vitest\\\";\\nimport {\\n  cleanDouble",
-      "Bash: {\"command\":\"f=agent/extra.test.ts\\nsed -i '' \\\\\\n -e 's|expect(hasTrailingSlash(\\\"/a?q=/\\\", true)).toBe(false);|expect(h"
+      "Bash: {\"command\":\"cd subject && ls; cat package.json | grep -A15 '\\\"scripts\\\"'; wc -l src/*.ts; ls test agent ../agent 2>&1 | ",
+      "Bash: {\"command\":\"cd /private/var/folders/hz/y0cdr2kx6dld2j7b1d66x08r0000gp/T/ch6-Gu6vno && cat > agent/extra.test.ts <<'EOF'\\",
+      "Bash: {\"command\":\"cd /private/var/folders/hz/y0cdr2kx6dld2j7b1d66x08r0000gp/T/ch6-Gu6vno && npm test 2>&1 | grep -v \\\"^$\\\" | h",
+      "Bash: {\"command\":\"cd /private/var/folders/hz/y0cdr2kx6dld2j7b1d66x08r0000gp/T/ch6-Gu6vno && npm test > /tmp/out.txt 2>&1; head",
+      "Bash: {\"command\":\"sed -i -e '/hasTrailingSlash(\\\"\\\\/a?x=\\\\/\\\", true)/d' -e '/withoutTrailingSlash(\\\"\\\\/a?x=\\\\/\\\", true)/d' -e "
     ],
     "toolCalls": {
-      "Bash": 8,
-      "Read": 6,
+      "Bash": 10,
       "Write": 1,
       "Edit": 6
     },
-    "testRuns": 6,
+    "testRuns": 8,
     "strykerAttempts": 0
   },
   "files": [
     "extra.test.ts"
   ],
-  "testsAdded": 55,
-  "testsInReport": 55,
-  "strykerSeconds": 64,
+  "testsAdded": 60,
+  "testsInReport": 60,
+  "strykerSeconds": 84,
   "before": {
     "total": 1011,
     "killed": 823,
@@ -70,27 +70,27 @@
   },
   "after": {
     "total": 1011,
-    "killed": 886,
+    "killed": 884,
     "timeout": 16,
-    "survived": 77,
-    "noCoverage": 32,
+    "survived": 80,
+    "noCoverage": 31,
     "runtimeErrors": 0,
     "compileErrors": 0,
     "ignored": 0,
-    "score": 89.22,
-    "coveredScore": 92.13
+    "score": 89.02,
+    "coveredScore": 91.84
   },
-  "newlyDetected": 67,
+  "newlyDetected": 65,
   "newlyInPunycode": 0,
   "lostDetections": 0,
-  "killsPerTest": 1.22,
-  "zeroUnique": 31,
-  "zeroKills": 24,
+  "killsPerTest": 1.08,
+  "zeroUnique": 37,
+  "zeroKills": 34,
   "unattributed": [],
   "humanOverlap": {
     "humanKills": 62,
     "overlap": 43,
-    "agentOnly": 24,
+    "agentOnly": 22,
     "humanOnly": 19
   },
   "newlyIds": [
@@ -123,13 +123,11 @@
     "483",
     "486",
     "496",
-    "503",
     "512",
     "515",
-    "522",
-    "534",
     "538",
     "543",
+    "565",
     "566",
     "569",
     "570",
@@ -138,6 +136,7 @@
     "597",
     "654",
     "694",
+    "700",
     "706",
     "707",
     "735",
@@ -147,7 +146,6 @@
     "779",
     "781",
     "783",
-    "835",
     "930",
     "937",
     "942",
@@ -164,104 +162,89 @@
   ],
   "perTest": [
     {
-      "test": "$URL / createURL append",
+      "test": "$URL append",
       "file": "agent/extra.test.ts",
       "kills": [
-        "534",
-        "538",
-        "543"
+        "538"
       ],
       "only": [
-        "534",
         "538"
       ]
     },
     {
-      "test": "$URL / createURL auth",
+      "test": "$URL auth without password",
       "file": "agent/extra.test.ts",
       "kills": [
+        "471",
         "481",
         "483",
         "486",
-        "512",
-        "515",
-        "543"
+        "515"
       ],
       "only": [
         "515"
       ]
     },
     {
-      "test": "$URL / createURL host punycode in href",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "481",
-        "483",
-        "486",
-        "512",
-        "522",
-        "543"
-      ],
-      "only": []
-    },
-    {
-      "test": "$URL / createURL href / toString / toJSON",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "512",
-        "522",
-        "543"
-      ],
-      "only": []
-    },
-    {
-      "test": "$URL / createURL parses components",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "543"
-      ],
-      "only": []
-    },
-    {
-      "test": "$URL / createURL rejects non-string",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "543"
-      ],
-      "only": []
-    },
-    {
-      "test": "$URL / createURL relative URLs",
+      "test": "$URL defaults",
       "file": "agent/extra.test.ts",
       "kills": [
         "451",
         "465",
         "471",
-        "477",
-        "478",
-        "479",
         "481",
         "483",
         "486",
-        "503",
+        "512",
         "543"
       ],
       "only": [
         "451",
         "465",
-        "471",
-        "477",
-        "478",
-        "479",
-        "503"
+        "512",
+        "543"
       ]
     },
     {
-      "test": "$URL / createURL searchParams",
+      "test": "$URL origin encodes host with punycode",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "$URL parses components",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "$URL rejects non-string input",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "$URL relative url",
       "file": "agent/extra.test.ts",
       "kills": [
-        "496",
-        "543"
+        "477",
+        "478",
+        "479",
+        "481",
+        "483",
+        "486"
+      ],
+      "only": [
+        "477",
+        "478",
+        "479"
+      ]
+    },
+    {
+      "test": "$URL searchParams",
+      "file": "agent/extra.test.ts",
+      "kills": [
+        "496"
       ],
       "only": [
         "496"
@@ -338,7 +321,7 @@
       "only": []
     },
     {
-      "test": "encoding encodeQueryValue / Key",
+      "test": "encoding encodeQueryValue/Key",
       "file": "agent/extra.test.ts",
       "kills": [
         "16"
@@ -346,6 +329,18 @@
       "only": [
         "16"
       ]
+    },
+    {
+      "test": "equality isEqual",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "equality isSamePath",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
     },
     {
       "test": "fragment / host withFragment",
@@ -378,14 +373,28 @@
       "only": []
     },
     {
-      "test": "join / resolve joinRelativeURL",
+      "test": "isEmptyURL / isNonEmptyURL works",
       "file": "agent/extra.test.ts",
       "kills": [
-        "835"
+        "776",
+        "778",
+        "779",
+        "781",
+        "783"
       ],
       "only": [
-        "835"
+        "776",
+        "778",
+        "779",
+        "781",
+        "783"
       ]
+    },
+    {
+      "test": "join / resolve joinRelativeURL",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
     },
     {
       "test": "join / resolve joinURL",
@@ -422,25 +431,37 @@
       ]
     },
     {
-      "test": "normalizeURL / comparison isEqual",
+      "test": "join / resolve resolveURL rejects non-string base",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "normalizeURL / comparison isSamePath",
+      "test": "normalizeURL normalizes",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "normalizeURL / comparison normalizeURL",
+      "test": "parseURL & co file protocol drive letters",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "parsing parse/stringify roundtrip",
+      "test": "parseURL & co full URL",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parseURL & co no host path",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parseURL & co parse/stringify roundtrip",
       "file": "agent/extra.test.ts",
       "kills": [
         "112",
@@ -449,7 +470,7 @@
       "only": []
     },
     {
-      "test": "parsing parseAuth",
+      "test": "parseURL & co parseAuth",
       "file": "agent/extra.test.ts",
       "kills": [
         "130"
@@ -459,13 +480,13 @@
       ]
     },
     {
-      "test": "parsing parseFilename",
+      "test": "parseURL & co parseFilename",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "parsing parseHost",
+      "test": "parseURL & co parseHost",
       "file": "agent/extra.test.ts",
       "kills": [
         "134"
@@ -475,7 +496,7 @@
       ]
     },
     {
-      "test": "parsing parsePath",
+      "test": "parseURL & co parsePath",
       "file": "agent/extra.test.ts",
       "kills": [
         "113"
@@ -485,19 +506,32 @@
       ]
     },
     {
-      "test": "parsing parseURL file protocol",
+      "test": "parseURL & co protocol-relative & backslashes",
+      "file": "agent/extra.test.ts",
+      "kills": [
+        "112",
+        "174"
+      ],
+      "only": []
+    },
+    {
+      "test": "parseURL & co script protocols",
+      "file": "agent/extra.test.ts",
+      "kills": [
+        "49"
+      ],
+      "only": [
+        "49"
+      ]
+    },
+    {
+      "test": "parseURL & co stringifyParsedURL",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "parsing parseURL full",
-      "file": "agent/extra.test.ts",
-      "kills": [],
-      "only": []
-    },
-    {
-      "test": "parsing parseURL relative / defaults",
+      "test": "parseURL & co without protocol",
       "file": "agent/extra.test.ts",
       "kills": [
         "44",
@@ -509,64 +543,29 @@
       ]
     },
     {
-      "test": "parsing parseURL special protocols",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "49"
-      ],
-      "only": [
-        "49"
-      ]
-    },
-    {
-      "test": "parsing stringifyParsedURL",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "112",
-        "174"
-      ],
-      "only": []
-    },
-    {
-      "test": "predicates hasProtocol modes",
+      "test": "protocol helpers hasProtocol",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "predicates isEmptyURL / isNonEmptyURL",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "776",
-        "778",
-        "779",
-        "781",
-        "783"
-      ],
-      "only": [
-        "776",
-        "778",
-        "779",
-        "781",
-        "783"
-      ]
-    },
-    {
-      "test": "predicates isRelative",
+      "test": "protocol helpers isRelative",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "predicates isScriptProtocol",
+      "test": "protocol helpers isScriptProtocol",
       "file": "agent/extra.test.ts",
       "kills": [
+        "565",
         "566",
         "569",
         "595",
         "597"
       ],
       "only": [
+        "565",
         "566",
         "569",
         "595",
@@ -574,35 +573,31 @@
       ]
     },
     {
-      "test": "predicates slash predicates",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "570"
-      ],
-      "only": [
-        "570"
-      ]
-    },
-    {
-      "test": "protocol withProtocol & friends",
+      "test": "protocol helpers withProtocol & friends",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "query helpers filterQuery",
+      "test": "query utils encodeQueryItem",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "query helpers getQuery",
+      "test": "query utils filterQuery",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "query helpers parseQuery",
+      "test": "query utils getQuery",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "query utils parseQuery",
       "file": "agent/extra.test.ts",
       "kills": [
         "373",
@@ -613,7 +608,7 @@
       ]
     },
     {
-      "test": "query helpers parseQuery ignores prototype-polluting keys",
+      "test": "query utils parseQuery ignores prototype pollution keys",
       "file": "agent/extra.test.ts",
       "kills": [
         "375",
@@ -636,7 +631,13 @@
       ]
     },
     {
-      "test": "query helpers query roundtrip",
+      "test": "query utils parseQuery returns null-prototype object",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "query utils roundtrips",
       "file": "agent/extra.test.ts",
       "kills": [
         "375"
@@ -644,37 +645,45 @@
       "only": []
     },
     {
-      "test": "query helpers stringifyQuery / encodeQueryItem",
+      "test": "query utils stringifyQuery",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "query helpers withQuery",
+      "test": "query utils withQuery",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "slash manipulation cleanDoubleSlashes",
+      "test": "slashes cleanDoubleSlashes",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "slash manipulation leading slash",
+      "test": "slashes hasTrailingSlash",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "slashes leading slash",
       "file": "agent/extra.test.ts",
       "kills": [
+        "700",
         "706",
         "707"
       ],
       "only": [
+        "700",
         "706",
         "707"
       ]
     },
     {
-      "test": "slash manipulation withoutTrailingSlash",
+      "test": "slashes withoutTrailingSlash",
       "file": "agent/extra.test.ts",
       "kills": [
         "654"
@@ -684,12 +693,14 @@
       ]
     },
     {
-      "test": "slash manipulation withTrailingSlash",
+      "test": "slashes withTrailingSlash",
       "file": "agent/extra.test.ts",
       "kills": [
+        "570",
         "694"
       ],
       "only": [
+        "570",
         "694"
       ]
     }

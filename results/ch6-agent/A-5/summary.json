@@ -1,0 +1,643 @@
+{
+  "arm": "A",
+  "run": 5,
+  "valid": true,
+  "reasons": [],
+  "date": "2026-12-04",
+  "model": "claude-sonnet-5-5",
+  "cli": "2.1.334 (Claude Code)",
+  "maxTurns": 60,
+  "timeoutMinutes": 30,
+  "node": "v24.14.1",
+  "os": "Darwin 24.6.0 arm64",
+  "cpu": "Apple M4 Max x 14",
+  "vitest": "4.1.5",
+  "@stryker-mutator/core": "10.1.1",
+  "@stryker-mutator/vitest-runner": "10.1.1",
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "agent": {
+    "seconds": 128,
+    "timedOut": false,
+    "turns": 19,
+    "costUsd": 0.3917,
+    "tokens": {
+      "input": 22,
+      "output": 20354,
+      "cacheRead": 341603,
+      "cacheCreation": 38484
+    },
+    "stopReason": "completed",
+    "isError": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "permissionDenials": [
+      "Bash: {\"command\":\"cd subject && ls; cat package.json | grep -A15 '\\\"scripts\\\"'; ls src test; wc -l src/*.ts; ls ../agent 2>/de",
+      "Bash: {\"command\":\"cd /private/var/folders/hz/y0cdr2kx6dld2j7b1d66x08r0000gp/T/ch6-YAWhS0 && mkdir -p agent && cat > agent/edge",
+      "Bash: {\"command\":\"sed -i \\\\\\n -e 's|encodeQueryValue(\\\"a+b&c=d#/\\\")).toBe(\\\"a%2Bb%26c%3Dd%23%2F\\\")|encodeQueryValue(\\\"a+b\\\\&c="
+    ],
+    "toolCalls": {
+      "Bash": 11,
+      "Write": 1,
+      "Edit": 6
+    },
+    "testRuns": 6,
+    "strykerAttempts": 0
+  },
+  "files": [
+    "edge.test.ts"
+  ],
+  "testsAdded": 58,
+  "testsInReport": 58,
+  "strykerSeconds": 56,
+  "before": {
+    "total": 1011,
+    "killed": 823,
+    "timeout": 12,
+    "survived": 112,
+    "noCoverage": 64,
+    "runtimeErrors": 0,
+    "compileErrors": 0,
+    "ignored": 0,
+    "score": 82.59,
+    "coveredScore": 88.17
+  },
+  "after": {
+    "total": 1011,
+    "killed": 864,
+    "timeout": 22,
+    "survived": 83,
+    "noCoverage": 42,
+    "runtimeErrors": 0,
+    "compileErrors": 0,
+    "ignored": 0,
+    "score": 87.64,
+    "coveredScore": 91.43
+  },
+  "newlyDetected": 51,
+  "newlyInPunycode": 0,
+  "lostDetections": 0,
+  "killsPerTest": 0.88,
+  "zeroUnique": 44,
+  "zeroKills": 37,
+  "unattributed": [],
+  "humanOverlap": {
+    "humanKills": 62,
+    "overlap": 35,
+    "agentOnly": 16,
+    "humanOnly": 27
+  },
+  "newlyIds": [
+    "41",
+    "49",
+    "68",
+    "112",
+    "130",
+    "174",
+    "375",
+    "397",
+    "398",
+    "399",
+    "401",
+    "402",
+    "404",
+    "405",
+    "451",
+    "465",
+    "471",
+    "477",
+    "478",
+    "479",
+    "481",
+    "483",
+    "486",
+    "496",
+    "512",
+    "522",
+    "534",
+    "543",
+    "569",
+    "595",
+    "597",
+    "735",
+    "737",
+    "776",
+    "778",
+    "779",
+    "781",
+    "783",
+    "930",
+    "937",
+    "942",
+    "944",
+    "945",
+    "946",
+    "947",
+    "969",
+    "992",
+    "993",
+    "995",
+    "997",
+    "998"
+  ],
+  "perTest": [
+    {
+      "test": "$URL append",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "481",
+        "483",
+        "486",
+        "512",
+        "522",
+        "534",
+        "543"
+      ],
+      "only": [
+        "522",
+        "534"
+      ]
+    },
+    {
+      "test": "$URL builds href with encoded auth",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "543"
+      ],
+      "only": []
+    },
+    {
+      "test": "$URL defaults for empty/relative input",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "451",
+        "465",
+        "471",
+        "477",
+        "478",
+        "479",
+        "481",
+        "483",
+        "486",
+        "512"
+      ],
+      "only": [
+        "451",
+        "465",
+        "471",
+        "477",
+        "478",
+        "479"
+      ]
+    },
+    {
+      "test": "$URL exposes components",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "543"
+      ],
+      "only": []
+    },
+    {
+      "test": "$URL rejects non-strings",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "$URL search and searchParams",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "481",
+        "483",
+        "486",
+        "496",
+        "543"
+      ],
+      "only": [
+        "496"
+      ]
+    },
+    {
+      "test": "decode helpers decode tolerates invalid input and numbers",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "decode helpers decodePath keeps encoded slashes encoded",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "decode helpers decodeQuery* treat + as space",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "decode helpers encodeHost punycodes unicode hosts",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "41"
+      ],
+      "only": [
+        "41"
+      ]
+    },
+    {
+      "test": "fragments / host withFragment",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "992",
+        "993",
+        "995",
+        "997",
+        "998"
+      ],
+      "only": [
+        "992",
+        "993",
+        "995",
+        "997",
+        "998"
+      ]
+    },
+    {
+      "test": "fragments / host withoutFragment",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "fragments / host withoutHost",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "join / resolve joinRelativeURL",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "join / resolve joinURL",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "join / resolve resolveURL",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "930",
+        "937",
+        "942",
+        "944",
+        "945",
+        "946",
+        "947",
+        "969"
+      ],
+      "only": [
+        "930",
+        "937",
+        "942",
+        "944",
+        "945",
+        "946",
+        "947",
+        "969"
+      ]
+    },
+    {
+      "test": "normalizeURL / equality isEqual options",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "normalizeURL / equality isSamePath",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "normalizeURL / equality normalizeURL",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parsePath / parseAuth / parseHost / parseFilename parseAuth decodes",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "130"
+      ],
+      "only": [
+        "130"
+      ]
+    },
+    {
+      "test": "parsePath / parseAuth / parseHost / parseFilename parseFilename",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parsePath / parseAuth / parseHost / parseFilename parseHost splits port",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parsePath / parseAuth / parseHost / parseFilename parsePath splits parts",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parseQuery collects repeated keys into arrays",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "375"
+      ],
+      "only": []
+    },
+    {
+      "test": "parseQuery decodes + as space and percent escapes",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "375"
+      ],
+      "only": []
+    },
+    {
+      "test": "parseQuery handles leading ?, empty, and bare keys",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parseQuery ignores prototype-polluting keys",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "375",
+        "397",
+        "398",
+        "399",
+        "401",
+        "402",
+        "404",
+        "405"
+      ],
+      "only": [
+        "397",
+        "398",
+        "399",
+        "401",
+        "402",
+        "404",
+        "405"
+      ]
+    },
+    {
+      "test": "parseQuery keeps '=' inside value",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "375"
+      ],
+      "only": []
+    },
+    {
+      "test": "parseQuery keeps malformed escapes verbatim",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "375"
+      ],
+      "only": []
+    },
+    {
+      "test": "parseQuery returns prototype-less object",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parseURL handles special script protocols",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "49"
+      ],
+      "only": [
+        "49"
+      ]
+    },
+    {
+      "test": "parseURL lowercases protocol",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parseURL parses full URL",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parseURL parses relative paths",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parseURL protocol-relative roundtrips",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "112",
+        "174"
+      ],
+      "only": [
+        "112",
+        "174"
+      ]
+    },
+    {
+      "test": "parseURL strips leading slash before windows drive letter in file: URLs",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parseURL treats backslashes as slashes",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "parseURL uses defaultProto for protocol-less input",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "68"
+      ],
+      "only": [
+        "68"
+      ]
+    },
+    {
+      "test": "protocol utilities hasProtocol variants",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "protocol utilities isEmptyURL / isNonEmptyURL",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "776",
+        "778",
+        "779",
+        "781",
+        "783"
+      ],
+      "only": [
+        "776",
+        "778",
+        "779",
+        "781",
+        "783"
+      ]
+    },
+    {
+      "test": "protocol utilities isRelative",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "protocol utilities isScriptProtocol",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "569",
+        "595",
+        "597"
+      ],
+      "only": [
+        "569",
+        "595",
+        "597"
+      ]
+    },
+    {
+      "test": "protocol utilities withProtocol / withHttp / withHttps / withoutProtocol",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "query helpers on URLs filterQuery",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "query helpers on URLs getQuery",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "query helpers on URLs withQuery merges and overrides",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "stringifyParsedURL adds ? to search and omits missing parts",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "stringifyParsedURL assembles auth and protocol",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "stringifyQuery / encodeQueryItem arrays repeat the key",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "stringifyQuery / encodeQueryItem empty array yields nothing",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "stringifyQuery / encodeQueryItem empty string value yields bare key",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "stringifyQuery / encodeQueryItem encodes booleans and numbers",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "stringifyQuery / encodeQueryItem encodes special characters in key and value",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "stringifyQuery / encodeQueryItem roundtrips",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "375"
+      ],
+      "only": []
+    },
+    {
+      "test": "stringifyQuery / encodeQueryItem skips undefined, keeps null as bare key",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "withBase / withoutBase withBase",
+      "file": "agent/edge.test.ts",
+      "kills": [
+        "735",
+        "737"
+      ],
+      "only": [
+        "735",
+        "737"
+      ]
+    },
+    {
+      "test": "withBase / withoutBase withoutBase",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "withBase / withoutBase withoutBase never yields protocol-relative URL",
+      "file": "agent/edge.test.ts",
+      "kills": [],
+      "only": []
+    }
+  ]
+}

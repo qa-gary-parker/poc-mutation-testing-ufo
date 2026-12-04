@@ -1,66 +1,71 @@
-16:44:59 (52486) INFO ProjectReader Found 6 of 32 file(s) to be mutated.
-16:44:59 (52486) INFO Instrumenter Instrumented 6 source file(s) with 1011 mutant(s)
-16:44:59 (52486) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
-16:45:00 (52486) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
-16:45:01 (52486) INFO DryRunExecutor Initial test run succeeded. Ran 544 tests in 1 second (net 80.97450199999952 ms, overhead 1516.0254980000004 ms).
+12:09:42 (61104) INFO ProjectReader Found 6 of 32 file(s) to be mutated.
+12:09:42 (61104) INFO Instrumenter Instrumented 6 source file(s) with 1011 mutant(s)
+12:09:42 (61104) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+12:09:42 (61104) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+12:09:44 (61104) INFO DryRunExecutor Initial test run succeeded. Ran 549 tests in 1 second (net 68.05391799999859 ms, overhead 1387.9460820000013 ms).
 
 All tests
   agent/extra.test.ts
-    ✓ predicates isRelative [line 57] (killed 7)
-    ✓ predicates hasProtocol modes [line 65] (killed 27)
-    ✓ predicates isScriptProtocol [line 84] (killed 10)
-    ✓ predicates isEmptyURL / isNonEmptyURL [line 93] (killed 15)
-    ✓ predicates slash predicates [line 102] (killed 11)
-    ✓ slash manipulation withoutTrailingSlash [line 118] (killed 45)
-    ✓ slash manipulation withTrailingSlash [line 132] (killed 40)
-    ✓ slash manipulation leading slash [line 145] (killed 12)
-    ✓ slash manipulation cleanDoubleSlashes [line 156] (killed 7)
-    ✓ base withBase [line 166] (killed 61)
-    ✓ base withoutBase [line 180] (killed 35)
-    ✓ query helpers parseQuery [line 195] (killed 47)
-    ✓ query helpers parseQuery ignores prototype-polluting keys [line 211] (killed 29)
-    ✓ query helpers stringifyQuery / encodeQueryItem [line 219] (killed 44)
-    ✓ query helpers query roundtrip [line 237] (killed 62)
-    ✓ query helpers withQuery [line 242] (killed 134)
-    ✓ query helpers filterQuery [line 254] (killed 105)
-    ✓ query helpers getQuery [line 263] (killed 69)
-    ✓ join / resolve joinURL [line 271] (killed 22)
-    ✓ join / resolve joinRelativeURL [line 284] (killed 85)
-    ✓ join / resolve resolveURL [line 296] (killed 166)
-    ✓ protocol withProtocol & friends [line 316] (killed 25)
-    ✓ fragment / host withFragment [line 332] (killed 81)
-    ✓ fragment / host withoutFragment [line 341] (killed 69)
-    ✓ fragment / host withoutHost [line 348] (killed 59)
-    ✓ normalizeURL / comparison normalizeURL [line 358] (killed 238)
-    ✓ normalizeURL / comparison isSamePath [line 368] (killed 15)
-    ✓ normalizeURL / comparison isEqual [line 376] (killed 27)
-    ✓ parsing parseURL full [line 389] (killed 48)
-    ✓ parsing parseURL relative / defaults [line 409] (killed 56)
-    ✓ parsing parseURL special protocols [line 417] (killed 14)
-    ✓ parsing parseURL file protocol [line 433] (killed 45)
-    ✓ parsing parsePath [line 438] (killed 15)
-    ✓ parsing parseAuth [line 451] (killed 8)
-    ✓ parsing parseHost [line 458] (killed 15)
-    ✓ parsing stringifyParsedURL [line 466] (killed 63)
-    ✓ parsing parse/stringify roundtrip [line 476] (killed 80)
-    ✓ parsing parseFilename [line 489] (killed 36)
-    ✓ encoding encode [line 504] (killed 3)
-    ✓ encoding encodeHash [line 511] (killed 6)
-    ✓ encoding encodePath [line 515] (killed 8)
-    ✓ encoding encodeParam [line 522] (killed 5)
-    ✓ encoding encodeQueryValue / Key [line 528] (killed 16)
-    ✓ encoding decode [line 543] (killed 6)
-    ✓ encoding decodePath [line 552] (killed 5)
-    ✓ encoding decodeQuery* [line 558] (killed 9)
-    ✓ encoding encodeHost [line 564] (killed 91)
-    ✓ $URL / createURL parses components [line 573] (killed 131)
-    ✓ $URL / createURL href / toString / toJSON [line 588] (killed 135)
-    ✓ $URL / createURL relative URLs [line 596] (killed 123)
-    ✓ $URL / createURL auth [line 610] (killed 115)
-    ✓ $URL / createURL searchParams [line 620] (killed 66)
-    ✓ $URL / createURL append [line 628] (killed 105)
-    ✓ $URL / createURL host punycode in href [line 643] (killed 169)
-    ✓ $URL / createURL rejects non-string [line 647] (killed 20)
+    ✓ slashes hasTrailingSlash [line 58] (killed 7)
+    ✓ slashes withoutTrailingSlash [line 67] (killed 45)
+    ✓ slashes withTrailingSlash [line 82] (killed 38)
+    ✓ slashes leading slash [line 96] (killed 13)
+    ✓ slashes cleanDoubleSlashes [line 110] (killed 7)
+    ✓ protocol helpers isRelative [line 122] (killed 7)
+    ✓ protocol helpers hasProtocol [line 131] (killed 26)
+    ✓ protocol helpers isScriptProtocol [line 149] (killed 11)
+    ✓ protocol helpers withProtocol & friends [line 168] (killed 25)
+    ✓ isEmptyURL / isNonEmptyURL works [line 182] (killed 15)
+    ✓ base withBase [line 194] (killed 59)
+    ✓ base withoutBase [line 209] (killed 35)
+    ✓ query utils withQuery [line 224] (killed 130)
+    ✓ query utils filterQuery [line 238] (killed 104)
+    ✓ query utils getQuery [line 250] (killed 69)
+    ✓ query utils parseQuery [line 259] (killed 47)
+    ✓ query utils parseQuery ignores prototype pollution keys [line 275] (killed 29)
+    ✓ query utils parseQuery returns null-prototype object [line 283] (killed 5)
+    ✓ query utils encodeQueryItem [line 287] (killed 32)
+    ✓ query utils stringifyQuery [line 304] (killed 34)
+    ✓ query utils roundtrips [line 317] (killed 64)
+    ✓ join / resolve joinURL [line 324] (killed 22)
+    ✓ join / resolve joinRelativeURL [line 339] (killed 83)
+    ✓ join / resolve resolveURL [line 352] (killed 163)
+    ✓ join / resolve resolveURL rejects non-string base [line 367] (killed 5)
+    ✓ equality isSamePath [line 376] (killed 15)
+    ✓ equality isEqual [line 383] (killed 27)
+    ✓ fragment / host withFragment [line 403] (killed 57)
+    ✓ fragment / host withoutFragment [line 411] (killed 69)
+    ✓ fragment / host withoutHost [line 419] (killed 59)
+    ✓ normalizeURL normalizes [line 429] (killed 228)
+    ✓ parseURL & co full URL [line 447] (killed 42)
+    ✓ parseURL & co no host path [line 458] (killed 38)
+    ✓ parseURL & co without protocol [line 474] (killed 47)
+    ✓ parseURL & co protocol-relative & backslashes [line 489] (killed 72)
+    ✓ parseURL & co file protocol drive letters [line 499] (killed 45)
+    ✓ parseURL & co script protocols [line 508] (killed 14)
+    ✓ parseURL & co parsePath [line 529] (killed 15)
+    ✓ parseURL & co parseAuth [line 545] (killed 8)
+    ✓ parseURL & co parseHost [line 555] (killed 15)
+    ✓ parseURL & co stringifyParsedURL [line 571] (killed 34)
+    ✓ parseURL & co parse/stringify roundtrip [line 588] (killed 79)
+    ✓ parseURL & co parseFilename [line 599] (killed 38)
+    ✓ encoding encode [line 612] (killed 3)
+    ✓ encoding encodeHash [line 620] (killed 7)
+    ✓ encoding encodePath [line 624] (killed 8)
+    ✓ encoding encodeParam [line 630] (killed 5)
+    ✓ encoding encodeQueryValue/Key [line 635] (killed 16)
+    ✓ encoding decode [line 646] (killed 6)
+    ✓ encoding decodePath [line 655] (killed 5)
+    ✓ encoding decodeQuery* [line 661] (killed 7)
+    ✓ encoding encodeHost [line 666] (killed 92)
+    ✓ $URL parses components [line 674] (killed 178)
+    ✓ $URL defaults [line 700] (killed 61)
+    ✓ $URL relative url [line 712] (killed 99)
+    ✓ $URL auth without password [line 721] (killed 111)
+    ✓ $URL origin encodes host with punycode [line 729] (killed 139)
+    ✓ $URL searchParams [line 735] (killed 65)
+    ✓ $URL append [line 744] (killed 102)
+    ✓ $URL rejects non-string input [line 758] (killed 5)
   subject/test
     base.test.ts
       ✓ withBase "/" + "/" [line 35] (killed 1)
@@ -603,19 +608,14 @@ subject/src/parse.ts:158:64
 -     const [hostname, port] = (input.match(/([^/:]*):?(\d+)?/) || []).splice(1);
 +     const [hostname, port] = (input.match(/([^/:]*):?(\d+)?/) || ["Stryker was here"]).splice(1);
 
-[NoCoverage] StringLiteral
-subject/src/parse.ts:221:11
--     input = "",
-+     input = "Stryker was here!",
-
 [Survived] Regex
 subject/src/parse.ts:53:5
 -       /^[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
 +       /[\s\0]*(blob:|data:|javascript:|vbscript:)(.*)/i,
 Tests ran:
-    query helpers withQuery
-    query helpers filterQuery
-    query helpers getQuery
+    query utils withQuery
+    query utils filterQuery
+    query utils getQuery
   and 196 more tests!
 
 
@@ -624,10 +624,10 @@ subject/src/parse.ts:75:14
 -         .match(/^[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
 +         .match(/[\s\0]*([\w+.-]{2,}:)?\/\/([^/@]+@)?(.*)/) || [];
 Tests ran:
-    query helpers withQuery
-    query helpers getQuery
+    query utils withQuery
+    query utils getQuery
     join / resolve resolveURL
-  and 119 more tests!
+  and 118 more tests!
 
 
 [Survived] Regex
@@ -635,10 +635,18 @@ subject/src/parse.ts:78:52
 -     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)?/) || [];
 +     let [, host = "", path = ""] = hostAndPath.match(/([^#/?]*)(.*)/) || [];
 Tests ran:
-    query helpers withQuery
-    query helpers getQuery
+    query utils withQuery
+    query utils getQuery
     join / resolve resolveURL
-  and 119 more tests!
+  and 118 more tests!
+
+
+[Survived] StringLiteral
+subject/src/parse.ts:221:11
+-     input = "",
++     input = "Stryker was here!",
+Tests ran:
+    parseURL & co parseFilename
 
 
 [Survived] StringLiteral
@@ -754,9 +762,9 @@ subject/src/punycode.ts:17:10
 -     return n + 22 + 75 * (n < 26) - ((t != 0) << 5);
 +     return n + 22 + 75 * (n < 26) + ((t != 0) << 5);
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -765,9 +773,9 @@ subject/src/punycode.ts:17:37
 -     return n + 22 + 75 * (n < 26) - ((t != 0) << 5);
 +     return n + 22 + 75 * (n < 26) - ((false) << 5);
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -776,9 +784,9 @@ subject/src/punycode.ts:21:52
 -     for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n > 455; r += 36) {
 +     for (n = o ? e(n / 700) : n >> 1, n += e(n / t); n >= 455; r += 36) {
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -787,10 +795,10 @@ subject/src/punycode.ts:30:5
 -       e.length > 1 && ((r = e[0] + "@"), (n = e[1]));
 +       true;
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL href / toString / toJSON
-  and 94 more tests!
+    $URL parses components
+  and 95 more tests!
 
 
 [Survived] ConditionalExpression
@@ -798,10 +806,10 @@ subject/src/punycode.ts:30:5
 -       e.length > 1 && ((r = e[0] + "@"), (n = e[1]));
 +       false;
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL href / toString / toJSON
-  and 94 more tests!
+    $URL parses components
+  and 95 more tests!
 
 
 [Survived] ArrayDeclaration
@@ -809,20 +817,20 @@ subject/src/punycode.ts:32:17
 -         const o = [];
 +         const o = ["Stryker was here"];
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL href / toString / toJSON
-  and 94 more tests!
+    $URL parses components
+  and 95 more tests!
 
 
-[Survived] LogicalOperator
+[Survived] ConditionalExpression
 subject/src/punycode.ts:51:21
 -                   if (r >= 55296 && r <= 56319 && o < e) {
-+                   if (r >= 55296 && r <= 56319 || o < e) {
++                   if (true) {
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -831,20 +839,20 @@ subject/src/punycode.ts:51:21
 -                   if (r >= 55296 && r <= 56319 && o < e) {
 +                   if (false) {
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
-[Survived] ConditionalExpression
+[Survived] LogicalOperator
 subject/src/punycode.ts:51:21
 -                   if (r >= 55296 && r <= 56319 && o < e) {
-+                   if (true) {
++                   if (r >= 55296 && r <= 56319 || o < e) {
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -853,9 +861,9 @@ subject/src/punycode.ts:51:21
 -                   if (r >= 55296 && r <= 56319 && o < e) {
 +                   if (true && o < e) {
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -864,9 +872,9 @@ subject/src/punycode.ts:51:21
 -                   if (r >= 55296 && r <= 56319 && o < e) {
 +                   if (r >= 55296 || r <= 56319 && o < e) {
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -875,9 +883,9 @@ subject/src/punycode.ts:51:21
 -                   if (r >= 55296 && r <= 56319 && o < e) {
 +                   if (true && r <= 56319 && o < e) {
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -886,9 +894,9 @@ subject/src/punycode.ts:51:21
 -                   if (r >= 55296 && r <= 56319 && o < e) {
 +                   if (r < 55296 && r <= 56319 && o < e) {
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -897,9 +905,9 @@ subject/src/punycode.ts:51:21
 -                   if (r >= 55296 && r <= 56319 && o < e) {
 +                   if (r > 55296 && r <= 56319 && o < e) {
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -908,9 +916,9 @@ subject/src/punycode.ts:66:15
 -                 o < 128 && t.push(r(o));
 +                 o <= 128 && t.push(r(o));
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -919,20 +927,9 @@ subject/src/punycode.ts:73:27
 -                   t >= f && t < o && (o = t);
 +                   t >= f && t <= o && (o = t);
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
-  and 20 more tests!
-
-
-[Survived] ConditionalExpression
-subject/src/punycode.ts:76:16
--                 (o - f > e((2147483647 - i) / a) && s("overflow"),
-+                 (false,
-Tests ran:
-    normalizeURL / comparison normalizeURL
-    encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -941,9 +938,9 @@ subject/src/punycode.ts:76:16
 -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
 +                 (true,
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -952,9 +949,20 @@ subject/src/punycode.ts:76:16
 -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
 +                 (o - f >= e((2147483647 - i) / a) && s("overflow"),
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
+  and 20 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/punycode.ts:76:16
+-                 (o - f > e((2147483647 - i) / a) && s("overflow"),
++                 (false,
+Tests ran:
+    normalizeURL normalizes
+    encoding encodeHost
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -963,9 +971,9 @@ subject/src/punycode.ts:76:16
 -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
 +                 (o + f > e((2147483647 - i) / a) && s("overflow"),
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -974,9 +982,9 @@ subject/src/punycode.ts:76:26
 -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
 +                 (o - f > e((2147483647 - i) * a) && s("overflow"),
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -985,9 +993,9 @@ subject/src/punycode.ts:76:27
 -                 (o - f > e((2147483647 - i) / a) && s("overflow"),
 +                 (o - f > e((2147483647 + i) / a) && s("overflow"),
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
 
@@ -996,9 +1004,9 @@ subject/src/punycode.ts:80:31
 -                   if ((o < f && ++i > 2147483647 && s("overflow"), o == f)) {
 +                   if ((o < f && ++i >= 2147483647 && s("overflow"), o == f)) {
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 9 more tests!
 
 
@@ -1007,17 +1015,11 @@ subject/src/punycode.ts:83:44
 -                       const s = o <= l ? 1 : o >= l + 26 ? 26 : o - l;
 +                       const s = o <= l ? 1 : o > l + 26 ? 26 : o - l;
 Tests ran:
-    normalizeURL / comparison normalizeURL
+    normalizeURL normalizes
     encoding encodeHost
-    $URL / createURL host punycode in href
+    $URL origin encodes host with punycode
   and 20 more tests!
 
-
-[Survived] StringLiteral
-subject/src/punycode.ts:7:13
--     overflow: "Overflow Error",
-+     overflow: "",
-Ran all tests for this mutant.
 
 [Survived] ObjectLiteral
 subject/src/punycode.ts:6:11
@@ -1030,9 +1032,9 @@ subject/src/punycode.ts:6:11
 Ran all tests for this mutant.
 
 [Survived] StringLiteral
-subject/src/punycode.ts:9:20
--     "invalid-input": "Invalid Input",
-+     "invalid-input": "",
+subject/src/punycode.ts:7:13
+-     overflow: "Overflow Error",
++     overflow: "",
 Ran all tests for this mutant.
 
 [Survived] StringLiteral
@@ -1041,14 +1043,20 @@ subject/src/punycode.ts:8:16
 +     "not-basic": "",
 Ran all tests for this mutant.
 
+[Survived] StringLiteral
+subject/src/punycode.ts:9:20
+-     "invalid-input": "Invalid Input",
++     "invalid-input": "",
+Ran all tests for this mutant.
+
 [Survived] ArrayDeclaration
 subject/src/query.ts:57:51
 -       const s = parameter.match(/([^=]+)=?(.*)/) || [];
 +       const s = parameter.match(/([^=]+)=?(.*)/) || ["Stryker was here"];
 Tests ran:
-    query helpers parseQuery
-    query helpers withQuery
-    query helpers getQuery
+    query utils withQuery
+    query utils getQuery
+    query utils parseQuery
   and 69 more tests!
 
 
@@ -1057,11 +1065,16 @@ subject/src/query.ts:58:9
 -       if (s.length < 2) {
 +       if (s.length <= 2) {
 Tests ran:
-    query helpers parseQuery
-    query helpers parseQuery ignores prototype-polluting keys
-    query helpers query roundtrip
+    query utils withQuery
+    query utils filterQuery
+    query utils getQuery
   and 114 more tests!
 
+
+[NoCoverage] StringLiteral
+subject/src/url.ts:88:52
+-       return (this.protocol ? this.protocol + "//" : "") + encodeHost(this.host);
++       return (this.protocol ? this.protocol + "//" : "Stryker was here!") + encodeHost(this.host);
 
 [Survived] BlockStatement
 subject/src/url.ts:96:21
@@ -1070,21 +1083,8 @@ subject/src/url.ts:96:21
 -       }
 +       if (!this.auth) {}
 Tests ran:
-    $URL / createURL href / toString / toJSON
-    $URL / createURL relative URLs
-    $URL / createURL auth
-  and 1 more test!
-
-
-[Survived] ConditionalExpression
-subject/src/url.ts:96:9
--       if (!this.auth) {
-+       if (false) {
-Tests ran:
-    $URL / createURL href / toString / toJSON
-    $URL / createURL relative URLs
-    $URL / createURL auth
-  and 3 more tests!
+    $URL defaults
+    $URL relative url
 
 
 [Survived] StringLiteral
@@ -1092,7 +1092,28 @@ subject/src/url.ts:109:47
 -         (this.protocol ? this.protocol + "//" : "") +
 +         (this.protocol ? this.protocol + "//" : "Stryker was here!") +
 Tests ran:
-    $URL / createURL relative URLs
+    $URL defaults
+    $URL relative url
+
+
+[Survived] StringLiteral
+subject/src/url.ts:110:28
+-         (auth ? auth + "@" : "") +
++         (auth ? auth + "@" : "Stryker was here!") +
+Tests ran:
+    $URL defaults
+    $URL relative url
+
+
+[Survived] ConditionalExpression
+subject/src/url.ts:96:9
+-       if (!this.auth) {
++       if (false) {
+Tests ran:
+    $URL parses components
+    $URL defaults
+    $URL relative url
+  and 3 more tests!
 
 
 [Survived] ConditionalExpression
@@ -1100,9 +1121,9 @@ subject/src/url.ts:112:12
 -       return this.hasProtocol && this.isAbsolute
 +       return true
 Tests ran:
-    $URL / createURL href / toString / toJSON
-    $URL / createURL relative URLs
-    $URL / createURL auth
+    $URL parses components
+    $URL defaults
+    $URL relative url
   and 3 more tests!
 
 
@@ -1111,21 +1132,25 @@ subject/src/url.ts:112:12
 -       return this.hasProtocol && this.isAbsolute
 +       return this.hasProtocol || this.isAbsolute
 Tests ran:
-    $URL / createURL href / toString / toJSON
-    $URL / createURL relative URLs
-    $URL / createURL auth
+    $URL parses components
+    $URL defaults
+    $URL relative url
   and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/url.ts:124:9
+-       if (url.pathname) {
++       if (true) {
+Tests ran:
+    $URL append
+    $URL append
 
 
 [NoCoverage] StringLiteral
 subject/src/utils.ts:199:21
 -       return input || "/";
 +       return input || "";
-
-[NoCoverage] StringLiteral
-subject/src/utils.ts:235:45
--   export function withoutLeadingSlash(input = ""): string {
-+   export function withoutLeadingSlash(input = "Stryker was here!"): string {
 
 [NoCoverage] StringLiteral
 subject/src/utils.ts:655:67
@@ -1142,7 +1167,7 @@ subject/src/utils.ts:128:11
 -     input = "",
 +     input = "Stryker was here!",
 Tests ran:
-    predicates slash predicates
+    slashes hasTrailingSlash
 
 
 [Survived] ConditionalExpression
@@ -1150,7 +1175,7 @@ subject/src/utils.ts:159:7
 -     if (!hasTrailingSlash(input, true)) {
 +     if (false) {
 Tests ran:
-    slash manipulation withoutTrailingSlash
+    slashes withoutTrailingSlash
     withoutTrailingSlash, queryParams: true
     withoutTrailingSlash, queryParams: true /
   and 13 more tests!
@@ -1163,7 +1188,7 @@ subject/src/utils.ts:159:39
 -     }
 +     if (!hasTrailingSlash(input, true)) {}
 Tests ran:
-    slash manipulation withoutTrailingSlash
+    slashes withoutTrailingSlash
     withoutTrailingSlash, queryParams: true
     withoutTrailingSlash, queryParams: true bar
   and 2 more tests!
@@ -1174,7 +1199,7 @@ subject/src/utils.ts:220:41
 -   export function hasLeadingSlash(input = ""): boolean {
 +   export function hasLeadingSlash(input = "Stryker was here!"): boolean {
 Tests ran:
-    predicates slash predicates
+    slashes leading slash
 
 
 [Survived] ConditionalExpression
@@ -1212,12 +1237,23 @@ Tests ran:
   and 10 more tests!
 
 
+[Survived] BlockStatement
+subject/src/utils.ts:370:29
+-     if (!input.includes("?")) {
+-       return input;
+-     }
++     if (!input.includes("?")) {}
+Tests ran:
+    query utils filterQuery
+    filterQuery /foo filter "bar"
+
+
 [Survived] StringLiteral
 subject/src/utils.ts:370:23
 -     if (!input.includes("?")) {
 +     if (!input.includes("")) {
 Tests ran:
-    query helpers filterQuery
+    query utils filterQuery
     filterQuery /foo filter "bar"
     filterQuery /foo?bar=1 filter "bar"
   and 1 more test!
@@ -1228,21 +1264,10 @@ subject/src/utils.ts:370:7
 -     if (!input.includes("?")) {
 +     if (false) {
 Tests ran:
-    query helpers filterQuery
+    query utils filterQuery
     filterQuery /foo filter "bar"
     filterQuery /foo?bar=1 filter "bar"
   and 1 more test!
-
-
-[Survived] BlockStatement
-subject/src/utils.ts:370:29
--     if (!input.includes("?")) {
--       return input;
--     }
-+     if (!input.includes("?")) {}
-Tests ran:
-    query helpers filterQuery
-    filterQuery /foo filter "bar"
 
 
 [Survived] ConditionalExpression
@@ -1303,6 +1328,17 @@ Tests ran:
 
 
 [Survived] ConditionalExpression
+subject/src/utils.ts:475:13
+-           if (segments.length === 1 && hasProtocol(segments[0])) {
++           if (true && hasProtocol(segments[0])) {
+Tests ran:
+    join / resolve joinRelativeURL
+    joinRelativeURL joinRelativeURL("/a", "../b") === "/b"
+    joinRelativeURL joinRelativeURL("/a/b/c", "../../d") === "/a/d"
+  and 11 more tests!
+
+
+[Survived] ConditionalExpression
 subject/src/utils.ts:483:11
 -         if (sindex === 1 && segments[segments.length - 1]?.endsWith(":/")) {
 +         if (true && segments[segments.length - 1]?.endsWith(":/")) {
@@ -1359,10 +1395,41 @@ Tests ran:
   and 2 more tests!
 
 
-[Survived] ConditionalExpression
-subject/src/utils.ts:649:30
+[Survived] LogicalOperator
+subject/src/utils.ts:649:9
 -       if (urlSegment.search && urlSegment.search !== "?") {
-+       if (urlSegment.search && true) {
++       if (urlSegment.search || urlSegment.search !== "?") {
+Tests ran:
+    join / resolve resolveURL
+    resolveURL [ 'a', 'b' ] -> 'a/b'
+    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:649:9
+-       if (urlSegment.search && urlSegment.search !== "?") {
++       if (true) {
+Tests ran:
+    join / resolve resolveURL
+    resolveURL [ 'a', 'b' ] -> 'a/b'
+    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
+  and 4 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/utils.ts:650:11
+-         if (url.search && url.search !== "?") {
++         if (url.search || url.search !== "?") {
+Tests ran:
+    join / resolve resolveURL
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:650:25
+-         if (url.search && url.search !== "?") {
++         if (url.search && true) {
 Tests ran:
     join / resolve resolveURL
     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
@@ -1378,14 +1445,12 @@ Tests ran:
 
 
 [Survived] ConditionalExpression
-subject/src/utils.ts:649:9
+subject/src/utils.ts:649:30
 -       if (urlSegment.search && urlSegment.search !== "?") {
-+       if (true) {
++       if (urlSegment.search && true) {
 Tests ran:
     join / resolve resolveURL
-    resolveURL [ 'a', 'b' ] -> 'a/b'
-    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
-  and 4 more tests!
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
 
 
 [Survived] StringLiteral
@@ -1397,48 +1462,10 @@ Tests ran:
     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
 
 
-[Survived] LogicalOperator
-subject/src/utils.ts:649:9
--       if (urlSegment.search && urlSegment.search !== "?") {
-+       if (urlSegment.search || urlSegment.search !== "?") {
-Tests ran:
-    join / resolve resolveURL
-    resolveURL [ 'a', 'b' ] -> 'a/b'
-    resolveURL [ 'a', 'b/', 'c' ] -> 'a/b/c'
-  and 4 more tests!
-
-
-[Survived] ConditionalExpression
-subject/src/utils.ts:650:25
--         if (url.search && url.search !== "?") {
-+         if (url.search && true) {
-Tests ran:
-    join / resolve resolveURL
-    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
-
-
-[Survived] LogicalOperator
-subject/src/utils.ts:650:11
--         if (url.search && url.search !== "?") {
-+         if (url.search || url.search !== "?") {
-Tests ran:
-    join / resolve resolveURL
-    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
-
-
 [Survived] StringLiteral
 subject/src/utils.ts:650:40
 -         if (url.search && url.search !== "?") {
 +         if (url.search && url.search !== "") {
-Tests ran:
-    join / resolve resolveURL
-    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
-
-
-[Survived] StringLiteral
-subject/src/utils.ts:655:47
--           url.search = queryString.length > 0 ? "?" + queryString : "";
-+           url.search = queryString.length > 0 ? "" + queryString : "";
 Tests ran:
     join / resolve resolveURL
     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
@@ -1457,6 +1484,15 @@ Tests ran:
 subject/src/utils.ts:655:22
 -           url.search = queryString.length > 0 ? "?" + queryString : "";
 +           url.search = queryString.length >= 0 ? "?" + queryString : "";
+Tests ran:
+    join / resolve resolveURL
+    resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:655:47
+-           url.search = queryString.length > 0 ? "?" + queryString : "";
++           url.search = queryString.length > 0 ? "" + queryString : "";
 Tests ran:
     join / resolve resolveURL
     resolveURL [ 'a?x=1', 'b?y=2&y=3&z=4' ] -> 'a/b?x=1&y=2&y=3&z=4'
@@ -1493,13 +1529,13 @@ Ran all tests for this mutant.
 [Survived] Regex
 subject/src/utils.ts:11:31
 -   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
-+   const PROTOCOL_STRICT_REGEX = /^[\S\w\0+.-]{2,}:([/\\]{1,2})/;
++   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\])/;
 Ran all tests for this mutant.
 
 [Survived] Regex
 subject/src/utils.ts:11:31
 -   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
-+   const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\])/;
++   const PROTOCOL_STRICT_REGEX = /^[\S\w\0+.-]{2,}:([/\\]{1,2})/;
 Ran all tests for this mutant.
 
 [Survived] Regex
@@ -1508,25 +1544,19 @@ subject/src/utils.ts:13:33
 +   const PROTOCOL_RELATIVE_REGEX = /([/\\]\s*){2,}[^/\\]/;
 Ran all tests for this mutant.
 
-[Survived] Regex
-subject/src/utils.ts:14:28
--   const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
-+   const PROTOCOL_SCRIPT_RE = /[\s\0]*(blob|data|javascript|vbscript):$/i;
-Ran all tests for this mutant.
-
-Ran 57.52 tests per mutant on average.
+Ran 57.82 tests per mutant on average.
 -------------|------------------|----------|-----------|------------|----------|----------|
              | % Mutation score |          |           |            |          |          |
 File         |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
 -------------|--------|---------|----------|-----------|------------|----------|----------|
-All files    |  89.22 |   92.13 |      886 |        16 |         77 |       32 |        0 |
+All files    |  89.02 |   91.84 |      884 |        16 |         80 |       31 |        0 |
  encoding.ts | 100.00 |  100.00 |       43 |         0 |          0 |        0 |        0 |
- parse.ts    |  91.33 |   97.16 |      137 |         0 |          4 |        9 |        0 |
+ parse.ts    |  91.33 |   96.48 |      137 |         0 |          5 |        8 |        0 |
  punycode.ts |  73.89 |   82.61 |      117 |        16 |         28 |       19 |        0 |
  query.ts    |  97.44 |   97.44 |       76 |         0 |          2 |        0 |        0 |
- url.ts      |  94.44 |   94.44 |       85 |         0 |          5 |        0 |        0 |
- utils.ts    |  91.06 |   91.85 |      428 |         0 |         38 |        4 |        0 |
+ url.ts      |  91.11 |   92.13 |       82 |         0 |          7 |        1 |        0 |
+ utils.ts    |  91.28 |   91.86 |      429 |         0 |         38 |        3 |        0 |
 -------------|--------|---------|----------|-----------|------------|----------|----------|
-16:46:01 (52486) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch6/mutation.json
-16:46:01 (52486) INFO HtmlReporter Your report can be found at: file://<clone>/reports/ch6/mutation.html
-16:46:01 (52486) INFO MutationTestExecutor Done in 1 minute and 2 seconds.
+12:11:04 (61104) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch6/mutation.json
+12:11:04 (61104) INFO HtmlReporter Your report can be found at: file://<clone>/reports/ch6/mutation.html
+12:11:04 (61104) INFO MutationTestExecutor Done in 1 minute and 22 seconds.

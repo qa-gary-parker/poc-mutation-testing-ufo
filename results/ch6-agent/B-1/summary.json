@@ -3,7 +3,7 @@
   "run": 1,
   "valid": true,
   "reasons": [],
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "model": "claude-sonnet-5-5",
   "cli": "2.1.334 (Claude Code)",
   "maxTurns": 60,
@@ -20,15 +20,15 @@
     "version": "1.6.4"
   },
   "agent": {
-    "seconds": 115,
+    "seconds": 111,
     "timedOut": false,
-    "turns": 24,
-    "costUsd": 0.4474,
+    "turns": 20,
+    "costUsd": 0.3991,
     "tokens": {
-      "input": 22,
-      "output": 18431,
-      "cacheRead": 507025,
-      "cacheCreation": 53096
+      "input": 24,
+      "output": 17697,
+      "cacheRead": 480566,
+      "cacheCreation": 43513
     },
     "stopReason": "completed",
     "isError": false,
@@ -36,26 +36,24 @@
       "claude-sonnet-5-5"
     ],
     "permissionDenials": [
-      "Bash: {\"command\":\"cd subject && ls; ls test ../agent 2>&1; cat package.json | grep -n '\\\"test\\\\|vitest'; cat src/utils.ts | se",
-      "Bash: {\"command\":\"cat > agent/extra.test.ts <<'EOF'\\nimport { describe, expect, test } from \\\"vitest\\\";\\nimport {\\n  $URL,\\n  ",
-      "Bash: {\"command\":\"npm test 2>&1 | grep -v '^ *$' | head -90\"}",
-      "Bash: {\"command\":\"sed -i 's|expect(parseURL(\\\"foo data:x\\\").protocol).toBeUndefined();|expect(parseURL(\\\"foo data:x\\\").protoco"
+      "Bash: {\"command\":\"cd subject && ls; ls test agent ../agent 2>&1 | head -30; cat package.json | grep -n '\\\"test' ; cat src/pars",
+      "Bash: {\"command\":\"cd ..; cat > agent/extra.test.ts <<'EOF'\\nimport { describe, it, expect } from \\\"vitest\\\";\\nimport {\\n  pars",
+      "Bash: {\"command\":\"sed -i 's|href: \\\"  JavaScript:alert(1)\\\"|href: \\\"JavaScript:alert(1)\\\"|; s|expect(parseURL(\\\" //h/p\\\").host"
     ],
     "toolCalls": {
-      "Bash": 9,
-      "Read": 5,
+      "Bash": 11,
       "Write": 1,
-      "Edit": 8
+      "Edit": 7
     },
-    "testRuns": 9,
+    "testRuns": 8,
     "strykerAttempts": 0
   },
   "files": [
     "extra.test.ts"
   ],
-  "testsAdded": 32,
-  "testsInReport": 32,
-  "strykerSeconds": 59,
+  "testsAdded": 25,
+  "testsInReport": 25,
+  "strykerSeconds": 81,
   "before": {
     "total": 1011,
     "killed": 823,
@@ -70,49 +68,41 @@
   },
   "after": {
     "total": 1011,
-    "killed": 886,
-    "timeout": 28,
-    "survived": 65,
-    "noCoverage": 32,
+    "killed": 892,
+    "timeout": 16,
+    "survived": 68,
+    "noCoverage": 35,
     "runtimeErrors": 0,
     "compileErrors": 0,
     "ignored": 0,
-    "score": 90.41,
-    "coveredScore": 93.36
+    "score": 89.81,
+    "coveredScore": 93.03
   },
-  "newlyDetected": 79,
-  "newlyInPunycode": 2,
+  "newlyDetected": 73,
+  "newlyInPunycode": 0,
   "lostDetections": 0,
-  "killsPerTest": 2.47,
-  "zeroUnique": 10,
+  "killsPerTest": 2.92,
+  "zeroUnique": 6,
   "zeroKills": 5,
-  "unattributed": [
-    "197",
-    "198",
-    "544",
-    "547",
-    "549"
-  ],
+  "unattributed": [],
   "humanOverlap": {
     "humanKills": 62,
-    "overlap": 47,
-    "agentOnly": 32,
-    "humanOnly": 15
+    "overlap": 51,
+    "agentOnly": 22,
+    "humanOnly": 11
   },
   "newlyIds": [
     "16",
-    "41",
+    "43",
     "46",
     "49",
     "68",
-    "75",
     "112",
     "113",
     "130",
     "134",
     "174",
-    "197",
-    "198",
+    "373",
     "375",
     "397",
     "398",
@@ -135,26 +125,21 @@
     "512",
     "515",
     "522",
-    "523",
-    "525",
     "534",
     "538",
     "543",
     "544",
     "547",
-    "549",
     "559",
     "565",
     "566",
     "569",
     "570",
+    "571",
     "595",
     "597",
     "654",
     "694",
-    "700",
-    "706",
-    "707",
     "735",
     "737",
     "776",
@@ -170,9 +155,10 @@
     "945",
     "946",
     "947",
-    "963",
-    "965",
-    "968",
+    "948",
+    "950",
+    "951",
+    "953",
     "969",
     "992",
     "993",
@@ -188,8 +174,7 @@
         "512",
         "522",
         "534",
-        "538",
-        "543"
+        "538"
       ],
       "only": [
         "522",
@@ -198,50 +183,26 @@
       ]
     },
     {
-      "test": "$URL auth without password",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "481",
-        "483",
-        "486",
-        "515",
-        "543"
-      ],
-      "only": [
-        "515"
-      ]
-    },
-    {
-      "test": "$URL createURL",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "543"
-      ],
-      "only": []
-    },
-    {
-      "test": "$URL empty / defaults",
+      "test": "$URL empty and relative",
       "file": "agent/extra.test.ts",
       "kills": [
         "451",
         "465",
         "471",
+        "477",
+        "478",
+        "479",
         "481",
         "483",
         "486",
         "503",
-        "512"
+        "512",
+        "515"
       ],
       "only": [
         "451",
         "465",
-        "471"
-      ]
-    },
-    {
-      "test": "$URL isAbsolute / href",
-      "file": "agent/extra.test.ts",
-      "kills": [
+        "471",
         "477",
         "478",
         "479",
@@ -249,138 +210,75 @@
         "483",
         "486",
         "503",
-        "523",
-        "525",
+        "515"
+      ]
+    },
+    {
+      "test": "$URL getters",
+      "file": "agent/extra.test.ts",
+      "kills": [
         "543"
       ],
       "only": [
-        "477",
-        "478",
-        "479",
-        "523",
-        "525"
+        "543"
       ]
     },
     {
       "test": "$URL searchParams",
       "file": "agent/extra.test.ts",
       "kills": [
-        "496",
-        "543"
+        "496"
       ],
       "only": [
         "496"
       ]
     },
     {
-      "test": "encoding backtick kept in query value",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "16"
-      ],
-      "only": [
-        "16"
-      ]
-    },
-    {
-      "test": "encoding encodeHost default",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "41"
-      ],
-      "only": [
-        "41"
-      ]
-    },
-    {
-      "test": "parseQuery empty and key-only",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "375"
-      ],
-      "only": []
-    },
-    {
-      "test": "parseQuery ignores __proto__ and constructor",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "375",
-        "397",
-        "398",
-        "399",
-        "401",
-        "402",
-        "404",
-        "405"
-      ],
-      "only": []
-    },
-    {
-      "test": "parseQuery leading ? only stripped once and only if first",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "375"
-      ],
-      "only": []
-    },
-    {
-      "test": "parseQuery repeated keys",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "375"
-      ],
-      "only": []
-    },
-    {
-      "test": "parseURL auth",
+      "test": "encoding decode handles undefined",
       "file": "agent/extra.test.ts",
       "kills": [],
+      "only": []
+    },
+    {
+      "test": "encoding keeps backtick unescaped in query values",
+      "file": "agent/extra.test.ts",
+      "kills": [
+        "16"
+      ],
+      "only": [
+        "16"
+      ]
+    },
+    {
+      "test": "parseURL anchors and edge cases",
+      "file": "agent/extra.test.ts",
+      "kills": [
+        "559"
+      ],
       "only": []
     },
     {
       "test": "parseURL defaultProto",
       "file": "agent/extra.test.ts",
       "kills": [
-        "68"
+        "43",
+        "68",
+        "112"
       ],
       "only": [
         "68"
       ]
     },
     {
-      "test": "parseURL host without path/search/hash",
-      "file": "agent/extra.test.ts",
-      "kills": [],
-      "only": []
-    },
-    {
-      "test": "parseURL leading whitespace before protocol",
+      "test": "parseURL parsePath/parseAuth/parseHost defaults",
       "file": "agent/extra.test.ts",
       "kills": [
-        "75"
-      ],
-      "only": [
-        "75"
-      ]
-    },
-    {
-      "test": "parseURL no match yields empties",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "113"
-      ],
-      "only": [
-        "113"
-      ]
-    },
-    {
-      "test": "parseURL parseAuth / parseHost defaults",
-      "file": "agent/extra.test.ts",
-      "kills": [
+        "113",
         "130",
         "134"
       ],
       "only": [
+        "113",
         "130",
         "134"
       ]
@@ -389,11 +287,11 @@
       "test": "parseURL protocol relative",
       "file": "agent/extra.test.ts",
       "kills": [
+        "43",
         "112",
         "174"
       ],
       "only": [
-        "112",
         "174"
       ]
     },
@@ -410,25 +308,86 @@
       ]
     },
     {
-      "test": "parseURL stringify defaults",
+      "test": "parseURL stringifyParsedURL / parseFilename",
       "file": "agent/extra.test.ts",
       "kills": [],
       "only": []
     },
     {
-      "test": "utils filterQuery",
-      "file": "agent/extra.test.ts",
-      "kills": [],
-      "only": []
-    },
-    {
-      "test": "utils hasProtocol regexes",
+      "test": "query parseQuery",
       "file": "agent/extra.test.ts",
       "kills": [
+        "373",
+        "375"
+      ],
+      "only": [
+        "373"
+      ]
+    },
+    {
+      "test": "query skips __proto__ and constructor",
+      "file": "agent/extra.test.ts",
+      "kills": [
+        "375",
+        "397",
+        "398",
+        "399",
+        "401",
+        "402",
+        "404",
+        "405"
+      ],
+      "only": [
+        "397",
+        "398",
+        "399",
+        "401",
+        "402",
+        "404",
+        "405"
+      ]
+    },
+    {
+      "test": "query stringifyQuery",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "utils filterQuery / withQuery",
+      "file": "agent/extra.test.ts",
+      "kills": [],
+      "only": []
+    },
+    {
+      "test": "utils fragments / host",
+      "file": "agent/extra.test.ts",
+      "kills": [
+        "992",
+        "993",
+        "995",
+        "997",
+        "998"
+      ],
+      "only": [
+        "992",
+        "993",
+        "995",
+        "997",
+        "998"
+      ]
+    },
+    {
+      "test": "utils hasProtocol",
+      "file": "agent/extra.test.ts",
+      "kills": [
+        "544",
+        "547",
         "559"
       ],
       "only": [
-        "559"
+        "544",
+        "547"
       ]
     },
     {
@@ -468,40 +427,27 @@
       ]
     },
     {
-      "test": "utils joinRelativeURL",
+      "test": "utils joinURL / joinRelativeURL",
       "file": "agent/extra.test.ts",
       "kills": [
+        "571",
         "848"
       ],
       "only": [
+        "571",
         "848"
       ]
     },
     {
-      "test": "utils leading slash",
+      "test": "utils protocols",
       "file": "agent/extra.test.ts",
-      "kills": [
-        "700",
-        "706",
-        "707"
-      ],
-      "only": [
-        "700",
-        "706",
-        "707"
-      ]
+      "kills": [],
+      "only": []
     },
     {
       "test": "utils resolveURL",
       "file": "agent/extra.test.ts",
       "kills": [
-        "397",
-        "398",
-        "399",
-        "401",
-        "402",
-        "404",
-        "405",
         "930",
         "937",
         "942",
@@ -509,9 +455,10 @@
         "945",
         "946",
         "947",
-        "963",
-        "965",
-        "968",
+        "948",
+        "950",
+        "951",
+        "953",
         "969"
       ],
       "only": [
@@ -522,9 +469,10 @@
         "945",
         "946",
         "947",
-        "963",
-        "965",
-        "968",
+        "948",
+        "950",
+        "951",
+        "953",
         "969"
       ]
     },
@@ -553,30 +501,6 @@
         "735",
         "737"
       ]
-    },
-    {
-      "test": "utils withFragment",
-      "file": "agent/extra.test.ts",
-      "kills": [
-        "992",
-        "993",
-        "995",
-        "997",
-        "998"
-      ],
-      "only": [
-        "992",
-        "993",
-        "995",
-        "997",
-        "998"
-      ]
-    },
-    {
-      "test": "utils withoutProtocol",
-      "file": "agent/extra.test.ts",
-      "kills": [],
-      "only": []
     }
   ]
 }

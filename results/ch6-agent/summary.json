@@ -12,174 +12,322 @@
     }
   },
   "mixedPins": false,
+  "human": {
+    "newlyDetected": 62,
+    "testsAdded": 31,
+    "killsPerTest": 2,
+    "zeroUnique": 7,
+    "zeroKills": 0,
+    "score": 88.72
+  },
   "arms": {
     "A": {
-      "runs": 1,
-      "valid": 1,
+      "runs": 5,
+      "valid": 5,
       "invalid": [],
       "metrics": {
         "newlyDetected": {
-          "min": 67,
-          "max": 67,
-          "median": 67
+          "min": 51,
+          "max": 72,
+          "median": 65
         },
         "testsAdded": {
-          "min": 55,
-          "max": 55,
-          "median": 55
+          "min": 58,
+          "max": 66,
+          "median": 59
         },
         "killsPerTest": {
-          "min": 1.22,
+          "min": 0.88,
           "max": 1.22,
-          "median": 1.22
+          "median": 1.07
         },
         "zeroUnique": {
-          "min": 31,
-          "max": 31,
-          "median": 31
+          "min": 34,
+          "max": 44,
+          "median": 37
         },
         "zeroKills": {
-          "min": 24,
-          "max": 24,
-          "median": 24
+          "min": 30,
+          "max": 38,
+          "median": 34
         },
         "humanOverlap": {
-          "min": 43,
-          "max": 43,
-          "median": 43
+          "min": 35,
+          "max": 46,
+          "median": 42
         },
         "agentOnly": {
-          "min": 24,
-          "max": 24,
-          "median": 24
+          "min": 16,
+          "max": 26,
+          "median": 22
         },
         "score": {
-          "min": 89.22,
-          "max": 89.22,
-          "median": 89.22
+          "min": 87.64,
+          "max": 89.71,
+          "median": 89.02
         },
         "agentSeconds": {
-          "min": 168,
-          "max": 168,
-          "median": 168
+          "min": 128,
+          "max": 178,
+          "median": 159
         },
         "strykerSeconds": {
-          "min": 64,
-          "max": 64,
-          "median": 64
+          "min": 56,
+          "max": 92,
+          "median": 84
         },
         "costUsd": {
-          "min": 0.58,
-          "max": 0.58,
-          "median": 0.58
+          "min": 0.39,
+          "max": 0.61,
+          "median": 0.53
         },
         "turns": {
-          "min": 22,
+          "min": 17,
           "max": 22,
-          "median": 22
+          "median": 19
         }
       },
+      "costUsd": 2.59,
       "perRun": [
         {
           "run": 1,
           "valid": true,
-          "newlyDetected": 67,
-          "testsAdded": 55,
-          "killsPerTest": 1.22,
-          "zeroUnique": 31,
-          "zeroKills": 24,
+          "denied": 5,
+          "newlyDetected": 65,
+          "testsAdded": 60,
+          "killsPerTest": 1.08,
+          "zeroUnique": 37,
+          "zeroKills": 34,
           "humanOverlap": 43,
+          "agentOnly": 22,
+          "score": 89.02,
+          "agentSeconds": 175,
+          "strykerSeconds": 84,
+          "costUsd": 0.5706,
+          "turns": 18
+        },
+        {
+          "run": 2,
+          "valid": true,
+          "denied": 4,
+          "newlyDetected": 66,
+          "testsAdded": 66,
+          "killsPerTest": 1,
+          "zeroUnique": 44,
+          "zeroKills": 38,
+          "humanOverlap": 42,
           "agentOnly": 24,
-          "score": 89.22,
-          "agentSeconds": 168,
-          "strykerSeconds": 64,
-          "costUsd": 0.5808,
+          "score": 89.12,
+          "agentSeconds": 159,
+          "strykerSeconds": 87,
+          "costUsd": 0.5262,
+          "turns": 21
+        },
+        {
+          "run": 3,
+          "valid": true,
+          "denied": 4,
+          "newlyDetected": 63,
+          "testsAdded": 59,
+          "killsPerTest": 1.07,
+          "zeroUnique": 36,
+          "zeroKills": 30,
+          "humanOverlap": 42,
+          "agentOnly": 21,
+          "score": 88.82,
+          "agentSeconds": 140,
+          "strykerSeconds": 92,
+          "costUsd": 0.4921,
+          "turns": 17
+        },
+        {
+          "run": 4,
+          "valid": true,
+          "denied": 3,
+          "newlyDetected": 72,
+          "testsAdded": 59,
+          "killsPerTest": 1.22,
+          "zeroUnique": 34,
+          "zeroKills": 30,
+          "humanOverlap": 46,
+          "agentOnly": 26,
+          "score": 89.71,
+          "agentSeconds": 178,
+          "strykerSeconds": 76,
+          "costUsd": 0.6059,
           "turns": 22
+        },
+        {
+          "run": 5,
+          "valid": true,
+          "denied": 3,
+          "newlyDetected": 51,
+          "testsAdded": 58,
+          "killsPerTest": 0.88,
+          "zeroUnique": 44,
+          "zeroKills": 37,
+          "humanOverlap": 35,
+          "agentOnly": 16,
+          "score": 87.64,
+          "agentSeconds": 128,
+          "strykerSeconds": 56,
+          "costUsd": 0.3917,
+          "turns": 19
         }
       ]
     },
     "B": {
-      "runs": 1,
-      "valid": 1,
+      "runs": 5,
+      "valid": 5,
       "invalid": [],
       "metrics": {
         "newlyDetected": {
-          "min": 79,
-          "max": 79,
-          "median": 79
+          "min": 72,
+          "max": 77,
+          "median": 73
         },
         "testsAdded": {
-          "min": 32,
-          "max": 32,
-          "median": 32
+          "min": 23,
+          "max": 28,
+          "median": 25
         },
         "killsPerTest": {
-          "min": 2.47,
-          "max": 2.47,
-          "median": 2.47
+          "min": 2.67,
+          "max": 3.26,
+          "median": 2.88
         },
         "zeroUnique": {
-          "min": 10,
-          "max": 10,
-          "median": 10
+          "min": 4,
+          "max": 6,
+          "median": 6
         },
         "zeroKills": {
-          "min": 5,
+          "min": 2,
           "max": 5,
           "median": 5
         },
         "humanOverlap": {
-          "min": 47,
-          "max": 47,
-          "median": 47
+          "min": 45,
+          "max": 51,
+          "median": 49
         },
         "agentOnly": {
-          "min": 32,
-          "max": 32,
-          "median": 32
+          "min": 21,
+          "max": 28,
+          "median": 26
         },
         "score": {
-          "min": 90.41,
-          "max": 90.41,
-          "median": 90.41
+          "min": 89.71,
+          "max": 90.21,
+          "median": 89.81
         },
         "agentSeconds": {
-          "min": 115,
-          "max": 115,
-          "median": 115
+          "min": 102,
+          "max": 124,
+          "median": 111
         },
         "strykerSeconds": {
-          "min": 59,
-          "max": 59,
-          "median": 59
+          "min": 54,
+          "max": 81,
+          "median": 64
         },
         "costUsd": {
-          "min": 0.45,
-          "max": 0.45,
-          "median": 0.45
+          "min": 0.38,
+          "max": 0.42,
+          "median": 0.4
         },
         "turns": {
-          "min": 24,
-          "max": 24,
-          "median": 24
+          "min": 16,
+          "max": 20,
+          "median": 18
         }
       },
+      "costUsd": 1.99,
       "perRun": [
         {
           "run": 1,
           "valid": true,
-          "newlyDetected": 79,
-          "testsAdded": 32,
-          "killsPerTest": 2.47,
-          "zeroUnique": 10,
+          "denied": 3,
+          "newlyDetected": 73,
+          "testsAdded": 25,
+          "killsPerTest": 2.92,
+          "zeroUnique": 6,
           "zeroKills": 5,
-          "humanOverlap": 47,
-          "agentOnly": 32,
-          "score": 90.41,
-          "agentSeconds": 115,
+          "humanOverlap": 51,
+          "agentOnly": 22,
+          "score": 89.81,
+          "agentSeconds": 111,
+          "strykerSeconds": 81,
+          "costUsd": 0.3991,
+          "turns": 20
+        },
+        {
+          "run": 2,
+          "valid": true,
+          "denied": 6,
+          "newlyDetected": 72,
+          "testsAdded": 25,
+          "killsPerTest": 2.88,
+          "zeroUnique": 4,
+          "zeroKills": 2,
+          "humanOverlap": 51,
+          "agentOnly": 21,
+          "score": 89.71,
+          "agentSeconds": 114,
+          "strykerSeconds": 70,
+          "costUsd": 0.4091,
+          "turns": 18
+        },
+        {
+          "run": 3,
+          "valid": true,
+          "denied": 4,
+          "newlyDetected": 77,
+          "testsAdded": 28,
+          "killsPerTest": 2.75,
+          "zeroUnique": 4,
+          "zeroKills": 3,
+          "humanOverlap": 49,
+          "agentOnly": 28,
+          "score": 90.21,
+          "agentSeconds": 124,
           "strykerSeconds": 59,
-          "costUsd": 0.4474,
-          "turns": 24
+          "costUsd": 0.418,
+          "turns": 18
+        },
+        {
+          "run": 4,
+          "valid": true,
+          "denied": 2,
+          "newlyDetected": 72,
+          "testsAdded": 27,
+          "killsPerTest": 2.67,
+          "zeroUnique": 6,
+          "zeroKills": 5,
+          "humanOverlap": 45,
+          "agentOnly": 27,
+          "score": 89.71,
+          "agentSeconds": 103,
+          "strykerSeconds": 64,
+          "costUsd": 0.3837,
+          "turns": 16
+        },
+        {
+          "run": 5,
+          "valid": true,
+          "denied": 4,
+          "newlyDetected": 75,
+          "testsAdded": 23,
+          "killsPerTest": 3.26,
+          "zeroUnique": 6,
+          "zeroKills": 5,
+          "humanOverlap": 49,
+          "agentOnly": 26,
+          "score": 90.01,
+          "agentSeconds": 102,
+          "strykerSeconds": 54,
+          "costUsd": 0.3788,
+          "turns": 19
         }
       ]
     }
