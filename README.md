@@ -150,8 +150,8 @@ This is a proof of concept. It is not maintained as a library.
 <!-- links:start -->
 ## Links
 
-- Write-up: [Reading a Mutation Report: 176 Mutants ufo's Tests Missed](https://garyparker.dev/blog/reading-a-mutation-report)
-- Video: [youtu.be/942aDMUMiHg](https://youtu.be/942aDMUMiHg)
+- Write-up: [Agents in the Loop: 2-5 Idle Tests With Survivors, 30-38 Without](https://garyparker.dev/blog/agents-in-the-loop-mutation-guided-test-writing)
+- Video: [youtu.be/83znhYaJyvA](https://youtu.be/83znhYaJyvA)
 - More experiments: [garyparker.dev/measured](https://garyparker.dev/measured)
 - Newsletter: [garyparker.dev/newsletter](https://garyparker.dev/newsletter)
 <!-- links:end -->
