@@ -1434,5 +1434,5 @@ All files    |  82.99 |   88.60 |      814 |        25 |        108 |       64 |
 -------------|--------|---------|----------|-----------|------------|----------|----------|
 12:13:20 (36989) ERROR MutationTestReportHelper Final mutation score 82.99 under breaking threshold 90, setting exit code to 1 (failure).
 12:13:20 (36989) INFO MutationTestReportHelper (improve mutation score or set `thresholds.break = null` to prevent this error in the future)
-12:13:20 (36989) INFO JsonReporter Your report can be found at: file:///private/tmp/ufo-ch5ev/reports/ch5/mutation.json
+12:13:20 (36989) INFO JsonReporter Your report can be found at: <clone>/reports/ch5/mutation.json
 12:13:20 (36989) INFO MutationTestExecutor Done in 1 minute and 9 seconds.
