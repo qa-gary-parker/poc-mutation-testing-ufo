@@ -150,8 +150,8 @@ This is a proof of concept. It is not maintained as a library.
 <!-- links:start -->
 ## Links
 
-- Write-up: [Agents in the Loop: 2-5 Idle Tests With Survivors, 30-38 Without](https://garyparker.dev/blog/agents-in-the-loop-mutation-guided-test-writing)
-- Video: [youtu.be/83znhYaJyvA](https://youtu.be/83znhYaJyvA)
+- Write-up: [Mutation Testing in CI Without the Bill: 4.5 to 6.8 Seconds, Not 70.5 to 107.4](https://garyparker.dev/blog/mutation-testing-in-ci-without-the-bill)
+- Video: [youtu.be/0XNdojsqx_Y](https://youtu.be/0XNdojsqx_Y)
 - More experiments: [garyparker.dev/measured](https://garyparker.dev/measured)
 - Newsletter: [garyparker.dev/newsletter](https://garyparker.dev/newsletter)
 <!-- links:end -->
