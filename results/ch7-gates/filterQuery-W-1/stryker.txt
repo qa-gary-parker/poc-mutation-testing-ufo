@@ -1,8 +1,8 @@
-14:03:02 (67763) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
-14:03:02 (67763) INFO Instrumenter Instrumented 1 source file(s) with 8 mutant(s)
-14:03:02 (67763) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
-14:03:03 (67763) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
-14:03:04 (67763) INFO DryRunExecutor Initial test run succeeded. Ran 470 tests in 1 second (net 37.14499800000033 ms, overhead 1001.8550019999997 ms).
+14:27:25 (7066) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:27:25 (7066) INFO Instrumenter Instrumented 1 source file(s) with 8 mutant(s)
+14:27:25 (7066) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:27:26 (7066) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:27:27 (7066) INFO DryRunExecutor Initial test run succeeded. Ran 470 tests in 0 seconds (net 36.8706240000007 ms, overhead 938.1293759999993 ms).
 
 
 [Survived] MethodExpression
@@ -14,17 +14,6 @@ Tests ran:
     filterQuery /foo?a=1&b=2 with () => false
     filterQuery /foo?a=1&b=2 with (k) => k === "b"
   and 3 more tests!
-
-
-[Survived] StringLiteral
-subject/src/utils.ts:371:23
--     if (!input.includes("?")) {
-+     if (!input.includes("")) {
-Tests ran:
-    filterQuery  with () => true
-    filterQuery /foo with () => false
-    filterQuery /foo?a=1&b=2 with () => true
-  and 5 more tests!
 
 
 [Survived] BlockStatement
@@ -49,21 +38,10 @@ Tests ran:
   and 5 more tests!
 
 
-[Survived] BlockStatement
-subject/src/utils.ts:371:29
--     if (!input.includes("?")) {
--       return input;
--     }
-+     if (!input.includes("?")) {}
-Tests ran:
-    filterQuery  with () => true
-    filterQuery /foo with () => false
-
-
-[Survived] ConditionalExpression
+[Survived] BooleanLiteral
 subject/src/utils.ts:371:7
 -     if (!input.includes("?")) {
-+     if (true) {
++     if (input.includes("?")) {
 Tests ran:
     filterQuery  with () => true
     filterQuery /foo with () => false
@@ -82,10 +60,32 @@ Tests ran:
   and 5 more tests!
 
 
-[Survived] BooleanLiteral
+[Survived] ConditionalExpression
 subject/src/utils.ts:371:7
 -     if (!input.includes("?")) {
-+     if (input.includes("?")) {
++     if (true) {
+Tests ran:
+    filterQuery  with () => true
+    filterQuery /foo with () => false
+    filterQuery /foo?a=1&b=2 with () => true
+  and 5 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:371:29
+-     if (!input.includes("?")) {
+-       return input;
+-     }
++     if (!input.includes("?")) {}
+Tests ran:
+    filterQuery  with () => true
+    filterQuery /foo with () => false
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:371:23
+-     if (!input.includes("?")) {
++     if (!input.includes("")) {
 Tests ran:
     filterQuery  with () => true
     filterQuery /foo with () => false
@@ -112,5 +112,5 @@ File      |  total | covered | # killed | # timeout | # survived | # no cov | # 
 All files |   0.00 |    0.00 |        0 |         0 |          8 |        0 |        0 |
  utils.ts |   0.00 |    0.00 |        0 |         0 |          8 |        0 |        0 |
 ----------|--------|---------|----------|-----------|------------|----------|----------|
-14:03:04 (67763) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
-14:03:04 (67763) INFO MutationTestExecutor Done in 2 seconds.
+14:27:27 (7066) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:27:27 (7066) INFO MutationTestExecutor Done in 2 seconds.

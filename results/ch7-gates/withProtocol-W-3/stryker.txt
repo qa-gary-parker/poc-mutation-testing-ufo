@@ -1,0 +1,58 @@
+14:28:16 (11334) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:28:16 (11334) INFO Instrumenter Instrumented 1 source file(s) with 6 mutant(s)
+14:28:16 (11334) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:28:16 (11334) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:28:17 (11334) INFO DryRunExecutor Initial test run succeeded. Ran 465 tests in 0 seconds (net 36.528210999997725 ms, overhead 941.4717890000022 ms).
+14:28:17 (11334) WARN MutantTestPlanner Detected 2 static mutants (33% of total) that are estimated to take 96% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:571:15
+-     if (!match) {
+-       // Protocol-relative input (e.g. `//example.com`)
+-       match = input.match(PROTOCOL_RELATIVE_PREFIX_RE);
+-     }
++     if (!match) {}
+Tests ran:
+    withHttp foo.bar.com
+    withHttps foo.bar.com
+    withProtocol //example.com
+  and 1 more test!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:571:7
+-     if (!match) {
++     if (false) {
+Tests ran:
+    withHttp https://example.com
+    withHttp ftp://example.com/test?foo
+    withHttp https://foo.com/test?query=123#hash
+  and 25 more tests!
+
+
+[Survived] Regex
+subject/src/utils.ts:14:37
+-   const PROTOCOL_RELATIVE_PREFIX_RE = /^\/{2,}/;
++   const PROTOCOL_RELATIVE_PREFIX_RE = /\/{2,}/;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:14:37
+-   const PROTOCOL_RELATIVE_PREFIX_RE = /^\/{2,}/;
++   const PROTOCOL_RELATIVE_PREFIX_RE = /^\//;
+Ran all tests for this mutant.
+
+Ran 161.00 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |  33.33 |   33.33 |        2 |         0 |          4 |        0 |        0 |
+ utils.ts |  33.33 |   33.33 |        2 |         0 |          4 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:28:19 (11334) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:28:19 (11334) INFO MutationTestExecutor Done in 2 seconds.

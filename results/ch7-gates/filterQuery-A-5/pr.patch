@@ -1,0 +1,88 @@
+diff --git a/subject/src/utils.ts b/subject/src/utils.ts
+index 8106c1d..7a9cc15 100644
+--- a/subject/src/utils.ts
++++ b/subject/src/utils.ts
+@@ -352,6 +352,34 @@ export function withQuery(input: string, query: QueryObject): string {
+   return stringifyParsedURL(parsed);
+ }
+ 
++/**
++ * Filters the query section of the URL, keeping only the entries for which the predicate returns `true`.
++ *
++ * @example
++ *
++ * ```js
++ * filterQuery("/foo?bar=1&baz=2", (key) => key !== "bar"); // "/foo?baz=2"
++ * filterQuery("/foo?bar=1&baz=2", (key) => key === "bar"); // "/foo?bar=1"
++ * ```
++ *
++ * @group utils
++ */
++export function filterQuery(
++  input: string,
++  predicate: (key: string, value: ParsedQuery[string]) => boolean,
++): string {
++  if (!input.includes("?")) {
++    return input;
++  }
++  const parsed = parseURL(input);
++  const query = parseQuery(parsed.search);
++  const filteredQuery = Object.fromEntries(
++    Object.entries(query).filter(([key, value]) => predicate(key, value)),
++  );
++  parsed.search = stringifyQuery(filteredQuery);
++  return stringifyParsedURL(parsed);
++}
++
+ /**
+  * Parses and decodes the query object of an input URL into an object.
+  *
+diff --git a/subject/test/query.test.ts b/subject/test/query.test.ts
+index 2171c8a..8a2dde4 100644
+--- a/subject/test/query.test.ts
++++ b/subject/test/query.test.ts
+@@ -1,5 +1,5 @@
+ import { describe, expect, test } from "vitest";
+-import { getQuery, withQuery } from "../src";
++import { filterQuery, getQuery, withQuery } from "../src";
+ 
+ describe("withQuery", () => {
+   const tests = [
+@@ -94,3 +94,37 @@ describe("getQuery", () => {
+     });
+   }
+ });
++
++describe("filterQuery", () => {
++  test("keeps only specified keys", () => {
++    expect(filterQuery("/path?foo=a&bar=b", (key) => key === "bar")).toBe(
++      "/path?bar=b",
++    );
++  });
++
++  test("removes specified keys", () => {
++    expect(filterQuery("/path?foo=a&bar=c", (key) => key !== "bar")).toBe(
++      "/path?foo=a",
++    );
++  });
++
++  test("filters by value, including array values", () => {
++    expect(
++      filterQuery("/path?a=1&a=2&b=3", (_key, value) => Array.isArray(value)),
++    ).toBe("/path?a=1&a=2");
++  });
++
++  test("removes the query separator when nothing remains", () => {
++    expect(filterQuery("/path?foo=a", () => false)).toBe("/path");
++  });
++
++  test("preserves host and hash", () => {
++    expect(
++      filterQuery("http://foo.com/path?foo=a&bar=b#hash", (k) => k === "foo"),
++    ).toBe("http://foo.com/path?foo=a#hash");
++  });
++
++  test("returns input without a query unchanged", () => {
++    expect(filterQuery("/path", () => false)).toBe("/path");
++  });
++});

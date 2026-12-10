@@ -20,23 +20,23 @@
   "arms": {
     "A": {
       "coverageGate": {
-        "states": 1,
+        "states": 15,
         "blocked": 0
       },
       "mutationGate": {
-        "states": 1,
-        "blocked": 1
+        "states": 15,
+        "blocked": 8
       },
       "noMutants": 0,
-      "blockedByEither": 1
+      "blockedByEither": 8
     },
     "H": {
       "coverageGate": {
-        "states": 1,
+        "states": 3,
         "blocked": 0
       },
       "mutationGate": {
-        "states": 1,
+        "states": 3,
         "blocked": 1
       },
       "noMutants": 0,
@@ -44,15 +44,15 @@
     },
     "W": {
       "coverageGate": {
-        "states": 1,
+        "states": 15,
         "blocked": 0
       },
       "mutationGate": {
-        "states": 1,
-        "blocked": 1
+        "states": 15,
+        "blocked": 15
       },
       "noMutants": 0,
-      "blockedByEither": 1
+      "blockedByEither": 15
     }
   },
   "states": [
@@ -92,6 +92,162 @@
         "seconds": 30,
         "turns": 12,
         "costUsd": 0.1246,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "filterQuery",
+      "arm": "A",
+      "run": 2,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 6,
+        "coveredLines": 6,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.8
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 3,
+          "killed": 3,
+          "timeout": 0,
+          "survived": 0,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 100,
+          "coveredScore": 100
+        },
+        "score": 100,
+        "noMutants": false,
+        "pass": true,
+        "seconds": 2.9
+      },
+      "caught": false,
+      "agent": {
+        "seconds": 19,
+        "turns": 8,
+        "costUsd": 0.0721,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "filterQuery",
+      "arm": "A",
+      "run": 3,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 8,
+        "coveredLines": 8,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.8
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 5,
+          "killed": 5,
+          "timeout": 0,
+          "survived": 0,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 100,
+          "coveredScore": 100
+        },
+        "score": 100,
+        "noMutants": false,
+        "pass": true,
+        "seconds": 3.1
+      },
+      "caught": false,
+      "agent": {
+        "seconds": 33,
+        "turns": 11,
+        "costUsd": 0.1268,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "filterQuery",
+      "arm": "A",
+      "run": 4,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 10,
+        "coveredLines": 10,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.8
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 10,
+          "killed": 7,
+          "timeout": 0,
+          "survived": 3,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 70,
+          "coveredScore": 70
+        },
+        "score": 70,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.1
+      },
+      "caught": true,
+      "agent": {
+        "seconds": 31,
+        "turns": 14,
+        "costUsd": 0.1114,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "filterQuery",
+      "arm": "A",
+      "run": 5,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 8,
+        "coveredLines": 8,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.8
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 8,
+          "killed": 5,
+          "timeout": 0,
+          "survived": 3,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 62.5,
+          "coveredScore": 62.5
+        },
+        "score": 62.5,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 2.8
+      },
+      "caught": true,
+      "agent": {
+        "seconds": 29,
+        "turns": 13,
+        "costUsd": 0.1003,
         "stopReason": "completed"
       }
     },
@@ -140,7 +296,7 @@
         "coveredLines": 8,
         "coveredPct": 100,
         "pass": true,
-        "seconds": 2.1
+        "seconds": 1.2
       },
       "mutationGate": {
         "mutants": {
@@ -158,7 +314,941 @@
         "score": 0,
         "noMutants": false,
         "pass": false,
+        "seconds": 3.1
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "filterQuery",
+      "arm": "W",
+      "run": 2,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 6,
+        "coveredLines": 6,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.2
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 3,
+          "killed": 0,
+          "timeout": 0,
+          "survived": 3,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 0,
+          "coveredScore": 0
+        },
+        "score": 0,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "filterQuery",
+      "arm": "W",
+      "run": 3,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 8,
+        "coveredLines": 8,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.4
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 5,
+          "killed": 0,
+          "timeout": 0,
+          "survived": 5,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 0,
+          "coveredScore": 0
+        },
+        "score": 0,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.2
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "filterQuery",
+      "arm": "W",
+      "run": 4,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 10,
+        "coveredLines": 10,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.3
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 10,
+          "killed": 0,
+          "timeout": 0,
+          "survived": 10,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 0,
+          "coveredScore": 0
+        },
+        "score": 0,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.5
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "filterQuery",
+      "arm": "W",
+      "run": 5,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 8,
+        "coveredLines": 8,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.4
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 8,
+          "killed": 0,
+          "timeout": 0,
+          "survived": 8,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 0,
+          "coveredScore": 0
+        },
+        "score": 0,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.1
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "withoutBase",
+      "arm": "A",
+      "run": 1,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 1,
+        "coveredLines": 1,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.8
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 4,
+          "killed": 3,
+          "timeout": 0,
+          "survived": 1,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 75,
+          "coveredScore": 75
+        },
+        "score": 75,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 2.9
+      },
+      "caught": true,
+      "agent": {
+        "seconds": 14,
+        "turns": 7,
+        "costUsd": 0.0512,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "withoutBase",
+      "arm": "A",
+      "run": 2,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 1,
+        "coveredLines": 1,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 2.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 4,
+          "killed": 3,
+          "timeout": 0,
+          "survived": 1,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 75,
+          "coveredScore": 75
+        },
+        "score": 75,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.3
+      },
+      "caught": true,
+      "agent": {
+        "seconds": 23,
+        "turns": 9,
+        "costUsd": 0.068,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "withoutBase",
+      "arm": "A",
+      "run": 3,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 1,
+        "coveredLines": 1,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.9
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 4,
+          "killed": 3,
+          "timeout": 0,
+          "survived": 1,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 75,
+          "coveredScore": 75
+        },
+        "score": 75,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.2
+      },
+      "caught": true,
+      "agent": {
+        "seconds": 15,
+        "turns": 7,
+        "costUsd": 0.053,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "withoutBase",
+      "arm": "A",
+      "run": 4,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 1,
+        "coveredLines": 1,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 4,
+          "killed": 3,
+          "timeout": 0,
+          "survived": 1,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 75,
+          "coveredScore": 75
+        },
+        "score": 75,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.1
+      },
+      "caught": true,
+      "agent": {
+        "seconds": 15,
+        "turns": 7,
+        "costUsd": 0.0529,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "withoutBase",
+      "arm": "A",
+      "run": 5,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 1,
+        "coveredLines": 1,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.8
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 4,
+          "killed": 3,
+          "timeout": 0,
+          "survived": 1,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 75,
+          "coveredScore": 75
+        },
+        "score": 75,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 2.8
+      },
+      "caught": true,
+      "agent": {
+        "seconds": 16,
+        "turns": 7,
+        "costUsd": 0.0519,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "withoutBase",
+      "arm": "H",
+      "run": 1,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 2,
+        "coveredLines": 2,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.4
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 5,
+          "killed": 4,
+          "timeout": 0,
+          "survived": 1,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 80,
+          "coveredScore": 80
+        },
+        "score": 80,
+        "noMutants": false,
+        "pass": true,
+        "seconds": 3.1
+      },
+      "caught": false,
+      "agent": null
+    },
+    {
+      "task": "withoutBase",
+      "arm": "W",
+      "run": 1,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 1,
+        "coveredLines": 1,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 4,
+          "killed": 2,
+          "timeout": 0,
+          "survived": 2,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 50,
+          "coveredScore": 50
+        },
+        "score": 50,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 2.9
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "withoutBase",
+      "arm": "W",
+      "run": 2,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 1,
+        "coveredLines": 1,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 4,
+          "killed": 2,
+          "timeout": 0,
+          "survived": 2,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 50,
+          "coveredScore": 50
+        },
+        "score": 50,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 2.9
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "withoutBase",
+      "arm": "W",
+      "run": 3,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 1,
+        "coveredLines": 1,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 4,
+          "killed": 2,
+          "timeout": 0,
+          "survived": 2,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 50,
+          "coveredScore": 50
+        },
+        "score": 50,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 2.9
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "withoutBase",
+      "arm": "W",
+      "run": 4,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 1,
+        "coveredLines": 1,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 4,
+          "killed": 2,
+          "timeout": 0,
+          "survived": 2,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 50,
+          "coveredScore": 50
+        },
+        "score": 50,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "withoutBase",
+      "arm": "W",
+      "run": 5,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 1,
+        "coveredLines": 1,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 4,
+          "killed": 2,
+          "timeout": 0,
+          "survived": 2,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 50,
+          "coveredScore": 50
+        },
+        "score": 50,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 2.8
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "withProtocol",
+      "arm": "A",
+      "run": 1,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 3,
+        "coveredLines": 3,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 6,
+          "killed": 6,
+          "timeout": 0,
+          "survived": 0,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 100,
+          "coveredScore": 100
+        },
+        "score": 100,
+        "noMutants": false,
+        "pass": true,
+        "seconds": 3.1
+      },
+      "caught": false,
+      "agent": {
+        "seconds": 21,
+        "turns": 10,
+        "costUsd": 0.0749,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "withProtocol",
+      "arm": "A",
+      "run": 2,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 3,
+        "coveredLines": 3,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.9
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 6,
+          "killed": 6,
+          "timeout": 0,
+          "survived": 0,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 100,
+          "coveredScore": 100
+        },
+        "score": 100,
+        "noMutants": false,
+        "pass": true,
+        "seconds": 3.1
+      },
+      "caught": false,
+      "agent": {
+        "seconds": 25,
+        "turns": 10,
+        "costUsd": 0.0773,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "withProtocol",
+      "arm": "A",
+      "run": 3,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 4,
+        "coveredLines": 4,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.9
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 6,
+          "killed": 5,
+          "timeout": 0,
+          "survived": 1,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 83.33,
+          "coveredScore": 83.33
+        },
+        "score": 83.33,
+        "noMutants": false,
+        "pass": true,
+        "seconds": 3.5
+      },
+      "caught": false,
+      "agent": {
+        "seconds": 24,
+        "turns": 11,
+        "costUsd": 0.0854,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "withProtocol",
+      "arm": "A",
+      "run": 4,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 2,
+        "coveredLines": 2,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.8
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 8,
+          "killed": 7,
+          "timeout": 0,
+          "survived": 1,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 87.5,
+          "coveredScore": 87.5
+        },
+        "score": 87.5,
+        "noMutants": false,
+        "pass": true,
+        "seconds": 3.9
+      },
+      "caught": false,
+      "agent": {
+        "seconds": 30,
+        "turns": 13,
+        "costUsd": 0.1075,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "withProtocol",
+      "arm": "A",
+      "run": 5,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 2,
+        "coveredLines": 2,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.9
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 6,
+          "killed": 5,
+          "timeout": 0,
+          "survived": 1,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 83.33,
+          "coveredScore": 83.33
+        },
+        "score": 83.33,
+        "noMutants": false,
+        "pass": true,
         "seconds": 3.6
+      },
+      "caught": false,
+      "agent": {
+        "seconds": 25,
+        "turns": 11,
+        "costUsd": 0.089,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "withProtocol",
+      "arm": "H",
+      "run": 1,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 3,
+        "coveredLines": 3,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.5
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 6,
+          "killed": 6,
+          "timeout": 0,
+          "survived": 0,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 100,
+          "coveredScore": 100
+        },
+        "score": 100,
+        "noMutants": false,
+        "pass": true,
+        "seconds": 3.2
+      },
+      "caught": false,
+      "agent": null
+    },
+    {
+      "task": "withProtocol",
+      "arm": "W",
+      "run": 1,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 3,
+        "coveredLines": 3,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.2
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 6,
+          "killed": 1,
+          "timeout": 0,
+          "survived": 5,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 16.67,
+          "coveredScore": 16.67
+        },
+        "score": 16.67,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 2.8
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "withProtocol",
+      "arm": "W",
+      "run": 2,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 3,
+        "coveredLines": 3,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 6,
+          "killed": 1,
+          "timeout": 0,
+          "survived": 5,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 16.67,
+          "coveredScore": 16.67
+        },
+        "score": 16.67,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 2.9
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "withProtocol",
+      "arm": "W",
+      "run": 3,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 4,
+        "coveredLines": 4,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 6,
+          "killed": 2,
+          "timeout": 0,
+          "survived": 4,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 33.33,
+          "coveredScore": 33.33
+        },
+        "score": 33.33,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.8
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "withProtocol",
+      "arm": "W",
+      "run": 4,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 2,
+        "coveredLines": 2,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 8,
+          "killed": 3,
+          "timeout": 0,
+          "survived": 5,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 37.5,
+          "coveredScore": 37.5
+        },
+        "score": 37.5,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 4
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "withProtocol",
+      "arm": "W",
+      "run": 5,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 2,
+        "coveredLines": 2,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 6,
+          "killed": 4,
+          "timeout": 0,
+          "survived": 2,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 66.67,
+          "coveredScore": 66.67
+        },
+        "score": 66.67,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.7
       },
       "caught": true,
       "agent": null

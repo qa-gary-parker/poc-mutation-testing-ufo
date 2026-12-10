@@ -1,0 +1,89 @@
+14:27:40 (8262) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:27:40 (8262) INFO Instrumenter Instrumented 1 source file(s) with 5 mutant(s)
+14:27:40 (8262) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:27:41 (8262) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:27:42 (8262) INFO DryRunExecutor Initial test run succeeded. Ran 471 tests in 1 second (net 36.613669999998365 ms, overhead 989.3863300000016 ms).
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:377:37
+-       if (predicate(key, query[key])) {
+-         filteredQuery[key] = query[key];
+-       }
++       if (predicate(key, query[key])) {}
+Tests ran:
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+    filterQuery /path?foo=a&bar=b -> /path?foo=a&bar=b
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:377:9
+-       if (predicate(key, query[key])) {
++       if (false) {
+Tests ran:
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+    filterQuery /path?foo=a&bar=b -> /path
+  and 4 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:377:9
+-       if (predicate(key, query[key])) {
++       if (true) {
+Tests ran:
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+    filterQuery /path?foo=a&bar=b -> /path
+  and 4 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:372:11
+-   ): string {
+-     const parsed = parseURL(input);
+-     const query = parseQuery(parsed.search);
+-     const filteredQuery: ParsedQuery = Object.create(null);
+-     for (const key of Object.keys(query)) {
+-       if (predicate(key, query[key])) {
+-         filteredQuery[key] = query[key];
+-       }
+-     }
+-     parsed.search = stringifyQuery(filteredQuery);
+-     return stringifyParsedURL(parsed);
+-   }
++   ): string {}
+Tests ran:
+    filterQuery  ->
+    filterQuery /path -> /path
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+  and 6 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:376:41
+-     for (const key of Object.keys(query)) {
+-       if (predicate(key, query[key])) {
+-         filteredQuery[key] = query[key];
+-       }
+-     }
++     for (const key of Object.keys(query)) {}
+Tests ran:
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+    filterQuery /path?foo=a&bar=b -> /path
+  and 4 more tests!
+
+
+Ran 7.20 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |   0.00 |    0.00 |        0 |         0 |          5 |        0 |        0 |
+ utils.ts |   0.00 |    0.00 |        0 |         0 |          5 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:27:42 (8262) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:27:42 (8262) INFO MutationTestExecutor Done in 2 seconds.

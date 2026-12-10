@@ -1,0 +1,58 @@
+14:27:32 (7662) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:27:33 (7662) INFO Instrumenter Instrumented 1 source file(s) with 3 mutant(s)
+14:27:33 (7662) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:27:33 (7662) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:27:34 (7662) INFO DryRunExecutor Initial test run succeeded. Ran 470 tests in 1 second (net 36.18722599999978 ms, overhead 999.8127740000002 ms).
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:370:11
+-   ): string {
+-     const parsed = parseURL(input);
+-     const query = parseQuery(parsed.search);
+-     const filteredQuery = Object.fromEntries(
+-       Object.entries(query).filter(([key, value]) => predicate(key, value)),
+-     );
+-     parsed.search = stringifyQuery(filteredQuery);
+-     return stringifyParsedURL(parsed);
+-   }
++   ): string {}
+Tests ran:
+    filterQuery  ->
+    filterQuery / -> /
+    filterQuery /?a=1&b=2 -> /?a=1&b=2
+  and 5 more tests!
+
+
+[Survived] ArrowFunction
+subject/src/utils.ts:374:34
+-       Object.entries(query).filter(([key, value]) => predicate(key, value)),
++       Object.entries(query).filter(() => undefined),
+Tests ran:
+    filterQuery  ->
+    filterQuery / -> /
+    filterQuery /?a=1&b=2 -> /?a=1&b=2
+  and 5 more tests!
+
+
+[Survived] MethodExpression
+subject/src/utils.ts:374:5
+-       Object.entries(query).filter(([key, value]) => predicate(key, value)),
++       Object.entries(query),
+Tests ran:
+    filterQuery  ->
+    filterQuery / -> /
+    filterQuery /?a=1&b=2 -> /?a=1&b=2
+  and 5 more tests!
+
+
+Ran 8.00 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |   0.00 |    0.00 |        0 |         0 |          3 |        0 |        0 |
+ utils.ts |   0.00 |    0.00 |        0 |         0 |          3 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:27:34 (7662) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:27:34 (7662) INFO MutationTestExecutor Done in 1 second.

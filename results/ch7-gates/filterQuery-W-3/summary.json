@@ -1,0 +1,80 @@
+{
+  "task": "filterQuery",
+  "arm": "W",
+  "run": 3,
+  "upstream": {
+    "pr": 287,
+    "mergeSha": "3c4b43de1128f2c04c2131db9a7e9fe2c7daf0d5"
+  },
+  "date": "2026-12-10",
+  "model": "claude-sonnet-5-5",
+  "cli": null,
+  "node": "v24.14.1",
+  "os": "Darwin 24.6.0 arm64",
+  "cpu": "Apple M4 Max x 14",
+  "vitest": "4.1.5",
+  "@vitest/coverage-v8": "4.1.5",
+  "@stryker-mutator/core": "10.1.1",
+  "@stryker-mutator/vitest-runner": "10.1.1",
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "threshold": 80,
+  "changedFiles": {
+    "src/utils.ts": 30
+  },
+  "valid": true,
+  "reasons": [],
+  "agent": {
+    "weakenedFrom": "filterQuery-A-3",
+    "weakened": {
+      "rows": 0,
+      "chains": 1,
+      "files": {
+        "test/query.test.ts": {
+          "chains": 1,
+          "rows": 0
+        }
+      }
+    }
+  },
+  "coverage": {
+    "suitePasses": true,
+    "seconds": 1.4,
+    "changedLines": 8,
+    "coveredLines": 8,
+    "coveredPct": 100,
+    "uncovered": [],
+    "pass": true
+  },
+  "mutation": {
+    "seconds": 3.2,
+    "mutate": [
+      "subject/src/utils.ts:355-384"
+    ],
+    "mutants": {
+      "total": 5,
+      "killed": 0,
+      "timeout": 0,
+      "survived": 5,
+      "noCoverage": 0,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 0,
+      "coveredScore": 0
+    },
+    "survivors": [
+      "src/utils.ts:377:37 BlockStatement Survived",
+      "src/utils.ts:377:9 ConditionalExpression Survived",
+      "src/utils.ts:377:9 ConditionalExpression Survived",
+      "src/utils.ts:372:11 BlockStatement Survived",
+      "src/utils.ts:376:41 BlockStatement Survived"
+    ],
+    "noMutants": false,
+    "score": 0,
+    "pass": false
+  }
+}

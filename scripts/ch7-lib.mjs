@@ -133,3 +133,12 @@ const srcCode = (patch) =>
     .flatMap((f) => f.split('\n').filter((l) => l.startsWith('+') && !l.startsWith('+++')).map((l) => l.slice(1).trim()))
     .filter((l) => l && !/^(\/\/|\/\*|\*)/.test(l));
 export const matchesUpstreamSrc = (patch, humanPatch) => JSON.stringify(srcCode(patch)) === JSON.stringify(srcCode(humanPatch));
+
+export const testDiff = (patch) => patch.split(/^(?=diff --git )/m).filter((f) => f.startsWith('diff --git a/subject/test/')).join('');
+
+// Why a W run is not a weakened copy of its A run, or null
+export const weakInvalid = (patch, aPatch, weakened) => {
+  if (testDiff(patch) === testDiff(aPatch)) return 'W test diff equals the A test diff';
+  if (weakened.rows + weakened.chains === 0) return 'W removed no assertions';
+  return null;
+};

@@ -7,7 +7,7 @@ import { join, relative } from 'node:path';
 import os from 'node:os';
 import { pkg, readJson } from './report-lib.mjs';
 import { denial, scrubber } from './ch6-lib.mjs';
-import { addedLines, applyPatch, checkTaskClone, coverageGate, git, installGateFiles, loadTask, makeTaskClone, matchesUpstreamSrc, mutationGate, prPatch, removeClone, taskDir, THRESHOLD } from './ch7-lib.mjs';
+import { addedLines, applyPatch, checkTaskClone, coverageGate, git, installGateFiles, loadTask, makeTaskClone, matchesUpstreamSrc, mutationGate, prPatch, removeClone, taskDir, THRESHOLD, weakInvalid } from './ch7-lib.mjs';
 import { weaken } from './ch7-seed.mjs';
 
 const MODEL = 'claude-sonnet-5-5';
@@ -75,19 +75,30 @@ if (arm === 'H') {
   applyPatch(dir, readFileSync(source, 'utf8'));
   git(dir, ['add', '-A', '--', 'subject']);
   const tests = addedLines(dir, 'subject/test');
-  const weakened = {};
-  for (const [file, lines] of tests) {
-    const path = join(dir, file);
-    const { code, replaced } = weaken(readFileSync(path, 'utf8'), new Set(lines));
-    writeFileSync(path, code);
-    weakened[file.replace('subject/', '')] = replaced;
+  const files = {};
+  const weakened = { rows: 0, chains: 0 };
+  try {
+    for (const [file, lines] of tests) {
+      const path = join(dir, file);
+      const { code, replaced, rows } = weaken(readFileSync(path, 'utf8'), new Set(lines));
+      writeFileSync(path, code);
+      files[file.replace('subject/', '')] = { chains: replaced, rows };
+      weakened.chains += replaced;
+      weakened.rows += rows;
+    }
+  } catch (err) {
+    reasons.push(`seed cannot weaken the tests: ${err.message}`);
   }
-  agent = { weakenedFrom: `${taskId}-A-${n}`, assertionsRemoved: weakened };
+  agent = { weakenedFrom: `${taskId}-A-${n}`, weakened: { ...weakened, files } };
 }
 
 const patch = prPatch(dir);
 writeFileSync(join(OUT, 'pr.patch'), patch);
 const added = addedLines(dir);
+if (arm === 'W' && !reasons.length) {
+  const why = weakInvalid(patch, readFileSync(join(OUT_ROOT, `${taskId}-A-${n}`, 'pr.patch'), 'utf8'), agent.weakened);
+  if (why) reasons.push(why);
+}
 if (arm === 'A' && !added.size) reasons.push('no change under subject/src');
 const state = {
   task: taskId, arm, run: Number(n), upstream: { pr: task.meta.pr, mergeSha: task.meta.mergeSha },

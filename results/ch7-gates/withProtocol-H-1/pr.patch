@@ -1,0 +1,42 @@
+diff --git a/subject/src/utils.ts b/subject/src/utils.ts
+index c17715a..ea98aba 100644
+--- a/subject/src/utils.ts
++++ b/subject/src/utils.ts
+@@ -565,7 +565,10 @@ export function withoutProtocol(input: string): string {
+  * @group utils
+  */
+ export function withProtocol(input: string, protocol: string): string {
+-  const match = input.match(PROTOCOL_REGEX);
++  let match = input.match(PROTOCOL_REGEX);
++  if (!match) {
++    match = input.match(/^\/{2,}/);
++  }
+   if (!match) {
+     return protocol + input;
+   }
+diff --git a/subject/test/utilities.test.ts b/subject/test/utilities.test.ts
+index c7fd057..16c3f12 100644
+--- a/subject/test/utilities.test.ts
++++ b/subject/test/utilities.test.ts
+@@ -178,6 +178,21 @@ describe("withHttps", () => {
+ 
+ describe("withProtocol", () => {
+   const tests = [
++    {
++      input: "example.com",
++      protocol: "https://",
++      out: "https://example.com",
++    },
++    {
++      input: "//example.com",
++      protocol: "https://",
++      out: "https://example.com",
++    },
++    {
++      input: "://example.com", // Malformed URL is considered without protocol
++      protocol: "https://",
++      out: "https://://example.com",
++    },
+     {
+       input: "http://example.com",
+       protocol: "https://",

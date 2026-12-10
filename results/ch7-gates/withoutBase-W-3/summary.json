@@ -1,0 +1,77 @@
+{
+  "task": "withoutBase",
+  "arm": "W",
+  "run": 3,
+  "upstream": {
+    "pr": 335,
+    "mergeSha": "5cd9e676711af3f4e4b5398ddf6ca8d52c1c7e1f"
+  },
+  "date": "2026-12-10",
+  "model": "claude-sonnet-5-5",
+  "cli": null,
+  "node": "v24.14.1",
+  "os": "Darwin 24.6.0 arm64",
+  "cpu": "Apple M4 Max x 14",
+  "vitest": "4.1.5",
+  "@vitest/coverage-v8": "4.1.5",
+  "@stryker-mutator/core": "10.1.1",
+  "@stryker-mutator/vitest-runner": "10.1.1",
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "threshold": 80,
+  "changedFiles": {
+    "src/utils.ts": 2
+  },
+  "valid": true,
+  "reasons": [],
+  "agent": {
+    "weakenedFrom": "withoutBase-A-3",
+    "weakened": {
+      "rows": 4,
+      "chains": 1,
+      "files": {
+        "test/base.test.ts": {
+          "chains": 1,
+          "rows": 4
+        }
+      }
+    }
+  },
+  "coverage": {
+    "suitePasses": true,
+    "seconds": 1.1,
+    "changedLines": 1,
+    "coveredLines": 1,
+    "coveredPct": 100,
+    "uncovered": [],
+    "pass": true
+  },
+  "mutation": {
+    "seconds": 2.9,
+    "mutate": [
+      "subject/src/utils.ts:332-333"
+    ],
+    "mutants": {
+      "total": 4,
+      "killed": 2,
+      "timeout": 0,
+      "survived": 2,
+      "noCoverage": 0,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 50,
+      "coveredScore": 50
+    },
+    "survivors": [
+      "src/utils.ts:333:32 Regex Survived",
+      "src/utils.ts:333:32 Regex Survived"
+    ],
+    "noMutants": false,
+    "score": 50,
+    "pass": false
+  }
+}

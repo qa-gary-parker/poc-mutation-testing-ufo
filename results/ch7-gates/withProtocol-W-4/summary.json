@@ -1,0 +1,82 @@
+{
+  "task": "withProtocol",
+  "arm": "W",
+  "run": 4,
+  "upstream": {
+    "pr": 242,
+    "mergeSha": "62199a0cc84727b7b4666aaca8ff04cca2f68f3a"
+  },
+  "date": "2026-12-10",
+  "model": "claude-sonnet-5-5",
+  "cli": null,
+  "node": "v24.14.1",
+  "os": "Darwin 24.6.0 arm64",
+  "cpu": "Apple M4 Max x 14",
+  "vitest": "4.1.5",
+  "@vitest/coverage-v8": "4.1.5",
+  "@stryker-mutator/core": "10.1.1",
+  "@stryker-mutator/vitest-runner": "10.1.1",
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "threshold": 80,
+  "changedFiles": {
+    "src/utils.ts": 7
+  },
+  "valid": true,
+  "reasons": [],
+  "agent": {
+    "weakenedFrom": "withProtocol-A-4",
+    "weakened": {
+      "rows": 3,
+      "chains": 1,
+      "files": {
+        "test/utilities.test.ts": {
+          "chains": 1,
+          "rows": 3
+        }
+      }
+    }
+  },
+  "coverage": {
+    "suitePasses": true,
+    "seconds": 1.1,
+    "changedLines": 2,
+    "coveredLines": 2,
+    "coveredPct": 100,
+    "uncovered": [],
+    "pass": true
+  },
+  "mutation": {
+    "seconds": 4,
+    "mutate": [
+      "subject/src/utils.ts:14-14",
+      "subject/src/utils.ts:564-564",
+      "subject/src/utils.ts:570-574"
+    ],
+    "mutants": {
+      "total": 8,
+      "killed": 3,
+      "timeout": 0,
+      "survived": 5,
+      "noCoverage": 0,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 37.5,
+      "coveredScore": 37.5
+    },
+    "survivors": [
+      "src/utils.ts:14:40 Regex Survived",
+      "src/utils.ts:14:40 Regex Survived",
+      "src/utils.ts:14:40 Regex Survived",
+      "src/utils.ts:14:40 Regex Survived",
+      "src/utils.ts:14:40 Regex Survived"
+    ],
+    "noMutants": false,
+    "score": 37.5,
+    "pass": false
+  }
+}

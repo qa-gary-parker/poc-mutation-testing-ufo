@@ -1,0 +1,28 @@
+14:23:19 (98075) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:23:19 (98075) INFO Instrumenter Instrumented 1 source file(s) with 4 mutant(s)
+14:23:19 (98075) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:23:20 (98075) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:23:21 (98075) INFO DryRunExecutor Initial test run succeeded. Ran 465 tests in 1 second (net 35.81071199999985 ms, overhead 972.1892880000001 ms).
+
+
+[Survived] Regex
+subject/src/utils.ts:333:32
+-     return "/" + trimmed.replace(/^\/+/, "");
++     return "/" + trimmed.replace(/\/+/, "");
+Tests ran:
+    withoutBase "/base"-"/base/"
+    withoutBase "/base/"-"/base"
+    withoutBase "/base/a"-"/base"
+  and 9 more tests!
+
+
+Ran 6.00 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |  75.00 |   75.00 |        3 |         0 |          1 |        0 |        0 |
+ utils.ts |  75.00 |   75.00 |        3 |         0 |          1 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:23:21 (98075) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:23:21 (98075) INFO MutationTestExecutor Done in 2 seconds.

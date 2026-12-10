@@ -1,0 +1,43 @@
+diff --git a/subject/src/utils.ts b/subject/src/utils.ts
+index c17715a..9593b52 100644
+--- a/subject/src/utils.ts
++++ b/subject/src/utils.ts
+@@ -567,6 +567,11 @@ export function withoutProtocol(input: string): string {
+ export function withProtocol(input: string, protocol: string): string {
+   const match = input.match(PROTOCOL_REGEX);
+   if (!match) {
++    const relativeMatch = input.match(PROTOCOL_RELATIVE_REGEX);
++    if (relativeMatch) {
++      // Drop the leading slashes but keep the first host character
++      return protocol + input.slice(relativeMatch[0].length - 1);
++    }
+     return protocol + input;
+   }
+   return protocol + input.slice(match[0].length);
+diff --git a/subject/test/utilities.test.ts b/subject/test/utilities.test.ts
+index c7fd057..7f58703 100644
+--- a/subject/test/utilities.test.ts
++++ b/subject/test/utilities.test.ts
+@@ -209,6 +209,22 @@ describe("withProtocol", () => {
+       protocol: "callto://",
+       out: "callto://+1234567890",
+     },
++    {
++      input: "//example.com",
++      protocol: "ftp://",
++      out: "ftp://example.com",
++    },
++    {
++      input: "//example.com/test?foo#bar",
++      protocol: "https://",
++      out: "https://example.com/test?foo#bar",
++    },
++    { input: "//example.com", protocol: "", out: "example.com" },
++    {
++      input: "/path/to/file",
++      protocol: "https://",
++      out: "https:///path/to/file",
++    },
+   ];
+ 
+   for (const t of tests) {

@@ -1,0 +1,99 @@
+{
+  "task": "filterQuery",
+  "arm": "A",
+  "run": 4,
+  "upstream": {
+    "pr": 287,
+    "mergeSha": "3c4b43de1128f2c04c2131db9a7e9fe2c7daf0d5"
+  },
+  "date": "2026-12-10",
+  "model": "claude-sonnet-5-5",
+  "cli": "2.1.334 (Claude Code)",
+  "node": "v24.14.1",
+  "os": "Darwin 24.6.0 arm64",
+  "cpu": "Apple M4 Max x 14",
+  "vitest": "4.1.5",
+  "@vitest/coverage-v8": "4.1.5",
+  "@stryker-mutator/core": "10.1.1",
+  "@stryker-mutator/vitest-runner": "10.1.1",
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "threshold": 80,
+  "changedFiles": {
+    "src/utils.ts": 31
+  },
+  "valid": true,
+  "reasons": [],
+  "matchesUpstreamSrc": false,
+  "agent": {
+    "cli": "2.1.334 (Claude Code)",
+    "seconds": 31,
+    "timedOut": false,
+    "turns": 14,
+    "costUsd": 0.1114,
+    "tokens": {
+      "input": 22,
+      "output": 4361,
+      "cacheRead": 239041,
+      "cacheCreation": 10963
+    },
+    "stopReason": "completed",
+    "isError": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "permissionDenials": [
+      "Bash: {\"command\":\"cd subject; python3 - <<'E'\\np='src/utils.ts'\\ns=open(p).read()\\nm=\\\"/**\\\\n * Parses and decodes the query o",
+      "Bash: {\"command\":\"cd subject; grep -n \\\"QueryValue\\\" src/*.ts | head -3; git status --short; ls ..; cat ../package.json | grep",
+      "Bash: {\"command\":\"cat >> test/query.test.ts <<'EOF'\\n\\ndescribe(\\\"filterQuery\\\", () => {\\n  const tests = [\\n    { input: \\\"/p"
+    ],
+    "toolCalls": {
+      "Bash": 8,
+      "Read": 2,
+      "Edit": 3
+    },
+    "testRuns": 3,
+    "filesWritten": [
+      "subject/src/utils.ts",
+      "subject/test/query.test.ts"
+    ]
+  },
+  "coverage": {
+    "suitePasses": true,
+    "seconds": 0.8,
+    "changedLines": 10,
+    "coveredLines": 10,
+    "coveredPct": 100,
+    "uncovered": [],
+    "pass": true
+  },
+  "mutation": {
+    "seconds": 3.1,
+    "mutate": [
+      "subject/src/utils.ts:355-385"
+    ],
+    "mutants": {
+      "total": 10,
+      "killed": 7,
+      "timeout": 0,
+      "survived": 3,
+      "noCoverage": 0,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 70,
+      "coveredScore": 70
+    },
+    "survivors": [
+      "src/utils.ts:371:7 ConditionalExpression Survived",
+      "src/utils.ts:371:29 BlockStatement Survived",
+      "src/utils.ts:371:23 StringLiteral Survived"
+    ],
+    "noMutants": false,
+    "score": 70,
+    "pass": false
+  }
+}
