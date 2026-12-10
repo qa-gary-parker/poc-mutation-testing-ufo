@@ -1,0 +1,116 @@
+14:03:02 (67763) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:03:02 (67763) INFO Instrumenter Instrumented 1 source file(s) with 8 mutant(s)
+14:03:02 (67763) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:03:03 (67763) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:03:04 (67763) INFO DryRunExecutor Initial test run succeeded. Ran 470 tests in 1 second (net 37.14499800000033 ms, overhead 1001.8550019999997 ms).
+
+
+[Survived] MethodExpression
+subject/src/utils.ts:377:5
+-       Object.entries(query).filter(([key, value]) => predicate(key, value)),
++       Object.entries(query),
+Tests ran:
+    filterQuery /foo?a=1&b=2 with () => true
+    filterQuery /foo?a=1&b=2 with () => false
+    filterQuery /foo?a=1&b=2 with (k) => k === "b"
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:371:23
+-     if (!input.includes("?")) {
++     if (!input.includes("")) {
+Tests ran:
+    filterQuery  with () => true
+    filterQuery /foo with () => false
+    filterQuery /foo?a=1&b=2 with () => true
+  and 5 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:370:11
+-   ): string {
+-     if (!input.includes("?")) {
+-       return input;
+-     }
+-     const parsed = parseURL(input);
+-     const query = parseQuery(parsed.search);
+-     const filteredQuery = Object.fromEntries(
+-       Object.entries(query).filter(([key, value]) => predicate(key, value)),
+-     );
+-     parsed.search = stringifyQuery(filteredQuery);
+-     return stringifyParsedURL(parsed);
+-   }
++   ): string {}
+Tests ran:
+    filterQuery  with () => true
+    filterQuery /foo with () => false
+    filterQuery /foo?a=1&b=2 with () => true
+  and 5 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:371:29
+-     if (!input.includes("?")) {
+-       return input;
+-     }
++     if (!input.includes("?")) {}
+Tests ran:
+    filterQuery  with () => true
+    filterQuery /foo with () => false
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:371:7
+-     if (!input.includes("?")) {
++     if (true) {
+Tests ran:
+    filterQuery  with () => true
+    filterQuery /foo with () => false
+    filterQuery /foo?a=1&b=2 with () => true
+  and 5 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:371:7
+-     if (!input.includes("?")) {
++     if (false) {
+Tests ran:
+    filterQuery  with () => true
+    filterQuery /foo with () => false
+    filterQuery /foo?a=1&b=2 with () => true
+  and 5 more tests!
+
+
+[Survived] BooleanLiteral
+subject/src/utils.ts:371:7
+-     if (!input.includes("?")) {
++     if (input.includes("?")) {
+Tests ran:
+    filterQuery  with () => true
+    filterQuery /foo with () => false
+    filterQuery /foo?a=1&b=2 with () => true
+  and 5 more tests!
+
+
+[Survived] ArrowFunction
+subject/src/utils.ts:377:34
+-       Object.entries(query).filter(([key, value]) => predicate(key, value)),
++       Object.entries(query).filter(() => undefined),
+Tests ran:
+    filterQuery /foo?a=1&b=2 with () => true
+    filterQuery /foo?a=1&b=2 with () => false
+    filterQuery /foo?a=1&b=2 with (k) => k === "b"
+  and 3 more tests!
+
+
+Ran 6.75 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |   0.00 |    0.00 |        0 |         0 |          8 |        0 |        0 |
+ utils.ts |   0.00 |    0.00 |        0 |         0 |          8 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:03:04 (67763) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:03:04 (67763) INFO MutationTestExecutor Done in 2 seconds.

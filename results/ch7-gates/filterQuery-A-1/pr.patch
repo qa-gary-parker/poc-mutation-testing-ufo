@@ -1,0 +1,85 @@
+diff --git a/subject/src/utils.ts b/subject/src/utils.ts
+index 8106c1d..32fbf99 100644
+--- a/subject/src/utils.ts
++++ b/subject/src/utils.ts
+@@ -352,6 +352,34 @@ export function withQuery(input: string, query: QueryObject): string {
+   return stringifyParsedURL(parsed);
+ }
+ 
++/**
++ * Removes the query parameters for which the predicate returns a falsy value.
++ *
++ * @example
++ *
++ * ```js
++ * filterQuery("/foo?bar=1&baz=2", (key) => key !== "bar"); // "/foo?baz=2"
++ * filterQuery("/foo?bar=1&baz=2", (key) => key === "bar"); // "/foo?bar=1"
++ * ```
++ *
++ * @group utils
++ */
++export function filterQuery(
++  input: string,
++  predicate: (key: string, value: string | string[]) => boolean,
++): string {
++  if (!input.includes("?")) {
++    return input;
++  }
++  const parsed = parseURL(input);
++  const query = parseQuery(parsed.search);
++  const filteredQuery = Object.fromEntries(
++    Object.entries(query).filter(([key, value]) => predicate(key, value)),
++  );
++  parsed.search = stringifyQuery(filteredQuery);
++  return stringifyParsedURL(parsed);
++}
++
+ /**
+  * Parses and decodes the query object of an input URL into an object.
+  *
+diff --git a/subject/test/query.test.ts b/subject/test/query.test.ts
+index 2171c8a..d535861 100644
+--- a/subject/test/query.test.ts
++++ b/subject/test/query.test.ts
+@@ -1,5 +1,5 @@
+ import { describe, expect, test } from "vitest";
+-import { getQuery, withQuery } from "../src";
++import { filterQuery, getQuery, withQuery } from "../src";
+ 
+ describe("withQuery", () => {
+   const tests = [
+@@ -94,3 +94,34 @@ describe("getQuery", () => {
+     });
+   }
+ });
++
++describe("filterQuery", () => {
++  const tests = [
++    { input: "", predicate: () => true, out: "" },
++    { input: "/foo", predicate: () => false, out: "/foo" },
++    { input: "/foo?a=1&b=2", predicate: () => true, out: "/foo?a=1&b=2" },
++    { input: "/foo?a=1&b=2", predicate: () => false, out: "/foo" },
++    { input: "/foo?a=1&b=2", predicate: (k) => k === "b", out: "/foo?b=2" },
++    { input: "/foo?a=1&b=2", predicate: (k) => k !== "b", out: "/foo?a=1" },
++    {
++      input: "/foo?a=1&a=2&b=3#hash",
++      predicate: (k) => k === "a",
++      out: "/foo?a=1&a=2#hash",
++    },
++    {
++      input: "http://x.com/foo?a=1&b=2",
++      predicate: (_k, v) => v === "2",
++      out: "http://x.com/foo?b=2",
++    },
++  ] as Array<{
++    input: string;
++    predicate: (key: string, value: string | string[]) => boolean;
++    out: string;
++  }>;
++
++  for (const t of tests) {
++    test(`${t.input} with ${t.predicate}`, () => {
++      expect(filterQuery(t.input, t.predicate)).toBe(t.out);
++    });
++  }
++});

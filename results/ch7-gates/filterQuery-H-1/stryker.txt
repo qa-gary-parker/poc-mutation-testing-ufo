@@ -1,0 +1,47 @@
+10:57:41 (32305) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+10:57:41 (32305) INFO Instrumenter Instrumented 1 source file(s) with 8 mutant(s)
+10:57:41 (32305) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+10:57:41 (32305) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+10:57:43 (32305) INFO DryRunExecutor Initial test run succeeded. Ran 465 tests in 1 second (net 37.46846800000145 ms, overhead 1155.5315319999986 ms).
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:370:29
+-     if (!input.includes("?")) {
+-       return input;
+-     }
++     if (!input.includes("?")) {}
+Tests ran:
+    filterQuery /foo filter "bar"
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:370:7
+-     if (!input.includes("?")) {
++     if (false) {
+Tests ran:
+    filterQuery /foo filter "bar"
+    filterQuery /foo?bar=1 filter "bar"
+    filterQuery /foo?bar=1&baz=2 filter "bar"
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:370:23
+-     if (!input.includes("?")) {
++     if (!input.includes("")) {
+Tests ran:
+    filterQuery /foo filter "bar"
+    filterQuery /foo?bar=1 filter "bar"
+    filterQuery /foo?bar=1&baz=2 filter "bar"
+
+
+Ran 1.88 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |  62.50 |   62.50 |        5 |         0 |          3 |        0 |        0 |
+ utils.ts |  62.50 |   62.50 |        5 |         0 |          3 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+10:57:43 (32305) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+10:57:43 (32305) INFO MutationTestExecutor Done in 2 seconds.

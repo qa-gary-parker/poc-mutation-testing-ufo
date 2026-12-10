@@ -1,0 +1,13 @@
+{
+  "id": "filterQuery",
+  "repo": "unjs/ufo",
+  "pr": 287,
+  "issue": 230,
+  "title": "feat: add `filterQuery` utility",
+  "mergeSha": "3c4b43de1128f2c04c2131db9a7e9fe2c7daf0d5",
+  "mergedAt": "2025-04-07T14:31:07Z",
+  "revertApplies": true,
+  "suitePasses": true,
+  "tests": 486,
+  "seconds": 5.5
+}

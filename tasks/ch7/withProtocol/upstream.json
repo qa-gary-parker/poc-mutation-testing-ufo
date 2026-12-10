@@ -1,0 +1,17 @@
+{
+  "id": "withProtocol",
+  "repo": "unjs/ufo",
+  "pr": 242,
+  "issue": 241,
+  "title": "fix(withProtocol): consider relative protocol",
+  "mergeSha": "62199a0cc84727b7b4666aaca8ff04cca2f68f3a",
+  "mergedAt": "2024-07-16T18:28:12Z",
+  "swap": {
+    "replaces": "unjs/ufo#212 withoutHost",
+    "reason": "Reverse-applying #212 fails on the pin: a later upstream edit changed the withoutHost doc comment. The next candidate, #193 (withFragment), fails the same way; #199 is not a pull request. #242 reverses cleanly and the reverted suite passes."
+  },
+  "revertApplies": true,
+  "suitePasses": true,
+  "tests": 486,
+  "seconds": 1.8
+}

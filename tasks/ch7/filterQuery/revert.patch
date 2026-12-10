@@ -1,0 +1,72 @@
+diff --git a/subject/src/utils.ts b/subject/src/utils.ts
+index ea98aba..8106c1d 100644
+--- a/subject/src/utils.ts
++++ b/subject/src/utils.ts
+@@ -352,34 +352,6 @@ export function withQuery(input: string, query: QueryObject): string {
+   return stringifyParsedURL(parsed);
+ }
+ 
+-/**
+- * Removes the query section of the URL.
+- *
+- * @example
+- *
+- * ```js
+- * filterQuery("/foo?bar=1&baz=2", (key) => key !== "bar"); // "/foo?baz=2"
+- * ```
+- *
+- * @group utils
+- */
+-export function filterQuery(
+-  input: string,
+-  predicate: (key: string, value: string | string[]) => boolean,
+-): string {
+-  if (!input.includes("?")) {
+-    return input;
+-  }
+-
+-  const parsed = parseURL(input);
+-  const query = parseQuery(parsed.search);
+-  const filteredQuery = Object.fromEntries(
+-    Object.entries(query).filter(([key, value]) => predicate(key, value)),
+-  );
+-  parsed.search = stringifyQuery(filteredQuery);
+-  return stringifyParsedURL(parsed);
+-}
+-
+ /**
+  * Parses and decodes the query object of an input URL into an object.
+  *
+diff --git a/subject/test/query.test.ts b/subject/test/query.test.ts
+index 8ef15e4..2171c8a 100644
+--- a/subject/test/query.test.ts
++++ b/subject/test/query.test.ts
+@@ -1,5 +1,5 @@
+ import { describe, expect, test } from "vitest";
+-import { filterQuery, getQuery, withQuery } from "../src";
++import { getQuery, withQuery } from "../src";
+ 
+ describe("withQuery", () => {
+   const tests = [
+@@ -72,21 +72,6 @@ describe("withQuery", () => {
+   }
+ });
+ 
+-describe("filterQuery", () => {
+-  const tests = [
+-    { input: "/foo", out: "/foo" },
+-    { input: "/foo?bar=1", out: "/foo" },
+-    { input: "/foo?bar=1&baz=2", out: "/foo?baz=2" },
+-  ];
+-  const predicate = (key: string) => key !== "bar";
+-
+-  for (const t of tests) {
+-    test(t.input.toString() + ' filter "bar"', () => {
+-      expect(filterQuery(t.input, predicate)).toBe(t.out);
+-    });
+-  }
+-});
+-
+ describe("getQuery", () => {
+   const tests = {
+     "http://foo.com/foo?test=123&unicode=%E5%A5%BD": {
