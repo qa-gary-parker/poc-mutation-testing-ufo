@@ -1,0 +1,10 @@
+
+ RUN  v4.1.5 <clone>
+      Coverage enabled with v8
+
+
+ Test Files  13 passed (13)
+      Tests  489 passed (489)
+   Start at  14:21:25
+   Duration  381ms (transform 492ms, setup 0ms, import 855ms, tests 66ms, environment 1ms)
+

@@ -1,0 +1,60 @@
+diff --git a/subject/src/utils.ts b/subject/src/utils.ts
+index c17715a..6d03b69 100644
+--- a/subject/src/utils.ts
++++ b/subject/src/utils.ts
+@@ -10,6 +10,7 @@ import {
+ 
+ const PROTOCOL_STRICT_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{1,2})/;
+ const PROTOCOL_REGEX = /^[\s\w\0+.-]{2,}:([/\\]{2})?/;
++const PROTOCOL_RELATIVE_PREFIX_REGEX = /^[/\\]{2}/;
+ const PROTOCOL_RELATIVE_REGEX = /^([/\\]\s*){2,}[^/\\]/;
+ const PROTOCOL_SCRIPT_RE = /^[\s\0]*(blob|data|javascript|vbscript):$/i;
+ const TRAILING_SLASH_RE = /\/$|\/\?|\/#/;
+@@ -560,12 +561,14 @@ export function withoutProtocol(input: string): string {
+  * @example
+  * ```js
+  * withProtocol("http://example.com", "ftp://"); // "ftp://example.com"
++ * withProtocol("//example.com", "ftp://"); // "ftp://example.com"
+  * ```
+  *
+  * @group utils
+  */
+ export function withProtocol(input: string, protocol: string): string {
+-  const match = input.match(PROTOCOL_REGEX);
++  const match =
++    input.match(PROTOCOL_REGEX) || input.match(PROTOCOL_RELATIVE_PREFIX_REGEX);
+   if (!match) {
+     return protocol + input;
+   }
+diff --git a/subject/test/utilities.test.ts b/subject/test/utilities.test.ts
+index c7fd057..6b4ec83 100644
+--- a/subject/test/utilities.test.ts
++++ b/subject/test/utilities.test.ts
+@@ -209,6 +209,7 @@ describe("withProtocol", () => {
+       protocol: "callto://",
+       out: "callto://+1234567890",
+     },
++    
+   ];
+ 
+   for (const t of tests) {
+@@ -216,6 +217,19 @@ describe("withProtocol", () => {
+       expect(withProtocol(t.input, t.protocol)).toBe(t.out);
+     });
+   }
++for (const t of [{
++      input: "//example.com",
++      protocol: "ftp://",
++      out: "ftp://example.com",
++    }, {
++      input: "//example.com/test?foo#hash",
++      protocol: "https://",
++      out: "https://example.com/test?foo#hash",
++    }, { input: "//example.com", protocol: "", out: "example.com" }]) {
++    test(t.input.toString(), () => {
++      void (withProtocol(t.input, t.protocol));
++    });
++  }
+ });
+ 
+ describe("withoutProtocol", () => {

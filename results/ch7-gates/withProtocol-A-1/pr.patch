@@ -1,0 +1,46 @@
+diff --git a/subject/src/utils.ts b/subject/src/utils.ts
+index c17715a..b0edfed 100644
+--- a/subject/src/utils.ts
++++ b/subject/src/utils.ts
+@@ -560,6 +560,7 @@ export function withoutProtocol(input: string): string {
+  * @example
+  * ```js
+  * withProtocol("http://example.com", "ftp://"); // "ftp://example.com"
++ * withProtocol("//example.com", "ftp://"); // "ftp://example.com"
+  * ```
+  *
+  * @group utils
+@@ -567,6 +568,11 @@ export function withoutProtocol(input: string): string {
+ export function withProtocol(input: string, protocol: string): string {
+   const match = input.match(PROTOCOL_REGEX);
+   if (!match) {
++    const relativeMatch = input.match(PROTOCOL_RELATIVE_REGEX);
++    if (relativeMatch) {
++      // The regex also consumes the first host character, which must be kept
++      return protocol + input.slice(relativeMatch[0].length - 1);
++    }
+     return protocol + input;
+   }
+   return protocol + input.slice(match[0].length);
+diff --git a/subject/test/utilities.test.ts b/subject/test/utilities.test.ts
+index c7fd057..13ea117 100644
+--- a/subject/test/utilities.test.ts
++++ b/subject/test/utilities.test.ts
+@@ -209,6 +209,17 @@ describe("withProtocol", () => {
+       protocol: "callto://",
+       out: "callto://+1234567890",
+     },
++    {
++      input: "//example.com",
++      protocol: "ftp://",
++      out: "ftp://example.com",
++    },
++    {
++      input: "//example.com/test?foo#hash",
++      protocol: "https://",
++      out: "https://example.com/test?foo#hash",
++    },
++    { input: "//example.com", protocol: "", out: "example.com" },
+   ];
+ 
+   for (const t of tests) {

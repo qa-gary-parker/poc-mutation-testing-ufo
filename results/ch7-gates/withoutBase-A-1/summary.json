@@ -1,0 +1,94 @@
+{
+  "task": "withoutBase",
+  "arm": "A",
+  "run": 1,
+  "upstream": {
+    "pr": 335,
+    "mergeSha": "5cd9e676711af3f4e4b5398ddf6ca8d52c1c7e1f"
+  },
+  "date": "2026-12-10",
+  "model": "claude-sonnet-5-5",
+  "cli": "2.1.334 (Claude Code)",
+  "node": "v24.14.1",
+  "os": "Darwin 24.6.0 arm64",
+  "cpu": "Apple M4 Max x 14",
+  "vitest": "4.1.5",
+  "@vitest/coverage-v8": "4.1.5",
+  "@stryker-mutator/core": "10.1.1",
+  "@stryker-mutator/vitest-runner": "10.1.1",
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "threshold": 80,
+  "changedFiles": {
+    "src/utils.ts": 2
+  },
+  "valid": true,
+  "reasons": [],
+  "matchesUpstreamSrc": false,
+  "agent": {
+    "cli": "2.1.334 (Claude Code)",
+    "seconds": 14,
+    "timedOut": false,
+    "turns": 7,
+    "costUsd": 0.0512,
+    "tokens": {
+      "input": 10,
+      "output": 1388,
+      "cacheRead": 96333,
+      "cacheCreation": 6906
+    },
+    "stopReason": "completed",
+    "isError": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "permissionDenials": [],
+    "toolCalls": {
+      "Grep": 1,
+      "Read": 2,
+      "Edit": 2,
+      "Bash": 1
+    },
+    "testRuns": 1,
+    "filesWritten": [
+      "subject/src/utils.ts",
+      "subject/test/base.test.ts"
+    ]
+  },
+  "coverage": {
+    "suitePasses": true,
+    "seconds": 0.8,
+    "changedLines": 1,
+    "coveredLines": 1,
+    "coveredPct": 100,
+    "uncovered": [],
+    "pass": true
+  },
+  "mutation": {
+    "seconds": 2.9,
+    "mutate": [
+      "subject/src/utils.ts:332-333"
+    ],
+    "mutants": {
+      "total": 4,
+      "killed": 3,
+      "timeout": 0,
+      "survived": 1,
+      "noCoverage": 0,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 75,
+      "coveredScore": 75
+    },
+    "survivors": [
+      "src/utils.ts:333:32 Regex Survived"
+    ],
+    "noMutants": false,
+    "score": 75,
+    "pass": false
+  }
+}

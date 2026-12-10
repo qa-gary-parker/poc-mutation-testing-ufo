@@ -1,0 +1,146 @@
+14:27:47 (8854) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:27:47 (8854) INFO Instrumenter Instrumented 1 source file(s) with 10 mutant(s)
+14:27:47 (8854) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:27:48 (8854) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:27:49 (8854) INFO DryRunExecutor Initial test run succeeded. Ran 468 tests in 1 second (net 37.88370500000025 ms, overhead 1155.1162949999998 ms).
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:377:41
+-     for (const key of Object.keys(query)) {
+-       if (predicate(key, query[key])) {
+-         filtered[key] = query[key];
+-       }
+-     }
++     for (const key of Object.keys(query)) {}
+Tests ran:
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+    filterQuery /path?foo=a&bar=b#hash -> /path#hash
+  and 2 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:378:9
+-       if (predicate(key, query[key])) {
++       if (true) {
+Tests ran:
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+    filterQuery /path?foo=a&bar=b#hash -> /path#hash
+  and 2 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:371:29
+-     if (!input.includes("?")) {
+-       return input;
+-     }
++     if (!input.includes("?")) {}
+Tests ran:
+    filterQuery /path -> /path
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:370:11
+-   ): string {
+-     if (!input.includes("?")) {
+-       return input;
+-     }
+-     const parsed = parseURL(input);
+-     const query = parseQuery(parsed.search);
+-     const filtered: ParsedQuery = {};
+-     for (const key of Object.keys(query)) {
+-       if (predicate(key, query[key])) {
+-         filtered[key] = query[key];
+-       }
+-     }
+-     parsed.search = stringifyQuery(filtered);
+-     return stringifyParsedURL(parsed);
+-   }
++   ): string {}
+Tests ran:
+    filterQuery /path -> /path
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:371:7
+-     if (!input.includes("?")) {
++     if (true) {
+Tests ran:
+    filterQuery /path -> /path
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+  and 3 more tests!
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:371:23
+-     if (!input.includes("?")) {
++     if (!input.includes("")) {
+Tests ran:
+    filterQuery /path -> /path
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+  and 3 more tests!
+
+
+[Survived] BooleanLiteral
+subject/src/utils.ts:371:7
+-     if (!input.includes("?")) {
++     if (input.includes("?")) {
+Tests ran:
+    filterQuery /path -> /path
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:371:7
+-     if (!input.includes("?")) {
++     if (false) {
+Tests ran:
+    filterQuery /path -> /path
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:378:9
+-       if (predicate(key, query[key])) {
++       if (false) {
+Tests ran:
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+    filterQuery /path?foo=a&bar=b#hash -> /path#hash
+  and 2 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:378:37
+-       if (predicate(key, query[key])) {
+-         filtered[key] = query[key];
+-       }
++       if (predicate(key, query[key])) {}
+Tests ran:
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+    filterQuery /path?a=1&a=2&b=3 -> /path?a=1&a=2
+  and 1 more test!
+
+
+Ran 5.00 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |   0.00 |    0.00 |        0 |         0 |         10 |        0 |        0 |
+ utils.ts |   0.00 |    0.00 |        0 |         0 |         10 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:27:49 (8854) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:27:49 (8854) INFO MutationTestExecutor Done in 2 seconds.

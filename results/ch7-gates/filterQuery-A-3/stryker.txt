@@ -1,0 +1,17 @@
+14:16:59 (81302) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:16:59 (81302) INFO Instrumenter Instrumented 1 source file(s) with 5 mutant(s)
+14:16:59 (81302) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:17:00 (81302) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:17:01 (81302) INFO DryRunExecutor Initial test run succeeded. Ran 471 tests in 0 seconds (net 36.163373000001286 ms, overhead 948.8366269999988 ms).
+
+
+Ran 1.00 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files | 100.00 |  100.00 |        5 |         0 |          0 |        0 |        0 |
+ utils.ts | 100.00 |  100.00 |        5 |         0 |          0 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:17:01 (81302) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:17:01 (81302) INFO MutationTestExecutor Done in 2 seconds.

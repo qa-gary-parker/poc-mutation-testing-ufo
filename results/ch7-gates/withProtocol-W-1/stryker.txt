@@ -1,0 +1,67 @@
+14:28:02 (10110) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:28:02 (10110) INFO Instrumenter Instrumented 1 source file(s) with 6 mutant(s)
+14:28:02 (10110) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:28:03 (10110) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:28:04 (10110) INFO DryRunExecutor Initial test run succeeded. Ran 465 tests in 0 seconds (net 34.9470059999997 ms, overhead 920.0529940000004 ms).
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:572:24
+-       if (relativeMatch) {
+-         // The regex also consumes the first host character, which must be kept
+-         return protocol + input.slice(relativeMatch[0].length - 1);
+-       }
++       if (relativeMatch) {}
+Tests ran:
+    withProtocol //example.com
+    withProtocol //example.com/test?foo#hash
+
+
+[Survived] ArithmeticOperator
+subject/src/utils.ts:574:14
+-         return protocol + input.slice(relativeMatch[0].length - 1);
++         return protocol - input.slice(relativeMatch[0].length - 1);
+Tests ran:
+    withProtocol //example.com
+    withProtocol //example.com/test?foo#hash
+
+
+[Survived] MethodExpression
+subject/src/utils.ts:574:25
+-         return protocol + input.slice(relativeMatch[0].length - 1);
++         return protocol + input;
+Tests ran:
+    withProtocol //example.com
+    withProtocol //example.com/test?foo#hash
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:572:9
+-       if (relativeMatch) {
++       if (false) {
+Tests ran:
+    withHttp foo.bar.com
+    withHttps foo.bar.com
+    withProtocol //example.com
+  and 1 more test!
+
+
+[Survived] ArithmeticOperator
+subject/src/utils.ts:574:37
+-         return protocol + input.slice(relativeMatch[0].length - 1);
++         return protocol + input.slice(relativeMatch[0].length + 1);
+Tests ran:
+    withProtocol //example.com
+    withProtocol //example.com/test?foo#hash
+
+
+Ran 3.00 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |  16.67 |   16.67 |        1 |         0 |          5 |        0 |        0 |
+ utils.ts |  16.67 |   16.67 |        1 |         0 |          5 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:28:04 (10110) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:28:04 (10110) INFO MutationTestExecutor Done in 1 second.

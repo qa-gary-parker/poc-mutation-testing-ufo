@@ -1,0 +1,98 @@
+{
+  "task": "withProtocol",
+  "arm": "A",
+  "run": 3,
+  "upstream": {
+    "pr": 242,
+    "mergeSha": "62199a0cc84727b7b4666aaca8ff04cca2f68f3a"
+  },
+  "date": "2026-12-10",
+  "model": "claude-sonnet-5-5",
+  "cli": "2.1.334 (Claude Code)",
+  "node": "v24.14.1",
+  "os": "Darwin 24.6.0 arm64",
+  "cpu": "Apple M4 Max x 14",
+  "vitest": "4.1.5",
+  "@vitest/coverage-v8": "4.1.5",
+  "@stryker-mutator/core": "10.1.1",
+  "@stryker-mutator/vitest-runner": "10.1.1",
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4"
+  },
+  "threshold": 80,
+  "changedFiles": {
+    "src/utils.ts": 7
+  },
+  "valid": true,
+  "reasons": [],
+  "matchesUpstreamSrc": false,
+  "agent": {
+    "cli": "2.1.334 (Claude Code)",
+    "seconds": 24,
+    "timedOut": false,
+    "turns": 11,
+    "costUsd": 0.0854,
+    "tokens": {
+      "input": 14,
+      "output": 3011,
+      "cacheRead": 146649,
+      "cacheCreation": 10143
+    },
+    "stopReason": "completed",
+    "isError": false,
+    "models": [
+      "claude-sonnet-5-5"
+    ],
+    "permissionDenials": [
+      "Bash: {\"command\":\"python3 - <<'E'\\np='src/utils.ts'\\ns=open(p).read()\\ns=s.replace(\\\"\\\"\\\"  const match = input.match(PROTOCOL_"
+    ],
+    "toolCalls": {
+      "Grep": 1,
+      "Read": 2,
+      "Bash": 3,
+      "Edit": 4
+    },
+    "testRuns": 2,
+    "filesWritten": [
+      "subject/src/utils.ts",
+      "subject/test/utilities.test.ts"
+    ]
+  },
+  "coverage": {
+    "suitePasses": true,
+    "seconds": 0.9,
+    "changedLines": 4,
+    "coveredLines": 4,
+    "coveredPct": 100,
+    "uncovered": [],
+    "pass": true
+  },
+  "mutation": {
+    "seconds": 3.5,
+    "mutate": [
+      "subject/src/utils.ts:14-14",
+      "subject/src/utils.ts:564-564",
+      "subject/src/utils.ts:570-574"
+    ],
+    "mutants": {
+      "total": 6,
+      "killed": 5,
+      "timeout": 0,
+      "survived": 1,
+      "noCoverage": 0,
+      "runtimeErrors": 0,
+      "compileErrors": 0,
+      "ignored": 0,
+      "score": 83.33,
+      "coveredScore": 83.33
+    },
+    "survivors": [
+      "src/utils.ts:14:37 Regex Survived"
+    ],
+    "noMutants": false,
+    "score": 83.33,
+    "pass": true
+  }
+}

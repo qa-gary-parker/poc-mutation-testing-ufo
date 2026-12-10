@@ -29,13 +29,20 @@
   "reasons": [],
   "agent": {
     "weakenedFrom": "filterQuery-A-1",
-    "assertionsRemoved": {
-      "test/query.test.ts": 1
+    "weakened": {
+      "rows": 0,
+      "chains": 1,
+      "files": {
+        "test/query.test.ts": {
+          "chains": 1,
+          "rows": 0
+        }
+      }
     }
   },
   "coverage": {
     "suitePasses": true,
-    "seconds": 2.1,
+    "seconds": 1.2,
     "changedLines": 8,
     "coveredLines": 8,
     "coveredPct": 100,
@@ -43,7 +50,7 @@
     "pass": true
   },
   "mutation": {
-    "seconds": 3.6,
+    "seconds": 3.1,
     "mutate": [
       "subject/src/utils.ts:355-382"
     ],
@@ -61,12 +68,12 @@
     },
     "survivors": [
       "src/utils.ts:377:5 MethodExpression Survived",
-      "src/utils.ts:371:23 StringLiteral Survived",
       "src/utils.ts:370:11 BlockStatement Survived",
-      "src/utils.ts:371:29 BlockStatement Survived",
-      "src/utils.ts:371:7 ConditionalExpression Survived",
-      "src/utils.ts:371:7 ConditionalExpression Survived",
       "src/utils.ts:371:7 BooleanLiteral Survived",
+      "src/utils.ts:371:7 ConditionalExpression Survived",
+      "src/utils.ts:371:7 ConditionalExpression Survived",
+      "src/utils.ts:371:29 BlockStatement Survived",
+      "src/utils.ts:371:23 StringLiteral Survived",
       "src/utils.ts:377:34 ArrowFunction Survived"
     ],
     "noMutants": false,

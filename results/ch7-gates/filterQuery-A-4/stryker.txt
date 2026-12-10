@@ -1,0 +1,49 @@
+14:17:36 (82485) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:17:37 (82485) INFO Instrumenter Instrumented 1 source file(s) with 10 mutant(s)
+14:17:37 (82485) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:17:37 (82485) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:17:38 (82485) INFO DryRunExecutor Initial test run succeeded. Ran 468 tests in 1 second (net 35.73458100000016 ms, overhead 964.2654189999998 ms).
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:371:7
+-     if (!input.includes("?")) {
++     if (false) {
+Tests ran:
+    filterQuery /path -> /path
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+  and 3 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:371:29
+-     if (!input.includes("?")) {
+-       return input;
+-     }
++     if (!input.includes("?")) {}
+Tests ran:
+    filterQuery /path -> /path
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:371:23
+-     if (!input.includes("?")) {
++     if (!input.includes("")) {
+Tests ran:
+    filterQuery /path -> /path
+    filterQuery /path?foo=a&bar=b -> /path?bar=b
+    filterQuery /path?foo=a&bar=b -> /path?foo=a
+  and 3 more tests!
+
+
+Ran 2.20 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |  70.00 |   70.00 |        7 |         0 |          3 |        0 |        0 |
+ utils.ts |  70.00 |   70.00 |        7 |         0 |          3 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:17:39 (82485) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:17:39 (82485) INFO MutationTestExecutor Done in 2 seconds.

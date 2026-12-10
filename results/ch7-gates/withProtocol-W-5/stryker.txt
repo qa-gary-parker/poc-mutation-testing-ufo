@@ -1,0 +1,33 @@
+14:28:31 (12645) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:28:32 (12645) INFO Instrumenter Instrumented 1 source file(s) with 6 mutant(s)
+14:28:32 (12645) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:28:32 (12645) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:28:33 (12645) INFO DryRunExecutor Initial test run succeeded. Ran 465 tests in 0 seconds (net 36.31233800000041 ms, overhead 923.6876619999996 ms).
+14:28:33 (12645) WARN MutantTestPlanner Detected 3 static mutants (50% of total) that are estimated to take 98% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)
+
+
+[Survived] Regex
+subject/src/utils.ts:13:40
+-   const PROTOCOL_RELATIVE_PREFIX_REGEX = /^[/\\]{2}/;
++   const PROTOCOL_RELATIVE_PREFIX_REGEX = /^[/\\]/;
+Ran all tests for this mutant.
+
+[Survived] Regex
+subject/src/utils.ts:13:40
+-   const PROTOCOL_RELATIVE_PREFIX_REGEX = /^[/\\]{2}/;
++   const PROTOCOL_RELATIVE_PREFIX_REGEX = /[/\\]{2}/;
+Ran all tests for this mutant.
+
+Ran 191.50 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |  66.67 |   66.67 |        4 |         0 |          2 |        0 |        0 |
+ utils.ts |  66.67 |   66.67 |        4 |         0 |          2 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:28:34 (12645) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:28:34 (12645) INFO MutationTestExecutor Done in 2 seconds.

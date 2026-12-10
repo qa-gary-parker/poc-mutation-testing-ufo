@@ -1,0 +1,28 @@
+diff --git a/subject/src/utils.ts b/subject/src/utils.ts
+index 19004d9..6bbcc01 100644
+--- a/subject/src/utils.ts
++++ b/subject/src/utils.ts
+@@ -329,7 +329,8 @@ export function withoutBase(input: string, base: string) {
+     return input;
+   }
+   const trimmed = input.slice(_base.length);
+-  return trimmed[0] === "/" ? trimmed : "/" + trimmed;
++  // Collapse leading slashes to avoid producing a protocol-relative URL (`//host`)
++  return "/" + trimmed.replace(/^\/+/, "");
+ }
+ 
+ /**
+diff --git a/subject/test/base.test.ts b/subject/test/base.test.ts
+index 8fcaf56..71b2abb 100644
+--- a/subject/test/base.test.ts
++++ b/subject/test/base.test.ts
+@@ -62,6 +62,9 @@ describe("withoutBase", () => {
+     },
+     { base: "/admin", input: "/admin-dashboard", out: "/admin-dashboard" },
+     { base: "/admin/", input: "/admin/dashboard", out: "/dashboard" },
++    { base: "/legacy", input: "/legacy//evil.com", out: "/evil.com" },
++    { base: "/legacy/", input: "/legacy//evil.com", out: "/evil.com" },
++    { base: "/legacy", input: "/legacy////evil.com/a", out: "/evil.com/a" },
+   ];
+ 
+   for (const t of tests) {

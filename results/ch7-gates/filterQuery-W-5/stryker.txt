@@ -1,0 +1,115 @@
+14:27:55 (9447) INFO ProjectReader Found 1 of 49 file(s) to be mutated.
+14:27:55 (9447) INFO Instrumenter Instrumented 1 source file(s) with 8 mutant(s)
+14:27:55 (9447) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+14:27:56 (9447) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+14:27:57 (9447) INFO DryRunExecutor Initial test run succeeded. Ran 468 tests in 1 second (net 35.72012599999988 ms, overhead 986.2798740000001 ms).
+
+
+[Survived] MethodExpression
+subject/src/utils.ts:377:5
+-       Object.entries(query).filter(([key, value]) => predicate(key, value)),
++       Object.entries(query),
+Tests ran:
+    filterQuery keeps only specified keys
+    filterQuery removes specified keys
+    filterQuery filters by value, including array values
+  and 2 more tests!
+
+
+[Survived] StringLiteral
+subject/src/utils.ts:371:23
+-     if (!input.includes("?")) {
++     if (!input.includes("")) {
+Tests ran:
+    filterQuery keeps only specified keys
+    filterQuery removes specified keys
+    filterQuery filters by value, including array values
+  and 3 more tests!
+
+
+[Survived] BooleanLiteral
+subject/src/utils.ts:371:7
+-     if (!input.includes("?")) {
++     if (input.includes("?")) {
+Tests ran:
+    filterQuery keeps only specified keys
+    filterQuery removes specified keys
+    filterQuery filters by value, including array values
+  and 3 more tests!
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:371:29
+-     if (!input.includes("?")) {
+-       return input;
+-     }
++     if (!input.includes("?")) {}
+Tests ran:
+    filterQuery returns input without a query unchanged
+
+
+[Survived] BlockStatement
+subject/src/utils.ts:370:11
+-   ): string {
+-     if (!input.includes("?")) {
+-       return input;
+-     }
+-     const parsed = parseURL(input);
+-     const query = parseQuery(parsed.search);
+-     const filteredQuery = Object.fromEntries(
+-       Object.entries(query).filter(([key, value]) => predicate(key, value)),
+-     );
+-     parsed.search = stringifyQuery(filteredQuery);
+-     return stringifyParsedURL(parsed);
+-   }
++   ): string {}
+Tests ran:
+    filterQuery keeps only specified keys
+    filterQuery removes specified keys
+    filterQuery filters by value, including array values
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:371:7
+-     if (!input.includes("?")) {
++     if (true) {
+Tests ran:
+    filterQuery keeps only specified keys
+    filterQuery removes specified keys
+    filterQuery filters by value, including array values
+  and 3 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/utils.ts:371:7
+-     if (!input.includes("?")) {
++     if (false) {
+Tests ran:
+    filterQuery keeps only specified keys
+    filterQuery removes specified keys
+    filterQuery filters by value, including array values
+  and 3 more tests!
+
+
+[Survived] ArrowFunction
+subject/src/utils.ts:377:34
+-       Object.entries(query).filter(([key, value]) => predicate(key, value)),
++       Object.entries(query).filter(() => undefined),
+Tests ran:
+    filterQuery keeps only specified keys
+    filterQuery removes specified keys
+    filterQuery filters by value, including array values
+  and 2 more tests!
+
+
+Ran 5.13 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |   0.00 |    0.00 |        0 |         0 |          8 |        0 |        0 |
+ utils.ts |   0.00 |    0.00 |        0 |         0 |          8 |        0 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+14:27:57 (9447) INFO JsonReporter Your report can be found at: file://<clone>/reports/ch7/mutation.json
+14:27:57 (9447) INFO MutationTestExecutor Done in 2 seconds.
