@@ -13,12 +13,17 @@
     "verify:snippets": "node scripts/verify-snippets.mjs",
     "measure:ch5": "node scripts/measure-ch5.mjs",
     "run:ch6": "node scripts/ch6-run.mjs",
-    "aggregate:ch6": "node scripts/ch6-aggregate.mjs"
+    "aggregate:ch6": "node scripts/ch6-aggregate.mjs",
+    "task:ch7": "node scripts/ch7-task.mjs",
+    "run:ch7": "node scripts/ch7-run.mjs",
+    "aggregate:ch7": "node scripts/ch7-aggregate.mjs"
   },
   "devDependencies": {
+    "@babel/parser": "8.0.10",
     "@playwright/test": "1.65.1",
     "@stryker-mutator/core": "10.1.1",
     "@stryker-mutator/vitest-runner": "10.1.1",
+    "@vitest/coverage-v8": "4.1.5",
     "vitest": "4.1.5"
   }
 }

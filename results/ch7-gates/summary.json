@@ -1,0 +1,167 @@
+{
+  "pins": {
+    "model": "claude-sonnet-5-5",
+    "cli": "2.1.334 (Claude Code)",
+    "node": "v24.14.1",
+    "vitest": "4.1.5",
+    "coverageV8": "4.1.5",
+    "stryker": "10.1.1",
+    "subject": {
+      "repo": "unjs/ufo",
+      "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+      "version": "1.6.4"
+    },
+    "threshold": 80
+  },
+  "gates": {
+    "coverage": "at least 80% of the executable lines the PR added or changed in subject/src are covered (v8)",
+    "mutation": "Stryker mutation score at least 80 on the changed line ranges; no mutants counts as a pass"
+  },
+  "arms": {
+    "A": {
+      "coverageGate": {
+        "states": 1,
+        "blocked": 0
+      },
+      "mutationGate": {
+        "states": 1,
+        "blocked": 1
+      },
+      "noMutants": 0,
+      "blockedByEither": 1
+    },
+    "H": {
+      "coverageGate": {
+        "states": 1,
+        "blocked": 0
+      },
+      "mutationGate": {
+        "states": 1,
+        "blocked": 1
+      },
+      "noMutants": 0,
+      "blockedByEither": 1
+    },
+    "W": {
+      "coverageGate": {
+        "states": 1,
+        "blocked": 0
+      },
+      "mutationGate": {
+        "states": 1,
+        "blocked": 1
+      },
+      "noMutants": 0,
+      "blockedByEither": 1
+    }
+  },
+  "states": [
+    {
+      "task": "filterQuery",
+      "arm": "A",
+      "run": 1,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 8,
+        "coveredLines": 8,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 0.8
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 8,
+          "killed": 5,
+          "timeout": 0,
+          "survived": 3,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 62.5,
+          "coveredScore": 62.5
+        },
+        "score": 62.5,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.1
+      },
+      "caught": true,
+      "agent": {
+        "seconds": 30,
+        "turns": 12,
+        "costUsd": 0.1246,
+        "stopReason": "completed"
+      }
+    },
+    {
+      "task": "filterQuery",
+      "arm": "H",
+      "run": 1,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 8,
+        "coveredLines": 8,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 1.4
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 8,
+          "killed": 5,
+          "timeout": 0,
+          "survived": 3,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 62.5,
+          "coveredScore": 62.5
+        },
+        "score": 62.5,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.9
+      },
+      "caught": true,
+      "agent": null
+    },
+    {
+      "task": "filterQuery",
+      "arm": "W",
+      "run": 1,
+      "valid": true,
+      "reasons": [],
+      "coverageGate": {
+        "changedLines": 8,
+        "coveredLines": 8,
+        "coveredPct": 100,
+        "pass": true,
+        "seconds": 2.1
+      },
+      "mutationGate": {
+        "mutants": {
+          "total": 8,
+          "killed": 0,
+          "timeout": 0,
+          "survived": 8,
+          "noCoverage": 0,
+          "runtimeErrors": 0,
+          "compileErrors": 0,
+          "ignored": 0,
+          "score": 0,
+          "coveredScore": 0
+        },
+        "score": 0,
+        "noMutants": false,
+        "pass": false,
+        "seconds": 3.6
+      },
+      "caught": true,
+      "agent": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "withoutBase",
+  "repo": "unjs/ufo",
+  "pr": 335,
+  "issue": null,
+  "title": "fix(withoutBase): collapse leading slashes",
+  "mergeSha": "5cd9e676711af3f4e4b5398ddf6ca8d52c1c7e1f",
+  "mergedAt": "2026-04-29T10:48:54Z",
+  "revertApplies": true,
+  "suitePasses": true,
+  "tests": 485,
+  "seconds": 1.4
+}
