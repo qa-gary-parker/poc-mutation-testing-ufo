@@ -96,6 +96,59 @@ With `break` at 90 ([`stryker.ch5-gate.config.mjs`](stryker.ch5-gate.config.mjs)
 
 Limits: one library, one commit, one small change, 3 runners. With `--mutate`, the `break` threshold applies to the changed files' own score, not the project's. Incremental time depends on how much changes: a change to a widely used helper re-tests more mutants.
 
+## Chapter 6: agents writing tests, with and without a survivor list
+
+Write-up: [Agents in the loop: mutation-guided test writing](https://garyparker.dev/blog/agents-in-the-loop-mutation-guided-test-writing).
+
+**The question:** if you give an agent the list of surviving mutants, does it write better tests than an agent told only to improve the suite?
+
+**The answer:** yes, on test quality. Arm B (survivor list) detects 72 / 73 / 77 new mutants with 23 / 25 / 28 tests: 2.88 kills per test at the median. Arm A (no list) detects 51 / 65 / 72 with 58 / 59 / 66 tests: 1.07 kills per test. The human tests from chapter 4 detect 62 with 31 tests.
+
+| | Arm A | Arm B | Human (chapter 4) |
+|---|---|---|---|
+| Runs (valid) | 5 (5) | 5 (5) | 1 |
+| Newly detected mutants | 51 / 65 / 72 | 72 / 73 / 77 | 62 |
+| Tests added | 58 / 59 / 66 | 23 / 25 / 28 | 31 |
+| Kills per test | 0.88 / 1.07 / 1.22 | 2.67 / 2.88 / 3.26 | 2 |
+| Tests with no kill at all | 30 / 34 / 38 | 2 / 5 / 5 | 0 |
+| Mutation score (%) | 87.64 / 89.02 / 89.71 | 89.71 / 89.81 / 90.21 | 88.72 |
+| Agent cost (USD) | 0.39 / 0.53 / 0.61 | 0.38 / 0.4 / 0.42 | - |
+
+Cells are min / median / max over the runs.
+
+- Arm A prompt: [`prompts/ch6-a.md`](prompts/ch6-a.md). Arm B is the same prompt plus the 129 Survived and NoCoverage mutants outside `src/punycode.ts` ([`prompts/ch6-b.md`](prompts/ch6-b.md)).
+- Both arms run headless Claude Code (`claude-sonnet-5-5`, 2.1.334) in a fresh clone of the chapter 3 baseline. They write tests under `agent/` only, and a diff check rejects a run that changes anything else.
+- Tests with no unique kill: 34 / 37 / 44 in arm A, 4 / 6 / 6 in arm B, 7 in the human set.
+- Overlap with the 62 human kills: 35 / 42 / 46 in arm A, 45 / 49 / 51 in arm B. Mutants detected that the human tests missed: 16 / 22 / 26 in arm A, 21 / 26 / 28 in arm B.
+- Total agent cost: USD 2.59 for arm A, USD 1.99 for arm B.
+- Per run: [`results/ch6-agent/summary.md`](results/ch6-agent/summary.md). Each `results/ch6-agent/<arm>-<n>/` holds the prompt, transcript, Vitest and Stryker output and `summary.json`.
+
+Limits: one library, one model, one prompt per arm, 5 runs per arm. The score and kill counts are for this suite at this commit.
+
+## Chapter 7: a coverage gate and a mutation gate on agent pull requests
+
+Write-up: [A mutation gate for AI-written pull requests](https://garyparker.dev/blog/mutation-gate-for-ai-written-pull-requests).
+
+**The question:** an agent opens a pull request with tests. Does a coverage gate catch a weak test, and does a mutation gate on the changed lines do better?
+
+**The answer:** the coverage gate blocked 0 of 33 PR states. The mutation gate blocked 24. Both gates use a threshold of 80.
+
+| Arm | PR states | Coverage gate blocks | Mutation gate blocks |
+|---|---|---|---|
+| H: the upstream human PR | 3 | 0 | 1 |
+| A: agent PR, 5 runs per task | 15 | 0 | 8 |
+| W: weak PR (A with every assertion removed) | 15 | 0 | 15 |
+
+- 3 tasks, each an upstream ufo PR reverted on the pinned commit: `filterQuery` (#287), `withProtocol` (#242) and `withoutBase` (#335). The agent gets the task text and implements it with tests ([`prompts/ch7.md`](prompts/ch7.md), [`tasks/ch7/`](tasks/ch7/)).
+- The weak PR (W) is each agent PR with every `expect(...)` chain turned into a bare evaluation. The code under test still runs, so the tests assert nothing. All 15 pass coverage. All 15 fail the mutation gate.
+- Coverage gate: at least 80% of the executable lines the PR added or changed in `subject/src` are covered (v8). Mutation gate: Stryker score of at least 80 on the changed line ranges.
+- Mutation gate blocks per task, agent PRs: `filterQuery` 3 of 5, `withProtocol` 0 of 5, `withoutBase` 5 of 5. The human PR is blocked on `filterQuery` only. Every `withoutBase` agent PR scores 75%: one of 4 mutants survives.
+- Gate time per PR state: coverage 0.8-2.1 s, mutation 2.8-4 s.
+- The 15 agent runs cost USD 1.25 in total.
+- Every state: [`results/ch7-gates/summary.md`](results/ch7-gates/summary.md). Each `results/ch7-gates/<task>-<arm>-<n>/` holds the PR patch, prompt, transcript, and gate output.
+
+Limits: 3 tasks, one model, 5 runs per task. The mutation gate runs on the changed lines only, and a PR with no mutants passes (none occurred here).
+
 ## Run it again
 
 ```bash
@@ -105,6 +158,11 @@ npm run measure:ch3    # rewrites results/ch3-report/
 npm run verify:snippets  # rewrites results/ch3-report/snippets.json
 npm run measure:ch4    # rewrites results/ch4-kills/, except accepted.json
 npm run measure:ch5 -- run <label>  # times the 3 modes on this machine; no label rebuilds results/ch5-ci/summary.*
+npm run run:ch6 -- <A|B> <n>  # one agent run, then Stryker; writes results/ch6-agent/<arm>-<n>/ (needs the claude CLI)
+npm run aggregate:ch6  # rewrites results/ch6-agent/summary.*
+npm run task:ch7 -- check <task>  # proves the task's revert applies and the suite stays green
+npm run run:ch7 -- <task> <H|A|W> <n>  # one PR state, then both gates; writes results/ch7-gates/<task>-<arm>-<n>/
+npm run aggregate:ch7  # rewrites results/ch7-gates/summary.*
 npm test               # checks results/ against the numbers above
 ```
 
@@ -139,11 +197,12 @@ ufo's files are copied into `subject/` instead of fetched at run time. The run n
 
 ## Method
 
-- Tools: StrykerJS 10.1.1 with `@stryker-mutator/vitest-runner` 10.1.1, Vitest 4.1.5 (ufo asks for `^4.1.5` at this commit; this repo pins the exact version), Node v24.14.1, macOS (Darwin 24.6.0, arm64), as recorded in `results/ch3-report/env.json`.
+- Tools: StrykerJS 10.1.1 with `@stryker-mutator/vitest-runner` 10.1.1, Vitest 4.1.5 (ufo asks for `^4.1.5` at this commit; this repo pins the exact version), Node v24.14.1, macOS (Darwin 24.6.0, arm64, Apple M4 Max), as recorded in `results/ch3-report/env.json`.
 - Stryker uses its default mutators and `perTest` coverage analysis. Mutation score = (killed + timeout) / (killed + timeout + survived + no coverage). Score of covered code leaves out no-coverage mutants.
 - 2 Stryker runs, 82.59% on both, with the same status for every mutant.
 - Vitest runs 489 tests. The report lists 487: Stryker keys tests by full name, and two pairs of ufo's tests share a name.
 - Chapter 4 uses the same tools on a GitHub-hosted runner (Linux x64, 2 CPUs), as recorded in `results/ch4-kills/env.json`. 2 Stryker runs, 88.72% on both, with the same status for every mutant.
+- Chapters 6 and 7 use the same tool versions, with Claude Code 2.1.334 (`claude-sonnet-5-5`), on the same Apple M4 Max (Darwin 24.6.0, arm64), as recorded in each run's `summary.json`. Chapter 7 also uses `@vitest/coverage-v8` 4.1.5.
 
 This is a proof of concept. It is not maintained as a library.
 
