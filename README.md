@@ -209,8 +209,8 @@ This is a proof of concept. It is not maintained as a library.
 <!-- links:start -->
 ## Links
 
-- Write-up: [Mutation Testing in CI Without the Bill: 4.5 to 6.8 Seconds, Not 70.5 to 107.4](https://garyparker.dev/blog/mutation-testing-in-ci-without-the-bill)
-- Video: [youtu.be/0XNdojsqx_Y](https://youtu.be/0XNdojsqx_Y)
+- Write-up: [A Mutation Gate for AI-Written PRs: 15 of 15 Weak PRs Blocked, 0 by Coverage](https://garyparker.dev/blog/mutation-gate-for-ai-written-pull-requests)
+- Video: [youtu.be/jDY7dznmJKA](https://youtu.be/jDY7dznmJKA)
 - More experiments: [garyparker.dev/measured](https://garyparker.dev/measured)
 - Newsletter: [garyparker.dev/newsletter](https://garyparker.dev/newsletter)
 <!-- links:end -->
