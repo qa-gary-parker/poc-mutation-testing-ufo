@@ -209,8 +209,8 @@ This is a proof of concept. It is not maintained as a library.
 <!-- links:start -->
 ## Links
 
-- Write-up: [A Mutation Gate for AI-Written PRs: 15 of 15 Weak PRs Blocked, 0 by Coverage](https://garyparker.dev/blog/mutation-gate-for-ai-written-pull-requests)
-- Video: [youtu.be/jDY7dznmJKA](https://youtu.be/jDY7dznmJKA)
+- Write-up: [Killing Survivors Without Chasing the Score: 31 Tests, 62 Mutants](https://garyparker.dev/blog/killing-survivors-without-chasing-the-score)
+- Video: [youtu.be/JXn-q_C47FM](https://youtu.be/JXn-q_C47FM)
 - More experiments: [garyparker.dev/measured](https://garyparker.dev/measured)
 - Newsletter: [garyparker.dev/newsletter](https://garyparker.dev/newsletter)
 <!-- links:end -->
