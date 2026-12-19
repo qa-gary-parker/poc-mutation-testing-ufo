@@ -1,0 +1,1214 @@
+[
+  {
+    "id": "0",
+    "mutator": "StringLiteral",
+    "status": "NoCoverage",
+    "testsCompleted": null,
+    "lines": [
+      48,
+      48
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "\"Stryker was here!\"",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "When called with no argument, the original parses an empty string and returns an empty object, while the mutant parses \"Stryker was here!\" and returns {\"Stryker was here!\": \"\"}.",
+      "witness": "parseQuery()",
+      "original": {
+        "value": "{}"
+      },
+      "mutant": {
+        "value": "{\"Stryker was here!\":\"\"}"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "32",
+    "mutator": "BlockStatement",
+    "status": "NoCoverage",
+    "testsCompleted": null,
+    "lines": [
+      62,
+      64
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "{}",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "Without the `continue`, the mutant stores the `constructor` and `__proto__` keys in the result, whereas the original skips them and returns an empty object.",
+      "witness": "parseQuery('constructor=x')",
+      "original": {
+        "value": "{}"
+      },
+      "mutant": {
+        "value": "{\"constructor\":\"x\"}"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "6",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 6,
+    "lines": [
+      53,
+      55
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "1",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 3,
+    "lines": [
+      49,
+      75
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "3",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 8,
+    "lines": [
+      53,
+      53
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "4",
+    "mutator": "EqualityOperator",
+    "status": "Killed",
+    "testsCompleted": 8,
+    "lines": [
+      53,
+      53
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "parametersString[0] !== \"?\""
+  },
+  {
+    "id": "5",
+    "mutator": "StringLiteral",
+    "status": "Killed",
+    "testsCompleted": 8,
+    "lines": [
+      53,
+      53
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "\"\""
+  },
+  {
+    "id": "7",
+    "mutator": "MethodExpression",
+    "status": "Killed",
+    "testsCompleted": 21,
+    "lines": [
+      54,
+      54
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "parametersString"
+  },
+  {
+    "id": "8",
+    "mutator": "StringLiteral",
+    "status": "Killed",
+    "testsCompleted": 11,
+    "lines": [
+      56,
+      56
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "\"\""
+  },
+  {
+    "id": "9",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 11,
+    "lines": [
+      56,
+      73
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "11",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      57,
+      57
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "10",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      57,
+      57
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "true"
+  },
+  {
+    "id": "13",
+    "mutator": "Regex",
+    "status": "Killed",
+    "testsCompleted": 3,
+    "lines": [
+      57,
+      57
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "/([^=])=?(.*)/"
+  },
+  {
+    "id": "12",
+    "mutator": "LogicalOperator",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      57,
+      57
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "parameter.match(/([^=]+)=?(.*)/) && []"
+  },
+  {
+    "id": "14",
+    "mutator": "Regex",
+    "status": "Killed",
+    "testsCompleted": 3,
+    "lines": [
+      57,
+      57
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "/([=]+)=?(.*)/"
+  },
+  {
+    "id": "15",
+    "mutator": "Regex",
+    "status": "Killed",
+    "testsCompleted": 3,
+    "lines": [
+      57,
+      57
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "/([^=]+)=(.*)/"
+  },
+  {
+    "id": "16",
+    "mutator": "Regex",
+    "status": "Killed",
+    "testsCompleted": 11,
+    "lines": [
+      57,
+      57
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "/([^=]+)=?(.)/"
+  },
+  {
+    "id": "19",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      58,
+      58
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "22",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      58,
+      60
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "18",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 3,
+    "lines": [
+      58,
+      58
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "true"
+  },
+  {
+    "id": "21",
+    "mutator": "EqualityOperator",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      58,
+      58
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "s.length >= 2"
+  },
+  {
+    "id": "23",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "true"
+  },
+  {
+    "id": "2",
+    "mutator": "ConditionalExpression",
+    "status": "Survived",
+    "testsCompleted": 102,
+    "lines": [
+      53,
+      53
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "true",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "With the mutant, the first character is always sliced off, so a query string without a leading '?' loses its first character (e.g. 'foo=bar' becomes 'oo=bar').",
+      "witness": "parseQuery('foo=bar')",
+      "original": {
+        "value": "{\"foo\":\"bar\"}"
+      },
+      "mutant": {
+        "value": "{\"oo\":\"bar\"}"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "27",
+    "mutator": "EqualityOperator",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "key !== \"__proto__\""
+  },
+  {
+    "id": "17",
+    "mutator": "ArrayDeclaration",
+    "status": "Survived",
+    "testsCompleted": 63,
+    "lines": [
+      57,
+      57
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "[\"Stryker was here\"]",
+    "judge": {
+      "verdict": "judged-equivalent",
+      "reason": "The regex returns null only when the segment is empty or all '=' characters, and both the original `[]` and the mutant `[\"Stryker was here\"]` have length < 2, so both hit `continue`.",
+      "witness": null,
+      "attempts": 1
+    }
+  },
+  {
+    "id": "33",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      65,
+      65
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "true"
+  },
+  {
+    "id": "34",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      65,
+      65
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "30",
+    "mutator": "EqualityOperator",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "key !== \"constructor\""
+  },
+  {
+    "id": "35",
+    "mutator": "LogicalOperator",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      65,
+      65
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "s[2] && \"\""
+  },
+  {
+    "id": "20",
+    "mutator": "EqualityOperator",
+    "status": "Survived",
+    "testsCompleted": 102,
+    "lines": [
+      58,
+      58
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "s.length <= 2",
+    "judge": {
+      "verdict": "judged-equivalent",
+      "reason": "`String.prototype.match` with this regex returns either null (so `[]`, length 0) or an array of length 3 (full match plus both groups, which always participate), so `length < 2` and `length <= 2` are both true only when there is no match.",
+      "witness": null,
+      "attempts": 1
+    }
+  },
+  {
+    "id": "36",
+    "mutator": "StringLiteral",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      65,
+      65
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "\"Stryker was here!\""
+  },
+  {
+    "id": "24",
+    "mutator": "ConditionalExpression",
+    "status": "Survived",
+    "testsCompleted": 39,
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "false",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "The mutant removes the guard that skips `__proto__` and `constructor` keys, so these keys are now stored as own properties on the null-prototype result object instead of being ignored.",
+      "witness": "parseQuery('__proto__=x')",
+      "original": {
+        "value": "{}"
+      },
+      "mutant": {
+        "value": "{\"__proto__\":\"x\"}"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "37",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 16,
+    "lines": [
+      66,
+      66
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "true"
+  },
+  {
+    "id": "26",
+    "mutator": "ConditionalExpression",
+    "status": "Survived",
+    "testsCompleted": 39,
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "false",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "The mutant no longer skips the `__proto__` key, and because the result object has a null prototype, `__proto__` is stored as an ordinary own property instead of being dropped.",
+      "witness": "Object.keys(parseQuery('__proto__=a'))",
+      "original": {
+        "value": "[]"
+      },
+      "mutant": {
+        "value": "[\"__proto__\"]"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "38",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      66,
+      66
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "39",
+    "mutator": "EqualityOperator",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      66,
+      66
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "object[key] !== undefined"
+  },
+  {
+    "id": "40",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      66,
+      68
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "41",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      68,
+      68
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "true"
+  },
+  {
+    "id": "28",
+    "mutator": "StringLiteral",
+    "status": "Survived",
+    "testsCompleted": 39,
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "\"\"",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "The mutant no longer skips the `__proto__` key, so it becomes an own property of the null-prototype result object, and the `\"\"` check can never match because a decoded key is never empty.",
+      "witness": "JSON.stringify(parseQuery('__proto__=a'))",
+      "original": {
+        "value": "\"{}\""
+      },
+      "mutant": {
+        "value": "\"{\\\"__proto__\\\":\\\"a\\\"}\""
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "25",
+    "mutator": "LogicalOperator",
+    "status": "Survived",
+    "testsCompleted": 39,
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "key === \"__proto__\" && key === \"constructor\"",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "The mutant's condition `key === \"__proto__\" && key === \"constructor\"` can never be true, so the prototype-pollution keys are no longer skipped and appear in the parsed result.",
+      "witness": "parseQuery('constructor=a')",
+      "original": {
+        "value": "{}"
+      },
+      "mutant": {
+        "value": "{\"constructor\":\"a\"}"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "29",
+    "mutator": "ConditionalExpression",
+    "status": "Survived",
+    "testsCompleted": 39,
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "false",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "The mutant no longer skips the `constructor` key, so `constructor=a` is parsed into the result instead of being ignored.",
+      "witness": "parseQuery('constructor=a')",
+      "original": {
+        "value": "{}"
+      },
+      "mutant": {
+        "value": "{\"constructor\":\"a\"}"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "42",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 3,
+    "lines": [
+      68,
+      68
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "43",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      68,
+      70
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "44",
+    "mutator": "CallExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      69,
+      69
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": ";"
+  },
+  {
+    "id": "47",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      97,
+      115
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "48",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 9,
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "true"
+  },
+  {
+    "id": "46",
+    "mutator": "ArrayDeclaration",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      71,
+      71
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "[]"
+  },
+  {
+    "id": "49",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 4,
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "45",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      70,
+      72
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "50",
+    "mutator": "LogicalOperator",
+    "status": "Killed",
+    "testsCompleted": 4,
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "typeof value === \"number\" && typeof value === \"boolean\""
+  },
+  {
+    "id": "51",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 4,
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "53",
+    "mutator": "StringLiteral",
+    "status": "Killed",
+    "testsCompleted": 4,
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "\"\""
+  },
+  {
+    "id": "52",
+    "mutator": "EqualityOperator",
+    "status": "Killed",
+    "testsCompleted": 4,
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "typeof value !== \"number\""
+  },
+  {
+    "id": "54",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 7,
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "31",
+    "mutator": "StringLiteral",
+    "status": "Survived",
+    "testsCompleted": 39,
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "replacement": "\"\"",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "The mutant no longer skips the `constructor` key, so it is added to the result, whereas the original ignores it.",
+      "witness": "parseQuery('constructor=1')",
+      "original": {
+        "value": "{}"
+      },
+      "mutant": {
+        "value": "{\"constructor\":\"1\"}"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "58",
+    "mutator": "BooleanLiteral",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      101,
+      101
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "value"
+  },
+  {
+    "id": "56",
+    "mutator": "StringLiteral",
+    "status": "Killed",
+    "testsCompleted": 7,
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "\"\""
+  },
+  {
+    "id": "59",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 3,
+    "lines": [
+      101,
+      101
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "true"
+  },
+  {
+    "id": "62",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      105,
+      105
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "true"
+  },
+  {
+    "id": "61",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      101,
+      103
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "64",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      105,
+      112
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "55",
+    "mutator": "EqualityOperator",
+    "status": "Killed",
+    "testsCompleted": 16,
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "typeof value !== \"boolean\""
+  },
+  {
+    "id": "65",
+    "mutator": "ArrowFunction",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      108,
+      109
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "() => undefined"
+  },
+  {
+    "id": "66",
+    "mutator": "StringLiteral",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      109,
+      109
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "``"
+  },
+  {
+    "id": "67",
+    "mutator": "StringLiteral",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      111,
+      111
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "\"\""
+  },
+  {
+    "id": "63",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 12,
+    "lines": [
+      105,
+      105
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "68",
+    "mutator": "StringLiteral",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      114,
+      114
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "``"
+  },
+  {
+    "id": "69",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 3,
+    "lines": [
+      132,
+      138
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "70",
+    "mutator": "MethodExpression",
+    "status": "Killed",
+    "testsCompleted": 24,
+    "lines": [
+      133,
+      136
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "replacement": "Object.keys(query).filter(k => query[k] !== undefined).map(k => encodeQueryItem(k, query[k]))"
+  },
+  {
+    "id": "71",
+    "mutator": "MethodExpression",
+    "status": "Killed",
+    "testsCompleted": 8,
+    "lines": [
+      134,
+      134
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "replacement": "Object.keys(query)"
+  },
+  {
+    "id": "72",
+    "mutator": "ArrowFunction",
+    "status": "Killed",
+    "testsCompleted": 3,
+    "lines": [
+      134,
+      134
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "replacement": "() => undefined"
+  },
+  {
+    "id": "57",
+    "mutator": "BlockStatement",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      98,
+      100
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "{}"
+  },
+  {
+    "id": "74",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      134,
+      134
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "replacement": "false"
+  },
+  {
+    "id": "73",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 6,
+    "lines": [
+      134,
+      134
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "replacement": "true"
+  },
+  {
+    "id": "75",
+    "mutator": "EqualityOperator",
+    "status": "Killed",
+    "testsCompleted": 1,
+    "lines": [
+      134,
+      134
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "replacement": "query[k] === undefined"
+  },
+  {
+    "id": "77",
+    "mutator": "StringLiteral",
+    "status": "Killed",
+    "testsCompleted": 5,
+    "lines": [
+      137,
+      137
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "replacement": "\"\""
+  },
+  {
+    "id": "76",
+    "mutator": "ArrowFunction",
+    "status": "Killed",
+    "testsCompleted": 3,
+    "lines": [
+      135,
+      135
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "replacement": "() => undefined"
+  },
+  {
+    "id": "60",
+    "mutator": "ConditionalExpression",
+    "status": "Killed",
+    "testsCompleted": 15,
+    "lines": [
+      101,
+      101
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "replacement": "false"
+  }
+]

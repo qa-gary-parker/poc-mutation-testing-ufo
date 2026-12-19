@@ -149,6 +149,37 @@ Write-up: [A mutation gate for AI-written pull requests](https://garyparker.dev/
 
 Limits: 3 tasks, one model, 5 runs per task. The mutation gate runs on the changed lines only, and a PR with no mutants passes (none occurred here).
 
+## Chapter 8: rule-based mutants and LLM-written faults on one module
+
+**The question:** Stryker's mutants come from fixed rules. An LLM can propose the faults a developer would write. On one module, which gaps in ufo's suite does each one show?
+
+**The answer:** on `subject/src/query.ts` the LLM faults showed gaps that Stryker's mutants did not. They also missed 2 of the 3 gaps Stryker showed.
+
+| | Arm R: Stryker rules | Arm L: LLM faults |
+|---|---|---|
+| Mutants per run | 78 | 29-30 proposed |
+| Invalid, or duplicate within the run | - | 0 |
+| Duplicate of a Stryker mutant | - | 0-3 |
+| Run against ufo's suite | 78 | 27-29 |
+| Survived the suite | 11 (9 survived, 2 no coverage) | 8-11 |
+| Judged equivalent | 2 | 2-4 |
+| Confirmed suite gaps | 9 | 6-8 |
+| Confirmed gaps on a line where Stryker shows none | - | 4-6 mutants, on 3-4 lines |
+| Cost per run | USD 0.04 (judge only) | USD 0.04-0.09 (propose and judge) |
+
+- 5 runs per arm. Arm R is deterministic: all 5 runs give the same 78 mutants, the same statuses as chapter 3, and 85.9%. Arm L varies: the cells are the min and max over its 5 runs.
+- Arm L: `claude-sonnet-5-5` gets the source of `query.ts`, not the tests, and proposes 30 realistic faults as exact find-and-replace edits ([`prompts/ch8-propose.md`](prompts/ch8-propose.md)). A fault is invalid if the edit does not apply once, does not parse, or changes nothing. Valid faults that Stryker already has are counted, not run. The rest run against ufo's own suite.
+- Every mutant the suite misses, in both arms, goes to a judge call ([`prompts/ch8-judge.md`](prompts/ch8-judge.md)). The judge says "equivalent", or gives one expression that should return different values on the original and the mutant. The harness runs that expression on both. Different results = confirmed gap. A witness that does not separate them = unconfirmed (0 times). The judge gets one retry.
+- Stryker's 9 confirmed gaps are 3 holes in the suite: the default argument of `parseQuery` (line 48), a query string without a leading `?` (line 53) and the `__proto__` and `constructor` guard (lines 62-64, 7 mutants).
+- Across the 5 L runs: 10 distinct confirmed-gap mutants. 8 are on 4 lines where Stryker shows no gap: 57 (the key regex allows an empty key), 61 (the key is not decoded), 102 (a key-only item is not encoded) and 109 (array items: the key or the value is not encoded, or the wrong encoder is used). Lines 57 and 61 are in `parseQuery`, which has Stryker gaps elsewhere. `encodeQueryItem` has none, and every L run found at least one gap in it. Every L run also found the guard on lines 62-64. No L run found lines 48 or 53.
+- All 8 distinct equivalent mutants in `results/ch8-llm/` (2 from Stryker, 6 from the LLM) were read by hand and are equivalent: `s.length < 2` against `< 3` or `< 1` (a match has 0 or 3 entries), `decodeQueryKey` against `decodeQueryValue` (identical bodies), `(.*)` against `(.+)?`, and a default of `"&"` for `""`.
+- "On a line where Stryker shows none" means the changed lines do not overlap a mutant that the judge confirmed in at least 3 of 5 R runs. It is a line-level test, not a behaviour-level one.
+- The 10 runs cost USD 0.51 (102 judge calls). Prompt caching changes the cost of later calls in a session. Times are not in this table. They come from the CI workflow [`measure-ch8.yml`](.github/workflows/measure-ch8.yml), run [50504678980](https://github.com/qa-gary-parker/poc-mutation-testing-ufo/actions/runs/50504678980) at `8cacc7b`, and are in `results/ch8-ci/`.
+- CI times (Linux x64, 4 CPUs, 5 runners with 5 different CPU models): a full Stryker run of the 78 arm R mutants took 9-14 s (median 11). Re-running the 140 L mutants that were run against ufo's suite took 1.067-3.076 s each (median 1.103), with the unmutated suite at 1.392 s, and no status changed. The two figures time different things: one Stryker run for all mutants, with per-test coverage, against one whole-suite run per L mutant. They are not a speed comparison.
+- Every run: `results/ch8-llm/<arm>-<n>/` holds `summary.json`, `mutants.json` (every mutant, its status and verdict, and each witness) and, for L, the raw reply `proposals.txt`. Totals: [`results/ch8-llm/summary.md`](results/ch8-llm/summary.md).
+
+Limits: one module, one model, one prompt, 5 runs. The proposer does not see the tests. Type errors are not checked (Stryker's config here has no type checker either). Survivors are gaps in ufo's suite, not bugs in ufo.
+
 ## Run it again
 
 ```bash
@@ -163,6 +194,9 @@ npm run aggregate:ch6  # rewrites results/ch6-agent/summary.*
 npm run task:ch7 -- check <task>  # proves the task's revert applies and the suite stays green
 npm run run:ch7 -- <task> <H|A|W> <n>  # one PR state, then both gates; writes results/ch7-gates/<task>-<arm>-<n>/
 npm run aggregate:ch7  # rewrites results/ch7-gates/summary.*
+npm run run:ch8 -- <R|L> <n>  # one arm run; writes results/ch8-llm/<arm>-<n>/ (needs the claude CLI)
+npm run aggregate:ch8  # rewrites results/ch8-llm/summary.*
+npm run ci:ch8 -- recheck  # reruns every committed L mutant against ufo's suite and fails if a status changed
 npm test               # checks results/ against the numbers above
 ```
 
@@ -190,6 +224,8 @@ npm test               # checks results/ against the numbers above
 - `results/ch5-ci/`: `runs/run-1` to `run-3` (the CI artifacts: `env.json`, and `run.json` plus `stryker.txt` per mode), `summary.json`, `summary.md`, and `gate-and-pr-runs.md`.
 - `results/ch5-workflow/`: the logs of the `Mutation` workflow runs (`baseline.log` saves the cache on `main`, `pr-cold.log` and `pr-warm.log` are pull requests), and `runs.json` with their run IDs. `results/ch5-gate/`: the local run with `break` at 90 (`stryker.txt`, `exit-code.txt`, `env.json`).
 - [`tests/ch5-ci.test.ts`](tests/ch5-ci.test.ts): checks the chapter 5 numbers in this README against `summary.json`, and recomputes `summary.json` from the `run.json` files.
+- [`stryker.ch8.config.mjs`](stryker.ch8.config.mjs), [`scripts/ch8-run.mjs`](scripts/ch8-run.mjs), [`scripts/ch8-lib.mjs`](scripts/ch8-lib.mjs), [`scripts/ch8-witness.mjs`](scripts/ch8-witness.mjs), [`scripts/ch8-aggregate.mjs`](scripts/ch8-aggregate.mjs): chapter 8, described above.
+- [`scripts/ch8-ci.mjs`](scripts/ch8-ci.mjs) and [`.github/workflows/measure-ch8.yml`](.github/workflows/measure-ch8.yml): the CI recheck and the timing runs. [`tests/ch8-results.test.ts`](tests/ch8-results.test.ts) checks the chapter 8 numbers in this README against `results/ch8-llm/`.
 
 ## Pinning
 
@@ -202,7 +238,7 @@ ufo's files are copied into `subject/` instead of fetched at run time. The run n
 - 2 Stryker runs, 82.59% on both, with the same status for every mutant.
 - Vitest runs 489 tests. The report lists 487: Stryker keys tests by full name, and two pairs of ufo's tests share a name.
 - Chapter 4 uses the same tools on a GitHub-hosted runner (Linux x64, 2 CPUs), as recorded in `results/ch4-kills/env.json`. 2 Stryker runs, 88.72% on both, with the same status for every mutant.
-- Chapters 6 and 7 use the same tool versions, with Claude Code 2.1.334 (`claude-sonnet-5-5`), on the same Apple M4 Max (Darwin 24.6.0, arm64), as recorded in each run's `summary.json`. Chapter 7 also uses `@vitest/coverage-v8` 4.1.5.
+- Chapters 6, 7 and 8 use the same tool versions, with Claude Code 2.1.334 in chapters 6 and 7 and 2.1.353 in chapter 8 (`claude-sonnet-5-5`), on the same Apple M4 Max (Darwin 24.6.0, arm64), as recorded in each run's `summary.json`. Chapter 7 also uses `@vitest/coverage-v8` 4.1.5.
 
 This is a proof of concept. It is not maintained as a library.
 

@@ -1,0 +1,59 @@
+{
+  "arm": "L",
+  "run": 4,
+  "date": "2026-12-19",
+  "model": "claude-sonnet-5-5",
+  "cli": "2.1.353 (Claude Code)",
+  "node": "v24.14.1",
+  "os": "Darwin 24.6.0 arm64",
+  "vitest": "4.1.5",
+  "@stryker-mutator/core": "10.1.1",
+  "@stryker-mutator/vitest-runner": "10.1.1",
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4",
+    "file": "subject/src/query.ts"
+  },
+  "requested": 30,
+  "proposed": 30,
+  "invalid": 0,
+  "invalidReasons": {},
+  "duplicateInRun": 0,
+  "duplicateOfRuleBased": 2,
+  "duplicateOfRuleBasedGap": 0,
+  "evaluated": 28,
+  "killed": 18,
+  "survived": 10,
+  "judged": 10,
+  "equivalent": 2,
+  "confirmedGap": 8,
+  "unconfirmed": 0,
+  "unparsed": 0,
+  "confirmedGapIds": [
+    "L4-5",
+    "L4-6",
+    "L4-8",
+    "L4-9",
+    "L4-10",
+    "L4-22",
+    "L4-24",
+    "L4-25"
+  ],
+  "proposeCostUsd": 0.0205,
+  "proposeTokens": {
+    "input": 2,
+    "output": 2003,
+    "cacheRead": 4714,
+    "cacheCreation": 0
+  },
+  "proposeLocalSeconds": 12,
+  "judgeCostUsd": 0.0691,
+  "judgeCalls": 11,
+  "judgeTokens": {
+    "input": 22,
+    "output": 2435
+  },
+  "validMutants": 30,
+  "totalCostUsd": 0.0896
+}

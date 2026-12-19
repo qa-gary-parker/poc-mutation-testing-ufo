@@ -1,0 +1,16 @@
+{
+  "runner": {
+    "node": "v24.14.1",
+    "os": "Linux 7.0.0-1024-azure x64",
+    "cpu": "AMD EPYC 7763 64-Core Processor x 4",
+    "vitest": "4.1.5",
+    "stryker": "10.1.1"
+  },
+  "label": "run-1",
+  "seconds": 14,
+  "mutants": 78,
+  "survived": 9,
+  "noCoverage": 2,
+  "score": 85.9,
+  "secondsPerMutant": 0.179
+}

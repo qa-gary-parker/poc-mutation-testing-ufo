@@ -1,0 +1,45 @@
+{
+  "arm": "R",
+  "run": 1,
+  "date": "2026-12-19",
+  "model": "claude-sonnet-5-5",
+  "cli": "2.1.353 (Claude Code)",
+  "node": "v24.14.1",
+  "os": "Darwin 24.6.0 arm64",
+  "vitest": "4.1.5",
+  "@stryker-mutator/core": "10.1.1",
+  "@stryker-mutator/vitest-runner": "10.1.1",
+  "subject": {
+    "repo": "unjs/ufo",
+    "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+    "version": "1.6.4",
+    "file": "subject/src/query.ts"
+  },
+  "matchesChapter3": true,
+  "counts": {
+    "total": 78,
+    "killed": 67,
+    "timeout": 0,
+    "survived": 9,
+    "noCoverage": 2,
+    "runtimeErrors": 0,
+    "compileErrors": 0,
+    "ignored": 0,
+    "score": 85.9,
+    "coveredScore": 88.16
+  },
+  "gaps": 11,
+  "judged": 11,
+  "equivalent": 2,
+  "confirmedGap": 9,
+  "unconfirmed": 0,
+  "unparsed": 0,
+  "testsCompletedTotal": 789,
+  "judgeCostUsd": 0.0382,
+  "judgeCalls": 11,
+  "judgeTokens": {
+    "input": 22,
+    "output": 3074
+  },
+  "totalCostUsd": 0.0382
+}

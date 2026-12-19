@@ -1,0 +1,17 @@
+{
+  "runner": {
+    "node": "v24.14.1",
+    "os": "Linux 7.0.0-1024-azure x64",
+    "cpu": "AMD EPYC 9V74 80-Core Processor x 4",
+    "vitest": "4.1.5",
+    "stryker": "10.1.1"
+  },
+  "mutants": 140,
+  "changed": [],
+  "secondsPerMutant": {
+    "min": 1.067,
+    "median": 1.103,
+    "max": 3.076
+  },
+  "baselineSuiteSeconds": 1.392
+}

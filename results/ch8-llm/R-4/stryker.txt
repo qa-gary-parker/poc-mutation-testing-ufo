@@ -1,0 +1,128 @@
+15:11:54 (24755) INFO ProjectReader Found 1 of 87 file(s) to be mutated.
+15:11:54 (24755) INFO Instrumenter Instrumented 1 source file(s) with 78 mutant(s)
+15:11:54 (24755) INFO ConcurrencyTokenProvider Creating 13 test runner process(es).
+15:11:55 (24755) INFO DryRunExecutor Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+15:11:55 (24755) INFO DryRunExecutor Initial test run succeeded. Ran 465 tests in 0 seconds (net 34.5494709999997 ms, overhead 795.4505290000003 ms).
+
+
+[NoCoverage] StringLiteral
+subject/src/query.ts:48:22
+-     parametersString = "",
++     parametersString = "Stryker was here!",
+
+[NoCoverage] BlockStatement
+subject/src/query.ts:62:55
+-       if (key === "__proto__" || key === "constructor") {
+-         continue;
+-       }
++       if (key === "__proto__" || key === "constructor") {}
+
+[Survived] ConditionalExpression
+subject/src/query.ts:53:7
+-     if (parametersString[0] === "?") {
++     if (true) {
+Tests ran:
+    withQuery  with {}
+    withQuery / with {}
+    withQuery ?test with {}
+  and 98 more tests!
+
+
+[Survived] ArrayDeclaration
+subject/src/query.ts:57:51
+-       const s = parameter.match(/([^=]+)=?(.*)/) || [];
++       const s = parameter.match(/([^=]+)=?(.*)/) || ["Stryker was here"];
+Tests ran:
+    withQuery  with {}
+    withQuery / with {}
+    withQuery / with {"email":"some email.com"}
+  and 60 more tests!
+
+
+[Survived] EqualityOperator
+subject/src/query.ts:58:9
+-       if (s.length < 2) {
++       if (s.length <= 2) {
+Tests ran:
+    withQuery  with {}
+    withQuery / with {}
+    withQuery ?test with {}
+  and 98 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/query.ts:62:9
+-       if (key === "__proto__" || key === "constructor") {
++       if (false) {
+Tests ran:
+    withQuery ?test with {}
+    withQuery /?test with {}
+    withQuery /?test with {"foo":"0"}
+  and 35 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/query.ts:62:9
+-       if (key === "__proto__" || key === "constructor") {
++       if (false || key === "constructor") {
+Tests ran:
+    withQuery ?test with {}
+    withQuery /?test with {}
+    withQuery /?test with {"foo":"0"}
+  and 35 more tests!
+
+
+[Survived] LogicalOperator
+subject/src/query.ts:62:9
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "__proto__" && key === "constructor") {
+Tests ran:
+    withQuery ?test with {}
+    withQuery /?test with {}
+    withQuery /?test with {"foo":"0"}
+  and 35 more tests!
+
+
+[Survived] StringLiteral
+subject/src/query.ts:62:17
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "" || key === "constructor") {
+Tests ran:
+    withQuery ?test with {}
+    withQuery /?test with {}
+    withQuery /?test with {"foo":"0"}
+  and 35 more tests!
+
+
+[Survived] ConditionalExpression
+subject/src/query.ts:62:32
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "__proto__" || false) {
+Tests ran:
+    withQuery ?test with {}
+    withQuery /?test with {}
+    withQuery /?test with {"foo":"0"}
+  and 35 more tests!
+
+
+[Survived] StringLiteral
+subject/src/query.ts:62:40
+-       if (key === "__proto__" || key === "constructor") {
++       if (key === "__proto__" || key === "") {
+Tests ran:
+    withQuery ?test with {}
+    withQuery /?test with {}
+    withQuery /?test with {"foo":"0"}
+  and 35 more tests!
+
+
+Ran 10.56 tests per mutant on average.
+----------|------------------|----------|-----------|------------|----------|----------|
+          | % Mutation score |          |           |            |          |          |
+File      |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+All files |  85.90 |   88.16 |       67 |         0 |          9 |        2 |        0 |
+ query.ts |  85.90 |   88.16 |       67 |         0 |          9 |        2 |        0 |
+----------|--------|---------|----------|-----------|------------|----------|----------|
+15:11:57 (24755) INFO JsonReporter Your report can be found at: file://./reports/ch8/mutation.json
+15:11:57 (24755) INFO MutationTestExecutor Done in 2 seconds.
