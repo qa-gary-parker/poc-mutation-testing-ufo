@@ -1,0 +1,558 @@
+[
+  {
+    "id": "L2-1",
+    "description": "Don't strip leading '?' in parseQuery",
+    "find": "if (parametersString[0] === \"?\") {",
+    "replace": "if (parametersString[0] === \"!\") {",
+    "lines": [
+      53,
+      53
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 17
+  },
+  {
+    "id": "L2-2",
+    "description": "Slice 2 chars after '?' instead of 1",
+    "find": "parametersString = parametersString.slice(1);",
+    "replace": "parametersString = parametersString.slice(2);",
+    "lines": [
+      54,
+      54
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 39
+  },
+  {
+    "id": "L2-3",
+    "description": "Split on ';' instead of '&'",
+    "find": "parametersString.split(\"&\")",
+    "replace": "parametersString.split(\";\")",
+    "lines": [
+      56,
+      56
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 9
+  },
+  {
+    "id": "L2-4",
+    "description": "Regex requires '=' to be present for key-only params to be ignored (key greedy changes)",
+    "find": "/([^=]+)=?(.*)/",
+    "replace": "/([^=]+)=(.*)/",
+    "lines": [
+      57,
+      57
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "duplicate-of-rule-based",
+    "ruleBasedId": "388",
+    "ruleBasedStatus": "Killed"
+  },
+  {
+    "id": "L2-5",
+    "description": "Regex allows empty key by using * instead of +",
+    "find": "/([^=]+)=?(.*)/",
+    "replace": "/([^=]*)=?(.*)/",
+    "lines": [
+      57,
+      57
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Survived",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "With `[^=]*` the regex can match an empty key at position 0, so `=a` yields key \"\" with value \"a\", whereas the original skips the leading `=` and yields key \"a\" with value \"\"; an empty parameter string also adds a \"\" key only in the mutant.",
+      "witness": "JSON.stringify(parseQuery('=a'))",
+      "original": {
+        "value": "\"{\\\"a\\\":\\\"\\\"}\""
+      },
+      "mutant": {
+        "value": "\"{\\\"\\\":\\\"a\\\"}\""
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "L2-6",
+    "description": "Skip condition requires fewer than 3 matches, never skipping",
+    "find": "if (s.length < 2) {",
+    "replace": "if (s.length < 1) {",
+    "lines": [
+      58,
+      58
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Survived",
+    "judge": {
+      "verdict": "judged-equivalent",
+      "reason": "`parameter.match(/([^=]+)=?(.*)/) || []` always has length 0 (no match) or 3 (full match plus two groups), so `s.length < 2` and `s.length < 1` give the same result for every input.",
+      "witness": null,
+      "attempts": 1
+    }
+  },
+  {
+    "id": "L2-7",
+    "description": "Key not decoded",
+    "find": "const key = decodeQueryKey(s[1]);",
+    "replace": "const key = s[1];",
+    "lines": [
+      61,
+      61
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Survived",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "The mutant skips decoding of the key, so an encoded key such as 'a%20b' or 'a+b' stays undecoded in the result instead of being decoded to 'a b'.",
+      "witness": "parseQuery('a%20b=1')",
+      "original": {
+        "value": "{\"a b\":\"1\"}"
+      },
+      "mutant": {
+        "value": "{\"a%20b\":\"1\"}"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "L2-8",
+    "description": "Value not decoded",
+    "find": "const value = decodeQueryValue(s[2] || \"\");",
+    "replace": "const value = s[2] || \"\";",
+    "lines": [
+      65,
+      65
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 7
+  },
+  {
+    "id": "L2-9",
+    "description": "Use value decoder for key",
+    "find": "const key = decodeQueryKey(s[1]);",
+    "replace": "const key = decodeQueryValue(s[1]);",
+    "lines": [
+      61,
+      61
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Survived",
+    "judge": {
+      "verdict": "judged-equivalent",
+      "reason": "decodeQueryKey and decodeQueryValue have identical bodies (decode(text.replace(PLUS_RE, \" \"))), so the mutant behaves identically for every input.",
+      "witness": null,
+      "attempts": 1
+    }
+  },
+  {
+    "id": "L2-10",
+    "description": "Remove __proto__ guard",
+    "find": "if (key === \"__proto__\" || key === \"constructor\") {",
+    "replace": "if (key === \"constructor\") {",
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Survived",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "The result object has a null prototype, so without the `__proto__` check the mutant stores `__proto__` as an own enumerable property, while the original skips it.",
+      "witness": "Object.keys(parseQuery('__proto__=x'))",
+      "original": {
+        "value": "[]"
+      },
+      "mutant": {
+        "value": "[\"__proto__\"]"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "L2-11",
+    "description": "Remove constructor guard",
+    "find": "if (key === \"__proto__\" || key === \"constructor\") {",
+    "replace": "if (key === \"__proto__\") {",
+    "lines": [
+      62,
+      62
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Survived",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "The mutant no longer skips the `constructor` key, so parseQuery('constructor=x') returns {constructor: 'x'} on the mutant but {} on the original.",
+      "witness": "parseQuery('constructor=x')",
+      "original": {
+        "value": "{}"
+      },
+      "mutant": {
+        "value": "{\"constructor\":\"x\"}"
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "L2-12",
+    "description": "Empty value becomes undefined-ish 'true' default instead of empty string",
+    "find": "decodeQueryValue(s[2] || \"\")",
+    "replace": "decodeQueryValue(s[2] || \"true\")",
+    "lines": [
+      65,
+      65
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 10
+  },
+  {
+    "id": "L2-13",
+    "description": "Repeated keys overwrite instead of accumulating",
+    "find": "} else if (Array.isArray(object[key])) {",
+    "replace": "} else if (false) {",
+    "lines": [
+      68,
+      68
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "duplicate-of-rule-based",
+    "ruleBasedId": "415",
+    "ruleBasedStatus": "Killed"
+  },
+  {
+    "id": "L2-14",
+    "description": "Repeated keys: new value placed first in array",
+    "find": "object[key] = [object[key] as string, value];",
+    "replace": "object[key] = [value, object[key] as string];",
+    "lines": [
+      71,
+      71
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 5
+  },
+  {
+    "id": "L2-15",
+    "description": "Subsequent array push uses unshift",
+    "find": "(object[key] as string[]).push(value);",
+    "replace": "(object[key] as string[]).unshift(value);",
+    "lines": [
+      69,
+      69
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 1
+  },
+  {
+    "id": "L2-16",
+    "description": "Second occurrence dropped for first value (array contains only new value)",
+    "find": "object[key] = [object[key] as string, value];",
+    "replace": "object[key] = [value];",
+    "lines": [
+      71,
+      71
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 5
+  },
+  {
+    "id": "L2-17",
+    "description": "Use truthiness check so empty-string first value gets overwritten",
+    "find": "if (object[key] === undefined) {",
+    "replace": "if (!object[key]) {",
+    "lines": [
+      66,
+      66
+    ],
+    "functions": [
+      "parseQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 2
+  },
+  {
+    "id": "L2-18",
+    "description": "Numbers not stringified, 0 treated as falsy (key only)",
+    "find": "if (typeof value === \"number\" || typeof value === \"boolean\") {",
+    "replace": "if (typeof value === \"boolean\") {",
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 1
+  },
+  {
+    "id": "L2-19",
+    "description": "Booleans not stringified so false yields key only",
+    "find": "if (typeof value === \"number\" || typeof value === \"boolean\") {",
+    "replace": "if (typeof value === \"number\") {",
+    "lines": [
+      98,
+      98
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 1
+  },
+  {
+    "id": "L2-20",
+    "description": "Falsy check only for null/undefined so empty string yields 'key='",
+    "find": "if (!value) {\n    return encodeQueryKey(key);",
+    "replace": "if (value === undefined || value === null) {\n    return encodeQueryKey(key);",
+    "lines": [
+      101,
+      101
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 6
+  },
+  {
+    "id": "L2-21",
+    "description": "Falsy value returns empty string instead of key",
+    "find": "if (!value) {\n    return encodeQueryKey(key);",
+    "replace": "if (!value) {\n    return \"\";",
+    "lines": [
+      102,
+      102
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 7
+  },
+  {
+    "id": "L2-22",
+    "description": "Array items joined with comma instead of &",
+    "find": ".join(\"&\");\n  }\n\n  return `${encodeQueryKey(key)}",
+    "replace": ".join(\",\");\n  }\n\n  return `${encodeQueryKey(key)}",
+    "lines": [
+      111,
+      111
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 4
+  },
+  {
+    "id": "L2-23",
+    "description": "Array item keys not encoded",
+    "find": "`${encodeQueryKey(key)}=${encodeQueryValue(_value)}`",
+    "replace": "`${key}=${encodeQueryValue(_value)}`",
+    "lines": [
+      109,
+      109
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "class": "evaluated",
+    "status": "Survived",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "In the array branch the mutant no longer encodes the key, so keys with special characters (e.g. spaces, '&', '=') are emitted raw instead of encoded.",
+      "witness": "encodeQueryItem('a b', ['x'])",
+      "original": {
+        "value": "\"a+b=x\""
+      },
+      "mutant": {
+        "value": "\"a b=x\""
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "L2-24",
+    "description": "Array item values encoded with key encoder",
+    "find": "`${encodeQueryKey(key)}=${encodeQueryValue(_value)}`",
+    "replace": "`${encodeQueryKey(key)}=${encodeQueryKey(_value as any)}`",
+    "lines": [
+      109,
+      109
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "class": "evaluated",
+    "status": "Survived",
+    "judge": {
+      "verdict": "confirmed-gap",
+      "reason": "encodeQueryKey additionally replaces '=' with '%3D', so array items containing '=' are encoded differently by the mutant than by encodeQueryValue.",
+      "witness": "encodeQueryItem('k', ['a=b'])",
+      "original": {
+        "value": "\"k=a=b\""
+      },
+      "mutant": {
+        "value": "\"k=a%3Db\""
+      },
+      "attempts": 1
+    }
+  },
+  {
+    "id": "L2-25",
+    "description": "Scalar value not encoded",
+    "find": "return `${encodeQueryKey(key)}=${encodeQueryValue(value)}`;\n}",
+    "replace": "return `${encodeQueryKey(key)}=${value}`;\n}",
+    "lines": [
+      114,
+      114
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 13
+  },
+  {
+    "id": "L2-26",
+    "description": "Scalar key not encoded",
+    "find": "return `${encodeQueryKey(key)}=${encodeQueryValue(value)}`;\n}",
+    "replace": "return `${key}=${encodeQueryValue(value)}`;\n}",
+    "lines": [
+      114,
+      114
+    ],
+    "functions": [
+      "encodeQueryItem"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 1
+  },
+  {
+    "id": "L2-27",
+    "description": "stringifyQuery no longer filters undefined",
+    "find": ".filter((k) => query[k] !== undefined)",
+    "replace": ".filter((k) => true)",
+    "lines": [
+      134,
+      134
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "class": "duplicate-of-rule-based",
+    "ruleBasedId": "446",
+    "ruleBasedStatus": "Killed"
+  },
+  {
+    "id": "L2-28",
+    "description": "stringifyQuery also filters null values",
+    "find": ".filter((k) => query[k] !== undefined)",
+    "replace": ".filter((k) => query[k] !== undefined && query[k] !== null)",
+    "lines": [
+      134,
+      134
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 1
+  },
+  {
+    "id": "L2-29",
+    "description": "stringifyQuery doesn't drop empty items",
+    "find": "    .filter(Boolean)\n",
+    "replace": "",
+    "lines": [
+      136,
+      136
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 1
+  },
+  {
+    "id": "L2-30",
+    "description": "stringifyQuery joins with ';'",
+    "find": "    .join(\"&\");\n}",
+    "replace": "    .join(\";\");\n}",
+    "lines": [
+      137,
+      137
+    ],
+    "functions": [
+      "stringifyQuery"
+    ],
+    "class": "evaluated",
+    "status": "Killed",
+    "failedTests": 13
+  }
+]

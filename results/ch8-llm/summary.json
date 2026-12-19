@@ -1,0 +1,238 @@
+{
+  "pins": {
+    "model": "claude-sonnet-5-5",
+    "cli": "2.1.353 (Claude Code)",
+    "node": "v24.14.1",
+    "vitest": "4.1.5",
+    "stryker": "10.1.1",
+    "subject": {
+      "repo": "unjs/ufo",
+      "sha": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
+      "version": "1.6.4",
+      "file": "subject/src/query.ts"
+    }
+  },
+  "mixedPins": false,
+  "arms": {
+    "R": {
+      "runs": 5,
+      "matchesChapter3": true,
+      "mutants": {
+        "min": 78,
+        "max": 78,
+        "median": 78
+      },
+      "gaps": {
+        "min": 11,
+        "max": 11,
+        "median": 11
+      },
+      "equivalent": {
+        "min": 2,
+        "max": 2,
+        "median": 2
+      },
+      "confirmedGap": {
+        "min": 9,
+        "max": 9,
+        "median": 9
+      },
+      "unconfirmed": {
+        "min": 0,
+        "max": 0,
+        "median": 0
+      },
+      "score": {
+        "min": 85.9,
+        "max": 85.9,
+        "median": 85.9
+      },
+      "testsCompletedTotal": {
+        "min": 789,
+        "max": 995,
+        "median": 794
+      },
+      "mutantCostUsd": 0,
+      "judgeCostUsd": {
+        "min": 0.0357,
+        "max": 0.0382,
+        "median": 0.0369
+      },
+      "totalCostUsd": 0.1851,
+      "confirmedGapsDistinct": 9,
+      "confirmedGapLines": [
+        "48",
+        "53",
+        "62-64"
+      ]
+    },
+    "L": {
+      "runs": 5,
+      "proposed": {
+        "min": 29,
+        "max": 30,
+        "median": 30
+      },
+      "invalid": {
+        "min": 0,
+        "max": 0,
+        "median": 0
+      },
+      "duplicateInRun": {
+        "min": 0,
+        "max": 0,
+        "median": 0
+      },
+      "duplicateOfRuleBased": {
+        "min": 0,
+        "max": 3,
+        "median": 2
+      },
+      "evaluated": {
+        "min": 27,
+        "max": 29,
+        "median": 28
+      },
+      "killed": {
+        "min": 18,
+        "max": 20,
+        "median": 19
+      },
+      "survived": {
+        "min": 8,
+        "max": 11,
+        "median": 9
+      },
+      "equivalent": {
+        "min": 2,
+        "max": 4,
+        "median": 2
+      },
+      "confirmedGap": {
+        "min": 6,
+        "max": 8,
+        "median": 7
+      },
+      "unconfirmed": {
+        "min": 0,
+        "max": 0,
+        "median": 0
+      },
+      "newGapMutantsSameLine": {
+        "min": 4,
+        "max": 6,
+        "median": 5
+      },
+      "newGapLinesSameLine": {
+        "min": 3,
+        "max": 4,
+        "median": 3
+      },
+      "newGapMutantsSameFunction": {
+        "min": 2,
+        "max": 3,
+        "median": 3
+      },
+      "proposeCostUsd": {
+        "min": 0.0203,
+        "max": 0.0222,
+        "median": 0.0208
+      },
+      "judgeCostUsd": {
+        "min": 0.0225,
+        "max": 0.0691,
+        "median": 0.0407
+      },
+      "totalCostUsd": 0.329,
+      "costPerEvaluatedMutantUsd": {
+        "min": 0.0015413793103448274,
+        "max": 0.0032,
+        "median": 0.002259259259259259
+      },
+      "costPerNewGapLineUsd": {
+        "min": 0.0146,
+        "max": 0.022475,
+        "median": 0.02033333333333333
+      },
+      "perRun": [
+        {
+          "run": 1,
+          "confirmedGap": 7,
+          "newGapMutantsSameLine": 5,
+          "newGapLinesSameLine": 4,
+          "newGapLines": [
+            "57-57",
+            "61-61",
+            "102-102",
+            "109-109"
+          ]
+        },
+        {
+          "run": 2,
+          "confirmedGap": 6,
+          "newGapMutantsSameLine": 4,
+          "newGapLinesSameLine": 3,
+          "newGapLines": [
+            "57-57",
+            "61-61",
+            "109-109"
+          ]
+        },
+        {
+          "run": 3,
+          "confirmedGap": 7,
+          "newGapMutantsSameLine": 5,
+          "newGapLinesSameLine": 3,
+          "newGapLines": [
+            "57-57",
+            "61-61",
+            "109-109"
+          ]
+        },
+        {
+          "run": 4,
+          "confirmedGap": 8,
+          "newGapMutantsSameLine": 6,
+          "newGapLinesSameLine": 4,
+          "newGapLines": [
+            "57-57",
+            "61-61",
+            "102-102",
+            "109-109"
+          ]
+        },
+        {
+          "run": 5,
+          "confirmedGap": 6,
+          "newGapMutantsSameLine": 4,
+          "newGapLinesSameLine": 3,
+          "newGapLines": [
+            "57-57",
+            "61-61",
+            "109-109"
+          ]
+        }
+      ],
+      "union": {
+        "confirmedGapMutants": 10,
+        "newGapMutantsSameLine": 8,
+        "newGapLinesSameLine": [
+          "57-57",
+          "61-61",
+          "102-102",
+          "109-109"
+        ],
+        "newGapFunctionsOnly": [
+          "encodeQueryItem"
+        ],
+        "ruleBasedGapLinesHit": [
+          "62-64"
+        ],
+        "ruleBasedGapLinesMissed": [
+          "48",
+          "53"
+        ]
+      }
+    }
+  }
+}

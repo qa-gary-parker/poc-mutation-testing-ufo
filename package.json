@@ -16,7 +16,10 @@
     "aggregate:ch6": "node scripts/ch6-aggregate.mjs",
     "task:ch7": "node scripts/ch7-task.mjs",
     "run:ch7": "node scripts/ch7-run.mjs",
-    "aggregate:ch7": "node scripts/ch7-aggregate.mjs"
+    "aggregate:ch7": "node scripts/ch7-aggregate.mjs",
+    "run:ch8": "node scripts/ch8-run.mjs",
+    "aggregate:ch8": "node scripts/ch8-aggregate.mjs",
+    "ci:ch8": "node scripts/ch8-ci.mjs"
   },
   "devDependencies": {
     "@babel/parser": "8.0.10",

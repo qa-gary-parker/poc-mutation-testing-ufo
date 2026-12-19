@@ -3,3 +3,4 @@ reports/
 .stryker-tmp/
 video/out/
 coverage/
+ci-out/
