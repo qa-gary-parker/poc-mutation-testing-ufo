@@ -130,3 +130,20 @@ describe('chapter 8: the numbers in the README', () => {
     expect(Math.round(cost * 100) / 100).toBe(0.51);
   });
 });
+
+describe('chapter 8: the CI timings in the README', () => {
+  const ci = (f: string) => JSON.parse(readFileSync(join('results', 'ch8-ci', f), 'utf8'));
+  const stryker = [1, 2, 3, 4, 5].map((n) => ci(`stryker-run-${n}.json`));
+  it('has 5 Stryker runs that agree on the result', () => {
+    expect(stryker.map((r) => [r.mutants, r.survived, r.noCoverage, r.score])).toEqual(Array(5).fill([78, 9, 2, 85.9]));
+    expect(stryker.map((r) => r.seconds)).toEqual([14, 11, 10, 9, 11]);
+    expect(new Set(stryker.map((r) => r.runner.cpu)).size).toBe(5);
+    expect(section).toContain('took 9-14 s (median 11)');
+  });
+  it('has the recheck with no changed status', () => {
+    const r = ci('recheck.json');
+    expect([r.mutants, r.changed, r.secondsPerMutant, r.baselineSuiteSeconds]).toEqual([140, [], { min: 1.067, median: 1.103, max: 3.076 }, 1.392]);
+    expect(section).toContain('1.067-3.076 s each (median 1.103)');
+    expect(section).toContain('run [50504678980]');
+  });
+});

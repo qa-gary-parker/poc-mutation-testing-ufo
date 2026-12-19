@@ -1,0 +1,16 @@
+{
+  "runner": {
+    "node": "v24.14.1",
+    "os": "Linux 7.0.0-1021-aws x64",
+    "cpu": "Intel(R) Xeon(R) 6975P-C x 4",
+    "vitest": "4.1.5",
+    "stryker": "10.1.1"
+  },
+  "label": "run-4",
+  "seconds": 9,
+  "mutants": 78,
+  "survived": 9,
+  "noCoverage": 2,
+  "score": 85.9,
+  "secondsPerMutant": 0.115
+}
